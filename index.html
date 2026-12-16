@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이지회화 기초 일본어 학생 페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#12141c);--ink:light-dark(#1e2a4a,#eef1f8);--soft:light-dark(#5b6478,#a9b0c2);--card:light-dark(#ffffff,#1b1f2b);--line:light-dark(#e6e1d8,#2b3142);--navy:#1e2a4a;--sky:light-dark(#e4ecf8,#22304f);--mint:light-dark(#e3f4ee,#1d3a33);--org:#c2410c;--org2:light-dark(#fff1e8,#3a2216);--tip:light-dark(#fff6dc,#3a3218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0}
+a{color:inherit}html{scroll-padding-top:72px}
+.jp,ruby{font-family:"Noto Sans JP","Noto Sans KR",sans-serif}rt{font-size:.5em;color:var(--soft);font-weight:500}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:0;font:600 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none}
+.btn.o{background:var(--org);color:#fff}.btn.l{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:62px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}.logo span{color:var(--org)}
+nav.top a.n{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px}
+nav.top a.n:hover{color:var(--ink)}
+</style>
+<nav class="top"><div class="wrap">
+  <a class="logo" href="#lessons">이지회화 기초 일본어 <span>·</span> 이지어학원</a>
+  <a class="n" href="#lessons">회차별 문법</a><a class="n" href="#teacher">강사 소개</a><a class="n" href="#time">수업 시간</a><a class="n" href="#faq">자주 묻는 질문</a>
+</div></nav>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center;padding-block:clamp(28px,5vw,64px)}
+.hero .k{display:inline-block;background:var(--org);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px}
+.hero h1{font-family:"Gowun Batang",serif;font-size:clamp(34px,5vw,52px);margin:16px 0 12px;line-height:1.1}
+.hero p{color:#c9d3ea;margin:0 0 24px;max-width:34em}
+.hero .acts{display:flex;gap:10px;flex-wrap:wrap}
+.hero .btn.l{background:transparent;color:#fff;border-color:#4a5a82}
+.hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0006;position:relative}
+.hero figure img{display:block;width:100%;height:auto}
+.hero figcaption{position:absolute;left:14px;bottom:14px;background:#fffffff0;color:#1e2a4a;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+.pats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pats span{font-size:14px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:8px;padding:4px 10px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}}
+</style>
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="k">기초 일본어회화 · 레벨 1</span>
+    <h1>말하면서 익히는<br>일본어 핵심문법 24</h1>
+    <p>8회 동안 한 회에 문법 3개씩. 공식과 후리가나 예문으로 이해하고, 쇼츠 영상으로 한국어를 보자마자 일본어로 말해 봐요. 마지막엔 바로 연습 3문제로 확인!</p>
+    <div class="acts"><a class="btn o" href="#lessons">01회부터 시작하기</a><a class="btn l" href="#teacher">강사 소개</a></div>
+    <div class="pats jp" id="heroPats"></div>
+  </div>
+  <figure><img src="p/hero.jpg" alt="교실에서 이름 카드를 들고 자기소개하는 학생과 손가락으로 아니라고 표시하는 친구 웹툰 그림" width="1400" height="933"><figcaption>01회 · です / ではありません</figcaption></figure>
+</div></header>
+
+<style>
+#lessons{padding-block:clamp(32px,5vw,64px)}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-h h2{font-size:clamp(26px,3.4vw,36px)}
+.tabs{display:flex;gap:8px;margin-bottom:24px;padding-bottom:4px}
+.tab{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Noto Sans KR",sans-serif;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab small{font-weight:400;opacity:.7;margin-left:4px}
+.goal{display:flex;gap:12px;align-items:baseline;background:var(--org2);border-radius:14px;padding:14px 18px;margin:10px 0 22px;flex-wrap:wrap}
+.goal b{color:var(--org);flex:none}
+h3.sub{font-size:21px;margin:34px 0 6px}
+p.note{color:var(--soft);margin:0 0 14px;font-size:15px}
+.gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.g h4{margin:0;font-size:20px;display:flex;gap:10px;align-items:center}
+.g h4 i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font:800 15px "Noto Sans KR";flex:none}
+.g .d{margin:0;color:var(--soft);font-size:15px}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fm div{border-radius:12px;padding:8px 12px;background:var(--sky)}.fm div+div{background:var(--mint)}
+.fm small{display:block;font-size:13px;font-weight:600;color:var(--soft)}.fm b{font-family:"Noto Sans JP",sans-serif;font-size:16px}
+.ex{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.ex li{line-height:1.5}.ex .jp{font-size:19px;display:block;line-height:2}.ex .ko{font-size:14px;color:var(--soft)}
+.ex em{font-style:normal;color:var(--org);font-weight:700}
+.tipx{background:var(--tip);border-radius:10px;padding:8px 12px;font-size:14px;margin-top:auto}
+@media(max-width:960px){.gs{grid-template-columns:minmax(0,1fr)}}
+.shorts{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.shorts>*{flex:0 0 clamp(170px,22vw,220px);scroll-snap-align:start}
+.v{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.v video{display:block;width:100%;aspect-ratio:9/16;background:#101828}
+.v .t{padding:10px 12px 12px}.v b{display:block;font-size:15px}.v .m{font-size:13px;color:var(--soft)}
+.v .dl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.ph{border:2px dashed var(--line);border-radius:16px;aspect-ratio:9/16;display:grid;place-content:center;text-align:center;padding:16px;color:var(--soft);font-size:14px}
+.ph b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:600 13px "Noto Sans KR",sans-serif;padding:6px 10px;min-height:32px;cursor:pointer}
+.qs{list-style:none;margin:0;padding:0;display:grid;gap:10px;max-width:860px}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px 12px}
+.qs .n{font-weight:800;color:var(--org)}
+.qs .jp{font-size:18px}.qs .hint{color:var(--soft);font-size:14px;margin-left:6px}
+.qs .ans{grid-column:2;margin-top:6px}
+.qs .a{display:none;margin-top:8px;background:var(--mint);border-radius:10px;padding:8px 12px;font-size:15px}.qs .a.on{display:block}
+.qs .a b{font-family:"Noto Sans JP",sans-serif;font-size:17px;margin-right:6px}
+.doc{display:flex;gap:16px;align-items:center;background:var(--sky);border-radius:16px;padding:18px;max-width:860px;flex-wrap:wrap}
+.doc .ic{width:54px;height:66px;border-radius:8px;background:var(--org);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.doc .tx{flex:1 1 240px}.doc .tx b{display:block}.doc .tx span{font-size:14px;color:var(--soft)}
+.dlmsg{font-size:13px;color:var(--soft);margin-top:10px}
+</style>
+<section id="lessons"><div class="wrap">
+  <div class="sec-h"><h2>회차별 핵심문법</h2><p class="note" style="margin:0">회차를 고르면 그 회의 문법 3개와 영상, 연습 문제가 나와요.</p></div>
+  <div class="tabs scroll" role="tablist" id="tabs"></div>
+  <div id="pane"></div>
+  <p class="dlmsg" id="dlmsg"></p>
+</div></section>
+
+<style>
+#teacher{background:var(--org2);padding-block:clamp(32px,5vw,64px)}
+#teacher .g2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,48px);align-items:start}
+#teacher figure{margin:0;border-radius:20px;overflow:hidden;box-shadow:0 12px 36px #0002;max-height:780px;overflow-y:auto}
+#teacher figure img{display:block;width:100%;height:auto}
+#teacher h2{font-size:clamp(26px,3.4vw,36px);margin:10px 0 12px}
+#teacher .lead{font-size:18px;margin:0 0 18px}
+.pts{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.pts i{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.q{font-family:"Gowun Batang",serif;font-size:clamp(20px,2.4vw,26px);border-left:0;margin:0;color:var(--org)}
+@media(max-width:760px){#teacher .g2{grid-template-columns:1fr}#teacher figure{max-height:520px}}
+</style>
+<section id="teacher"><div class="wrap g2">
+  <figure><img src="p/teacher.jpg" alt="일본어 최우연 강사님 소개 이미지와 수업 포인트" width="900" height="2070"></figure>
+  <div>
+    <span class="k" style="display:inline-block;background:var(--org);color:#fff;font-weight:600;font-size:14px;padding:4px 12px;border-radius:999px">강사 소개</span>
+    <h2>일본어 최우연 강사님</h2>
+    <p class="lead">시험을 위한 일본어에서 실제로 말할 수 있는 일본어까지. 문법과 어휘를 외우기만 하는 수업이 아니라, 왜 그렇게 쓰는지 이해하고 오래 기억하도록 가르쳐요.</p>
+    <ul class="pts">
+      <li><i>1</i><div><b>JLPT 맞춤 시험 대비</b><br><span class="note" style="margin:0">목표 등급에 꼭 필요한 부분을 정확하게</span></div></li>
+      <li><i>2</i><div><b>문법 · 어휘 · 독해 · 청해 꼼꼼하게</b></div></li>
+      <li><i>3</i><div><b>실전에서 바로 쓰는 일본어 회화</b><br><span class="note" style="margin:0">시험이 끝난 뒤에도 쓸 수 있게 회화까지 연결</span></div></li>
+      <li><i>4</i><div><b>학생의 수준과 목표에 맞춘 수업</b></div></li>
+      <li><i>5</i><div><b>어려운 일본어를 쉽고 재미있게</b></div></li>
+    </ul>
+    <p class="q">잘 가르치는 강사는, 어려운 내용을 쉽게 설명합니다.</p>
+  </div>
+</div></section>
+
+<style>
+#time{padding-block:clamp(32px,5vw,64px)}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.day h3{font-size:19px;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.day h3 span{background:var(--navy);color:#fff;border-radius:8px;padding:2px 10px;font-size:15px}
+.slot{display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.slot b{font-weight:800}.slot small{display:block;color:var(--soft);font-size:13px}
+@media(max-width:900px){.days{grid-template-columns:1fr}}
+</style>
+<section id="time"><div class="wrap">
+  <div class="sec-h"><h2>방학특강 수업 시간 (1~2월)</h2><p class="note" style="margin:0">스피킹반은 4명 정원 · 등록 상담은 학원으로 문의하세요.</p></div>
+  <div class="days" id="days"></div>
+</div></section>
+
+<style>
+#faq{padding-block:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
+summary{font-weight:600;cursor:pointer;font-size:17px;min-height:30px}
+details p{margin:10px 0 0;color:var(--soft)}
+footer{background:var(--navy);color:#c9d3ea;font-size:14px;padding:26px 0}
+</style>
+<section id="faq"><div class="wrap">
+  <h2 style="font-size:clamp(26px,3.4vw,36px);margin-bottom:8px">자주 묻는 질문</h2>
+  <details open><summary>어떤 순서로 공부하면 좋아요?</summary><p>① 회차 카드에서 공식과 예문을 소리 내어 읽고 → ② 문법 쇼츠를 보면서 한국어가 나오면 1.5초 안에 먼저 일본어로 말해 보고 → ③ 바로 연습 3문제를 풀어 정답을 확인해요. 하루에 문법 1개씩이면 충분해요.</p></details>
+  <details><summary>한자 위의 작은 글씨는 뭐예요?</summary><p>후리가나예요. 한자를 어떻게 읽는지 히라가나로 알려 줘요. 처음엔 후리가나를 보고 읽고, 익숙해지면 손으로 가리고 읽어 보세요.</p></details>
+  <details><summary>쇼츠 영상은 몇 개예요?</summary><p>문법마다 1편씩, 모두 24편이 올라와요. 지금은 01회 영상 3편(です · ではありません / これ · それ · あれ · どれ / おいしい · きれいだ)을 볼 수 있어요. 한 편은 설명과 예문 10개로 2분 30초 정도예요.</p></details>
+  <details><summary>SRT 파일은 뭐예요?</summary><p>영상 자막 파일이에요. 컴퓨터 영상 플레이어에서 영상과 같은 이름으로 두면 자막이 함께 나와요. 휴대폰으로 볼 때는 필요 없어요.</p></details>
+</div></section>
+<footer><div class="wrap">이지회화 기초 일본어 레벨 1 · 이지어학원 · 이 페이지의 영상과 자료는 수강생 복습용이에요.</div></footer>
+
+<script>
+{
+const L = [
+ {n:1, t:'소개하고 물건 가리키기', goal:'명사와 형용사로 눈앞의 사람과 물건을 소개해요.', g:[
+  {h:'です · ではありません', d:'명사 뒤에 붙여 신분이나 직업을 말해요.', f:[['긍정','명사 + です'],['부정','명사 + ではありません']],
+   ex:[['{私|わたし}は{学生|がくせい}<em>です</em>。','저는 학생입니다.'],['{先生|せんせい}<em>ではありません</em>。','선생님이 아닙니다.']], tip:'대화에서는 ではありません을 じゃありません으로 줄여 말하기도 해요.', v:{f:'g01',m:'설명 + 예문 10개 · 2분 30초'}},
+  {h:'これ · それ · あれ · どれ', d:'말하는 사람과 듣는 사람의 위치를 생각해요.', f:[['내 쪽 / 상대 쪽','これ / それ'],['둘 다 먼 곳 / 어느 것','あれ / どれ']],
+   ex:[['<em>それ</em>は{何|なん}ですか。','그것은 무엇인가요?'],['{私|わたし}のかばんは<em>どれ</em>ですか。','제 가방은 어느 것인가요?']], tip:'명사 앞에서는 この를 써요. この本은 ‘이 책’이에요.', v:{f:'g02',m:'설명 + 예문 10개 · 2분 26초'}},
+  {h:'おいしい · きれいだ', d:'형용사를 두 종류로 나누고 정중하게 말해요.', f:[['い형용사','おいしい → おいしいです'],['な형용사','きれいだ → きれいです']],
+   ex:[['このパンは<em>おいしいです</em>。','이 빵은 맛있어요.'],['{海|うみ}は<em>きれいです</em>。','바다가 아름다워요.']], tip:'きれい는 끝이 い여도 な형용사예요. だ를 빼고 です를 붙여요.', v:{f:'g03',m:'설명 + 예문 10개 · 2분 29초'}}],
+  q:[['저는 회사원이 아닙니다.','{私|わたし}は{会社員|かいしゃいん}（　　）。','','ではありません','명사의 정중한 부정형. じゃありません도 OK'],['두 사람에게서 모두 먼 우산을 가리켜 보세요.','（　　）は{傘|かさ}です。','','あれ','둘 다에게서 먼 물건은 あれ'],['이 방은 깨끗해요.','この{部屋|へや}は（　　）。','','きれいです','きれいだ의 だ를 です로']]},
+ {n:2, t:'물건을 묘사하고 위치 말하기', goal:'어떤 물건인지 설명하고, 어디에 무엇이 있는지 말해요.', g:[
+  {h:'おいしいパン · 静かな町', d:'명사 앞에서 형용사의 끝이 어떻게 달라지는지 봐요.', f:[['い형용사 그대로','おいしい + パン'],['な형용사 어간 + な','静か + な + 町']],
+   ex:[['<em>おいしい</em>パンを{買|か}います。','맛있는 빵을 사요.'],['<em>{静|しず}かな</em>{町|まち}です。','조용한 동네예요.']], tip:'きれいです는 문장 끝, きれいな花는 명사를 꾸밀 때 써요.', v:{f:'g04',m:'설명 + 예문 10개 · 2분 3초'}},
+  {h:'ある · いる', d:'사물·식물에는 ある, 사람·동물에는 いる.', f:[['사물 · 식물','あります ↔ ありません'],['사람 · 동물','います ↔ いません']],
+   ex:[['{机|つくえ}の{上|うえ}に{本|ほん}が<em>あります</em>。','책상 위에 책이 있어요.'],['{庭|にわ}に{猫|ねこ}が<em>います</em>。','마당에 고양이가 있어요.']], tip:'‘장소 に + 대상 が’ 순서로 말해요.', v:{f:'g05',m:'설명 + 예문 10개 · 2분 16초'}},
+  {h:'行きます · 食べます', d:'동사의 ます형으로 습관이나 할 일을 정중하게.', f:[['1그룹 · う단 → い단','行く → 行きます'],['2그룹 · る를 빼고','食べる → 食べます']],
+   ex:[['{毎日|まいにち}、{学校|がっこう}に<em>{行|い}きます</em>。','매일 학교에 가요.'],['{明日|あした}、すしを<em>{食|た}べます</em>。','내일 초밥을 먹을 거예요.']], tip:'3그룹: する → します, 来る → 来ます(きます)', v:{f:'g06',m:'설명 + 예문 10개 · 2분 10초'}}],
+  q:[['예쁜 꽃을 샀어요.','（　　）{花|はな}を{買|か}いました。','','きれいな','な형용사가 명사를 꾸미면 な'],['방에 아무도 없어요.','{部屋|へや}にだれも（　　）。','','いません','사람이 없을 때는 いません'],['매일 물을 마셔요.','{毎日|まいにち}、{水|みず}を（　　）。','〔飲む〕','飲みます','む를 み로 바꾸고 ます']]},
+ {n:3, t:'하고 싶은 일과 지금 하는 일', goal:'바람과 현재 상태를 말하고 필요한 행동을 부탁해요.', g:[
+  {h:'～たいです', d:'ます를 떼고 たいです를 붙여요.', f:[['하고 싶어요','見ます → 見たいです'],['하고 싶지 않아요','見たい → 見たくないです']],
+   ex:[['{京都|きょうと}に<em>{行|い}きたいです</em>。','교토에 가고 싶어요.'],['{今日|きょう}は<em>{働|はたら}きたくないです</em>。','오늘은 일하고 싶지 않아요.']], tip:'상대에게는 何が食べたいですか처럼 물어요.', v:{f:'g07',m:'설명 + 예문 10개 · 2분 43초'}},
+  {h:'～ています · ～ている', d:'지금 하는 동작과 이어지는 상태.', f:[['진행','読む → 読んでいます'],['결과 상태','開く → 開いています']],
+   ex:[['{今|いま}、{本|ほん}を<em>{読|よ}んでいます</em>。','지금 책을 읽고 있어요.'],['{窓|まど}が<em>{開|あ}いています</em>。','창문이 열려 있어요.']], tip:'ている는 보통체, ています는 정중체예요.', v:{f:'g08',m:'설명 + 예문 10개 · 2분 38초'}},
+  {h:'～てください · ～ないでください', d:'해 달라는 부탁과 하지 말아 달라는 부탁.', f:[['해 주세요','待つ → 待ってください'],['하지 말아 주세요','待たない → 待たないでください']],
+   ex:[['ここで<em>{待|ま}ってください</em>。','여기서 기다려 주세요.'],['{写真|しゃしん}を<em>{撮|と}らないでください</em>。','사진을 찍지 말아 주세요.']], tip:'금지는 ない형 + でください. い를 남겨 두세요.', v:{f:'g09',m:'설명 + 예문 10개 · 2분 31초'}}],
+  q:[['커피를 마시고 싶어요.','コーヒーを（　　）。','〔飲みます〕','飲みたいです','ます를 떼고 たいです'],['지금 밥을 먹고 있어요.','{今|いま}、ご{飯|はん}を（　　）。','〔食べる〕','食べています','て형 食べて + います'],['문을 닫지 말아 주세요.','ドアを（　　）。','〔閉めない〕','閉めないでください','ない형 + でください']]},
+ {n:4, t:'허락을 구하고 부담 덜어 주기', goal:'해도 되는 일, 하지 않는 일, 하지 않아도 되는 일을 구별해요.', g:[
+  {h:'～てもいいですか', d:'무언가를 하기 전에 허락을 구해요.', f:[['て형 + もいいですか','座る → 座ってもいいですか'],['で로 끝나는 て형','読む → 読んでもいいですか']],
+   ex:[['ここに<em>{座|すわ}ってもいいですか</em>。','여기 앉아도 될까요?'],['はい、どうぞ。','네, 그러세요.']], tip:'부탁은 開けてください, 허락은 開けてもいいですか.', v:{f:'g10',m:'설명 + 예문 10개 · 2분 37초'}},
+  {h:'行きません · 行かない', d:'상대에 맞는 말투로 부정해요.', f:[['정중체','行きます → 行きません'],['보통체','行く → 行かない']],
+   ex:[['{明日|あした}は<em>{行|い}きません</em>。','내일은 가지 않아요.'],['{今日|きょう}は<em>{行|い}かない</em>。','오늘은 안 가.']], tip:'1그룹은 あ단 + ない. う는 わ로: 買う → 買わない', v:{f:'g11',m:'설명 + 예문 10개 · 2분 28초'}},
+  {h:'～なくてもいいです', d:'필요가 없거나 생략해도 되는 일.', f:[['ない → なくてもいい','行かない → 行かなくてもいい'],['정중하게','しない → しなくてもいいです']],
+   ex:[['<em>{急|いそ}がなくてもいいです</em>。','서두르지 않아도 돼요.'],['{全部|ぜんぶ}<em>{食|た}べなくてもいいです</em>。','전부 먹지 않아도 돼요.']], tip:'来ないでください 오지 마세요 / 来なくてもいいです 안 와도 돼요', v:{f:'g12',m:'설명 + 예문 10개 · 2분 34초'}}],
+  q:[['이 책을 읽어도 될까요?','この{本|ほん}を（　　）。','〔読む〕','読んでもいいですか','読む의 て형은 読んで'],['친구에게 ‘안 사’라고 말해 보세요.','（　　）。','〔買う〕','買わない','う → わ + ない'],['쓰지 않아도 돼요.','（　　）。','〔書かない〕','書かなくてもいいです','ない → なくてもいいです']]},
+ {n:5, t:'약속을 잡고 지난 일 말하기', goal:'함께할 일을 제안하고, 이동 목적과 지난 일정을 말해요.', g:[
+  {h:'～ましょうか · ～ませんか', d:'도움을 제안하거나 상대를 초대해요.', f:[['도움 제안','持ちます → 持ちましょうか'],['함께하자고 권유','行きます → 行きませんか']],
+   ex:[['{荷物|にもつ}を<em>{持|も}ちましょうか</em>。','짐을 들어 드릴까요?'],['{一緒|いっしょ}に<em>{行|い}きませんか</em>。','같이 가지 않을래요?']], tip:'ましょうか는 ‘우리 ~할까요?’라는 뜻도 있어요.'},
+  {h:'～に行く · ～に来る', d:'무엇을 하러 가거나 오는지 말해요.', f:[['하러 가요','見ます → 見に行きます'],['하러 와요','遊びます → 遊びに来ます']],
+   ex:[['{映画|えいが}を<em>{見|み}に{行|い}きます</em>。','영화를 보러 가요.'],['{友達|ともだち}が<em>{遊|あそ}びに{来|き}ます</em>。','친구가 놀러 와요.']], tip:'ます를 떼고 に. 買い物처럼 활동 명사엔 바로 に.'},
+  {h:'行きました · 行った', d:'이미 끝난 일은 과거형으로.', f:[['정중체','行きます → 行きました'],['보통체','行く → 行った']],
+   ex:[['{昨日|きのう}、{海|うみ}に<em>{行|い}きました</em>。','어제 바다에 갔어요.'],['{駅|えき}でパンを<em>{買|か}った</em>。','역에서 빵을 샀어.']], tip:'行く의 た형은 行った. 書く → 書いた와 다른 예외!'}],
+  q:[['‘같이 먹지 않을래요?’를 ませんか로.','{一緒|いっしょ}に（　　）。','','食べませんか','ます → ませんか로 부드러운 권유'],['점심을 먹으러 가요.','{昼|ひる}ご{飯|はん}を（　　）。','〔食べます〕','食べに行きます','食べ + に + 行きます'],['친구에게 ‘어제 갔어’라고.','{昨日|きのう}、（　　）。','','行った','行く의 보통체 과거']]},
+ {n:6, t:'경험과 해야 할 일 이야기하기', goal:'해 본 경험과 하지 않은 일을 구분하고 의무를 표현해요.', g:[
+  {h:'～たことがあります', d:'한 번이라도 해 본 경험을 말해요.', f:[['경험이 있어요','乗った + ことがあります'],['경험이 없어요','乗った + ことがありません']],
+   ex:[['{馬|うま}に<em>{乗|の}ったことがあります</em>。','말을 타 본 적이 있어요.'],['{富士山|ふじさん}に<em>{登|のぼ}ったことがありません</em>。','후지산에 올라 본 적이 없어요.']], tip:'昨日見ました 어제 봤어요 / 見たことがあります 본 적 있어요'},
+  {h:'行きませんでした · 行かなかった', d:'지난 일에 대해 ‘하지 않았다’.', f:[['정중체','行きません → 行きませんでした'],['보통체','行かない → 行かなかった']],
+   ex:[['{先週|せんしゅう}は<em>{行|い}きませんでした</em>。','지난주에는 가지 않았어요.'],['{朝|あさ}ご{飯|はん}を<em>{食|た}べなかった</em>。','아침을 안 먹었어.']], tip:'보통체는 ない의 い를 かった로: 見ない → 見なかった'},
+  {h:'～なければならない', d:'꼭 해야 하는 일. ない형에서 시작해요.', f:[['보통체','行かない → 行かなければならない'],['정중체','しない → しなければなりません']],
+   ex:[['もう<em>{帰|かえ}らなければなりません</em>。','이제 돌아가야 해요.'],['{明日|あした}は<em>{働|はたら}かなければならない</em>。','내일은 일해야 해.']], tip:'行かなければなりません 가야 해요 / 行かなくてもいいです 안 가도 돼요'}],
+  q:[['낫토를 먹어 본 적이 있어요.','{納豆|なっとう}を（　　）。','〔食べた〕','食べたことがあります','た형 + ことがあります'],['어제는 가지 않았어요. (정중체)','{昨日|きのう}は（　　）。','','行きませんでした','行きません + でした'],['일찍 자야 해요. (정중체)','{早|はや}く（　　）。','〔寝ない〕','寝なければなりません','ない → なければなりません']]},
+ {n:7, t:'이유를 묻고 변화를 설명하기', goal:'의문사를 고르고 두 가지 특징이나 변화를 설명해요.', g:[
+  {h:'どうして · どうやって · いつ', d:'이유는 どうして, 방법은 どうやって, 시간은 いつ.', f:[['왜 / 어떻게','どうして / どうやって'],['언제','いつ']],
+   ex:[['<em>どうして</em>{休|やす}みましたか。','왜 쉬었어요?'],['{駅|えき}まで<em>どうやって</em>{行|い}きますか。','역까지 어떻게 가나요?']], tip:'いつ来ますか → 내일, どうやって来ますか → 버스로'},
+  {h:'～くて · ～で', d:'두 특징을 잇거나 이유를 설명해요.', f:[['い형용사 い → くて','安い → 安くて'],['な형용사 だ → で','静かだ → 静かで']],
+   ex:[['この{店|みせ}は<em>{安|やす}くて</em>おいしいです。','이 가게는 싸고 맛있어요.'],['{部屋|へや}が<em>{静|しず}かで</em>よく{眠|ねむ}れました。','방이 조용해서 푹 잤어요.']], tip:'いい는 よくて: 天気がよくて 날씨가 좋아서'},
+  {h:'～になる', d:'신분이 바뀌거나 새로운 상태가 될 때.', f:[['명사 + に','先生 → 先生になります'],['な형용사 + に','元気だ → 元気になります']],
+   ex:[['{姉|あね}は{先生|せんせい}<em>になりました</em>。','언니가 선생님이 됐어요.'],['{父|ちち}は{元気|げんき}<em>になりました</em>。','아버지가 건강해지셨어요.']], tip:'이미 바뀌었으면 なりました, 앞으로면 なります'}],
+  q:[['‘다음 주에 가요’라는 대답을 들었어요.','（　　）{行|い}きますか。','','いつ','시간을 물을 때는 いつ'],['이 방은 넓고 밝아요.','この{部屋|へや}は（　　）{明|あか}るいです。','〔広い〕','広くて','い → くて'],['거리가 조용해졌어요.','{町|まち}が（　　）。','〔静かだ〕','静かになりました','静か + に + なりました']]},
+ {n:8, t:'달라진 점과 가능한 일 말하기', goal:'상태 변화, 할 수 있는 일, 그 이유를 이어서 설명해요.', g:[
+  {h:'～くなる', d:'い형용사의 상태가 달라질 때.', f:[['い → く + なる','寒い → 寒くなる'],['いい의 특별 변화','いい → よくなる']],
+   ex:[['{最近|さいきん}、<em>{寒|さむ}くなりました</em>。','최근에 추워졌어요.'],['{天気|てんき}が<em>よくなりました</em>。','날씨가 좋아졌어요.']], tip:'きれい → きれいになる / 暑い → 暑くなる'},
+  {h:'～ことができる', d:'할 줄 아는 일이나 가능한 일.', f:[['사전형 + ことができます','泳ぐ → 泳ぐことができます'],['할 수 없어요','泳ぐことができません']],
+   ex:[['{私|わたし}は<em>{泳|およ}ぐことができます</em>。','저는 수영할 수 있어요.'],['ここで<em>{予約|よやく}することができます</em>。','여기서 예약할 수 있어요.']], tip:'こと 앞은 사전형: 話します → 話す'},
+  {h:'～から · ～ので', d:'이유를 먼저 말하고 결과를 덧붙여요.', f:[['동사 · い형용사','寒いから / 寒いので'],['명사 · な형용사','雨だから / 雨なので']],
+   ex:[['{寒|さむ}い<em>から</em>、{窓|まど}を{閉|し}めます。','추우니까 창문을 닫을게요.'],['{雨|あめ}<em>なので</em>、{家|いえ}にいます。','비가 와서 집에 있어요.']], tip:'から는 이유를 직접, ので는 부드럽게 설명할 때'}],
+  q:[['날이 더워졌어요.','（　　）。','〔暑い〕','暑くなりました','い → く + なりました'],['한자를 읽을 수 있어요.','{漢字|かんじ}を（　　）。','〔読む〕','読むことができます','사전형 + ことができます'],['ので를 써서 ‘휴일이라 쉬어요’.','{休日|きゅうじつ}（　　）、{休|やす}みます。','','なので','명사 현재 긍정은 な + ので']]}
+];
+const DAYS = [
+ {d:'월 · 수', t:'오전반', s:[['10:30–11:30','일본어 스피킹 1','정원 4명'],['11:40–12:40','일본어 스피킹 2','정원 4명'],['12:50–13:50','일본어 스피킹 1','정원 4명']]},
+ {d:'화 · 목', t:'저녁반', s:[['17:30–18:30','일본어 스피킹 1','정원 4명'],['18:40–20:00','N3 기초반 (N4 완성반)','정원 없음'],['20:10–21:10','일본어 스피킹 1','정원 4명']]},
+ {d:'토', t:'토요반', s:[['10:30–12:50','N1 기초반 (N2 준비반)','6개월 완성'],['13:00–15:00','일본어 스피킹 1','정원 4명']]}
+];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rb = s => s.replace(/\{([^|}]+)\|([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
+let cur = 1;
+try { const h = +(location.hash.match(/^#l(\d)$/) || [])[1]; if (h >= 1 && h <= 8) cur = h; } catch (e) {}
+$('#heroPats').innerHTML = L.map(l => `<span>${String(l.n).padStart(2, '0')} ${esc(l.g[0].h.split(' · ')[0])}</span>`).join('');
+$('#days').innerHTML = DAYS.map(d => `<div class="day"><h3><span>${d.d}</span>${d.t}</h3>${d.s.map(s => `<div class="slot"><b>${s[0]}</b><div>${s[1]}<small>${s[2]}</small></div></div>`).join('')}</div>`).join('');
+
+const DRV = {
+  folder:'1ExV_4M0GQlwD7pVMAWtECgGiG8qM3yTV', pdf:'1UVNVqrpNRi2GwMmN6kGZUT84NgkYSOua',
+  g01:['1EWWDsZdj-J9RrWPMBkb-xxrfXkAhT672','1FynQdYbf1VFJLUJZE30aPi99EWCFZeYy'],
+  g02:['18fvYNLNwBTPfryIh8pWFiTVBGRFvf__n','1cYmMLiIf6DYyVYIWX5PvJD4DMWYnw5uw'],
+  g03:['1tYH8L-cQBEEePXIQQIE1kenw5JYMvHM4','1eX_Ve-St-Q5SEWQxFNiWNXOohOCp-v5h'],
+  g04:['1Wza7KCJfArHjnVQtZakotMXCGoh0Au8Q','1g1XQful5ZPmmhBD-K2lfvchA0DbYPzdq'],
+  g05:['1Zm8H6nXgpmRQF6mQHDP4-aBY_WuUuSBF','1vuxo2gkQYBvAn9ZLcT1U9Tav7i_YoREy'],
+  g06:['12b-HXcemZQPQWiATp1IoI7RW9Hp52M0D','1IcP1Q8tOSnyf9J6LUsjYk5yZdLEXISDe'],
+  g07:['1xnV-vLxZuVxTHLFkvf2O66omRglz0uGu','15zdESypAvvHM_8Y24Rchp0QHAXWBcPjz'],
+  g08:['1qsPEoTgGSBnmQpQ6a-gDN-8WAl96Buy3','1o-N4f3-HfOEh--kdrcUdLCkcwUlbvNot'],
+  g09:['1R8WQexnlup-lhCFHYpK6vsXhgHeLU7fK','1Oc3e53zDbzmoeT1FVjJJjojG8PXoKili'],
+  g10:['1mPozdAIXw7OGiWKwtWWiQZ5MUxDubG7P','1AFOqsrdTxiVjXAMq7XAQifObvn2o8aEs'],
+  g11:['1DLgHg4DAxxAp0n7vzMjIXVNWVbHvZxFk','1iItjKUSuRvqn5jTQFTI2BHWpYWlnwGvZ'],
+  g12:['1kqfj1iQIkTNOpS6ThA_OYdCtv5wZ1QmV','19xFjR77KFtv_iqmrcEyrXDXp3pfIsY35']
+};
+const dv = id => `https://drive.google.com/file/d/${id}/view`;
+function vcard(f, b, m) {
+  const d = DRV[f];
+  return `<div class="v"><video controls playsinline preload="none" poster="p/${f}.jpg" src="m/${f}.mp4"></video>
+  <div class="t"><b>${esc(b)}</b><span class="m">${esc(m)}</span>
+  ${d ? `<div class="dl"><a class="chip" href="${dv(d[0])}" target="_blank" rel="noopener">영상 받기</a><a class="chip" href="${dv(d[1])}" target="_blank" rel="noopener">자막</a></div>` : ''}</div></div>`;
+}
+function render() {
+  $('#tabs').innerHTML = L.map(l => `<button class="tab" role="tab" id="tab${l.n}" aria-selected="${l.n === cur}" data-n="${l.n}">${String(l.n).padStart(2, '0')}회<small>${l.g.some(g => g.v) ? '영상 있음' : ''}</small></button>`).join('');
+  const l = L[cur - 1], no = String(l.n).padStart(2, '0');
+  $('#pane').innerHTML = `
+    <h3 class="sub" style="margin-top:0">${no}회 · ${esc(l.t)}</h3>
+    <div class="goal"><b>오늘의 목표</b><span>${esc(l.goal)}</span></div>
+    <div class="gs">${l.g.map((g, i) => `<article class="g">
+      <h4><i>${i + 1}</i><span class="jp">${esc(g.h)}</span></h4><p class="d">${esc(g.d)}</p>
+      <div class="fm">${g.f.map(f => `<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
+      <ul class="ex">${g.ex.map(e => `<li><span class="jp">${rb(e[0])}</span><span class="ko">${esc(e[1])}</span></li>`).join('')}</ul>
+      <div class="tipx">${esc(g.tip)}</div></article>`).join('')}</div>
+    <h3 class="sub">문법 쇼츠 · 설명 + 예문 10개</h3>
+    <p class="note">한국어가 나오면 1.5초 안에 먼저 일본어로 말해 보세요. 그다음 원어민 발음을 따라 해요.</p>
+    <div class="shorts">${l.g.map((g, i) => g.v ? vcard(g.v.f, `${no}-${i + 1} ${g.h}`, g.v.m) : `<div class="ph"><b class="jp">${esc(g.h)}</b>영상 준비 중이에요</div>`).join('')}</div>
+    <h3 class="sub">바로 연습</h3>
+    <p class="note">빈칸을 채우고 문장 전체를 소리 내어 읽은 뒤 정답을 확인하세요.</p>
+    <ol class="qs">${l.q.map((q, i) => `<li><span class="n">${i + 1}</span><div>${esc(q[0])}<br><span class="jp">${rb(q[1])}</span>${q[2] ? `<span class="hint jp">${esc(q[2])}</span>` : ''}</div>
+      <div class="ans"><button class="chip" type="button" data-q="${i}" aria-expanded="false">정답 보기</button><div class="a" id="a${i}"><b>${esc(q[3])}</b>${esc(q[4])}</div></div></li>`).join('')}</ol>
+    <h3 class="sub">학습자료</h3>
+    <div class="doc"><div class="ic">PDF</div><div class="tx"><b>이지회화 일본어 핵심문법 8회 학습지</b><span>01~08회 문법 정리 · 바로 연습 · 정답과 해설 · 10쪽 · 인쇄용 PDF</span></div>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn o" href="${dv(DRV.pdf)}" target="_blank" rel="noopener">PDF 받기</a><a class="btn l" href="https://drive.google.com/drive/folders/${DRV.folder}" target="_blank" rel="noopener">자료 폴더 열기</a></div></div>`;
+  $('#dlmsg').textContent = '받기 버튼은 구글 드라이브로 열려요. 드라이브 화면 오른쪽 위 내려받기 아이콘을 누르면 저장돼요.';
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) { cur = +b.dataset.n; try { history.replaceState(null, '', '#l' + cur); } catch (err) {} render(); } });
+$('#tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  cur = Math.min(8, Math.max(1, cur + (e.key === 'ArrowRight' ? 1 : -1))); render(); $('#tab' + cur).focus();
+});
+$('#pane').addEventListener('click', e => {
+  const q = e.target.closest('[data-q]');
+  if (q) { const a = $('#a' + q.dataset.q), on = a.classList.toggle('on'); q.setAttribute('aria-expanded', on); q.textContent = on ? '정답 숨기기' : '정답 보기'; return; }
+});
+render();
+}
+</script>
+</body>
+</html>
