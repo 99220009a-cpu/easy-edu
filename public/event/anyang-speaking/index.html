@@ -50,8 +50,8 @@ section,footer{padding:clamp(72px,9vw,136px) var(--g)}.lead{color:var(--soft);ma
 <script>{
 const $=i=>document.getElementById(i);
 const T={101:'신정',102:'개강',104:'개강',105:'개강',123:'종강',127:'종강',128:'종강',130:'2월반',201:'2월반',202:'2월반',206:'휴강',207:'설날',208:'연휴',209:'연휴',212:'보강',224:'종강',226:'종강',227:'종강'},tcal=(id,m,n)=>{const f=new Date(2027,m-1,1).getDay();$(id).innerHTML='일월화수목금토'.split('').map(d=>`<b>${d}</b>`).join('')+'<div></div>'.repeat(f)+Array.from({length:n},(_,i)=>{const d=i+1,w=(f+i)%7,k=m*100+d,c=k>205&&k<210||k<102?'':k==212?'c1':k==226?'c2':['','c1','c2','c1','c2','','c3'][w];return `<div class="${c}">${d}<small>${T[k]||''}</small></div>`}).join('')};tcal('t1',1,31);tcal('t2',2,28);
-const kd=new Date(Date.now()+324e5),lf=Math.round((Date.UTC(2026,11,19)-Date.UTC(kd.getUTCFullYear(),kd.getUTCMonth(),kd.getUTCDate()))/864e5);
-if(lf>=0){$('dd').textContent='12월 19일(토)까지, '+(lf?`마감 ${lf}일 전입니다.`:'오늘 마감입니다.');$('spd').textContent='4주 또는 8주 과정입니다.';$('dl').hidden=false}
+const kd=new Date(Date.now()+324e5),lf=Math.round((Date.UTC(2026,11,24)-Date.UTC(kd.getUTCFullYear(),kd.getUTCMonth(),kd.getUTCDate()))/864e5);
+if(lf>=0){$('dd').textContent='12월 24일(목)까지, '+(lf?`마감 ${lf}일 전입니다.`:'오늘 마감입니다.');$('spd').textContent='4주 또는 8주 과정입니다.';$('dl').hidden=false}
 let tt;document.addEventListener('click',async v=>{if(!v.target.closest('a[href^="tel:"]'))return;let ok=0;try{await navigator.clipboard.writeText('031-465-6969');ok=1}catch{}$('tip').innerHTML='031-465-6969 전화 화면을 엽니다.<br>'+(ok?'전화 화면이 안 열리면 복사된 번호를 붙여넣으세요.':'전화 화면이 안 열리면 이 번호로 걸어주세요.');$('tip').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('tip').hidden=true,6000)});
 $('copy').onclick=async v=>{try{await navigator.clipboard.writeText('031-465-6969');v.target.textContent='복사했습니다'}catch{v.target.textContent='031-465-6969'}};
 }</script></body></html>
