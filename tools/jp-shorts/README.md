@@ -9,10 +9,11 @@ sh /home/claude/easy-edu/tools/jp-shorts/setup.sh
 ```
 폰트는 시스템 Noto Sans CJK와 Poppins를 쓴다. 필요한 것: python3, PIL, numpy, ffmpeg. 페이지 점검에는 playwright를 쓴다.
 
-## 현황 (2026-12-21)
+## 현황 (2026-12-21 오전)
 - 레벨1: 01~08회 24편 완성. 파일은 `public/jp/m/g01~g24`, 드라이브 폴더는 `1ExV_4M0GQlwD7pVMAWtECgGiG8qM3yTV`.
-- 레벨2: 01~02회 6편. 파일은 `public/jp/m/h01~h06`, 드라이브 폴더 '일본어 레벨2 중급문법'은 `1ITiu0aRZsRfqO_z27BZ9JNjafa9XITeN`.
-- 다음은 레벨2 03회(ことになる · ことにする · ようになる)와 04회(ようにする · やすい/にくい · なければならない). 파일은 h07~h12, cfg37~42, 데이터 폴더는 `/home/claude/gL2b`.
+- 레벨2: 01~04회 12편. 파일은 `public/jp/m/h01~h12`, 드라이브 폴더 '일본어 레벨2 중급문법'은 `1ITiu0aRZsRfqO_z27BZ9JNjafa9XITeN`.
+  - 03~04회(h07~h12, cfg37~42)는 `gs/mkL2b.py`(예문·화면)와 `gs/narrL2b.py`(나레이션 본문)로 만들었다. ElevenLabs 플로 '일본어 레벨2 03-04회 쇼츠'. 나레이션을 풍부하게(편당 약 1,000자) 쓰면 묶음 하나에 약 5,000크레딧이 든다.
+- 다음은 레벨2 05회(사이트 기준: ば·と·たら·なら ① · ② 등)와 06회. 파일은 h13~h18, cfg43~48, 데이터 폴더는 `/home/claude/gL2c`. 문법 목록은 `public/jp/index.html`의 레벨2 n:5, n:6을 따른다.
 
 ## 한 묶음(2회 = 6편) 만드는 순서
 1. ElevenLabs에서 `creative_create_flow`로 플로를 만들고, 모든 생성에 같은 flow_id를 쓴다.
