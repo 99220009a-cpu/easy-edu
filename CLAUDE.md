@@ -11,3 +11,4 @@
 - 페이지는 외부 의존 없이 한 파일 HTML로 만든다. claude.ai 전용 기능(window.claude 등)은 쓰지 않는다.
 - 일본어 쇼츠의 내려받기·자막 버튼은 구글 드라이브 `easy_student/일본어 레벨1 핵심문법` 폴더 링크를 쓴다 (`jp/index.html`의 DRV 표).
 - 커밋 메시지는 한국어로 짧게 쓴다. push한 뒤 바뀐 주소를 선생님께 알린다.
+- 일본어 문법 쇼츠 제작 도구와 순서는 `tools/jp-shorts/README.md`에 있다(공개 안 됨). 새 대화에서는 `sh tools/jp-shorts/setup.sh`부터 실행한다.

@@ -1,0 +1,48 @@
+# 일본어 문법 쇼츠 제작 도구
+
+이 폴더는 공개되지 않는다(사이트는 `public/`만 배포). 새 대화에서 쇼츠를 이어 만들 때 쓴다.
+
+## 준비
+```
+git clone https://github.com/99220009a-cpu/easy-edu /home/claude/easy-edu   # 이미 있으면 git pull
+sh /home/claude/easy-edu/tools/jp-shorts/setup.sh
+```
+폰트는 시스템 Noto Sans CJK와 Poppins를 쓴다. 필요한 것: python3, PIL, numpy, ffmpeg. 페이지 점검에는 playwright를 쓴다.
+
+## 현황 (2026-12-21)
+- 레벨1: 01~08회 24편 완성. 파일은 `public/jp/m/g01~g24`, 드라이브 폴더는 `1ExV_4M0GQlwD7pVMAWtECgGiG8qM3yTV`.
+- 레벨2: 01~02회 6편. 파일은 `public/jp/m/h01~h06`, 드라이브 폴더 '일본어 레벨2 중급문법'은 `1ITiu0aRZsRfqO_z27BZ9JNjafa9XITeN`.
+- 다음은 레벨2 03회(ことになる · ことにする · ようになる)와 04회(ようにする · やすい/にくい · なければならない). 파일은 h07~h12, cfg37~42, 데이터 폴더는 `/home/claude/gL2b`.
+
+## 한 묶음(2회 = 6편) 만드는 순서
+1. ElevenLabs에서 `creative_create_flow`로 플로를 만들고, 모든 생성에 같은 flow_id를 쓴다.
+   - 나레이션 6개: 음성 Hynu `FIuuCS62YwS9XKoQzTbD`, eleven_v4, generations_count 1. 일본어는 한글로 소리 나는 대로 쓴다.
+   - 예문 A 트랙(Tokiwa 남 `nz6YeX3ISAHOMxn7ht7O`)과 B 트랙(RIE 여 `SWIybEeLjrgjri3ZyY16`): 문장마다 빈 줄로 나누고 。로 끝낸다. 문법 하나당 5문장, 6문법이면 30문장. 来ない처럼 읽기가 헷갈리는 말은 트랙에 가나로 쓰고(こない), 화면 루비는 `{来|こ!}ない`처럼 `!`를 붙인다.
+   - 이미지 6장: gpt-image-2.5-sunburst, aspect_ratio 3:2, 실사, "no text".
+   - 비용은 묶음 하나에 약 3,700크레딧. 매번 `account_get_usage`로 남은 크레딧을 확인한다.
+2. 약 1분 뒤 음성 노드 8개에 `creative_transcribe_audio`(eleven_scribe_v1, 무료)를 돌린다. 그다음 `creative_get_flow_run_status`(_save_result_to_file)로 결과를 받는다.
+   - transcripts[].source.url에 생성 id가 들어 있다. 이 url에서 mp3를 받고, words는 type=='word'인 것만 [text,start,end]로 `words.json`에 저장한다.
+   - A/B 트랙의 words는 두 가지를 보정한다. 。 바로 뒤 토큰이 0.3초보다 길면 시작을 끝-0.2초로 당긴다. 그리고 모든 시각에 +0.255를 더한다.
+   - 느린 트랙을 만든다: `ffmpeg -i a.mp3 -af "atempo=0.85,adelay=300" -ar 44100 -ac 1 a_slow.wav` (b도 같게).
+   - 이미지는 generation_links의 download_url로 받아서 imgNN.jpg로 저장한다.
+3. `gs/mkL2.py`를 복사해 새 생성기를 만든다(D 경로, 번호, 내용 수정). 실행하면 cfgNN.py가 만들어진다. 레벨2는 LABEL='일본어 중급문법', LEVEL='이지회화 레벨2'.
+4. 점검:
+   - `python3 /tmp/diag2.py cfgNN`: loud cuts가 []여야 한다.
+   - `python3 /tmp/anch.py cfgNN`: 앵커가 모두 자기 구간 안에 있어야 한다.
+   - `python3 /tmp/row.py cfgNN`: 설명 화면 스틸을 눈으로 보고 넘치는 예문을 줄인다.
+5. 렌더(gs 폴더에서):
+   - `python3 r46.py cfgNN audio`와 `python3 r46.py cfgNN intro`를 먼저 돌린다.
+   - `body`는 두 개씩 병렬로 돌린다.
+   - 마지막으로 `mux`를 돌리고 `/tmp/chk.py cfgNN`으로 확인한다.
+6. 드라이브에 mp4와 srt를 올린다. `create_file`에 base64Content `sha256:<hex>:<경로>`와 disableConversionToGoogleType을 쓴다.
+7. 사이트를 고친다(`public/jp/index.html`).
+   - 해당 문법 항목의 `tip:'...'` 뒤에 `v:{f:'h07',m:'설명 + 예문 10개 · 2분 50초'}`를 붙인다.
+   - DRV 표에 `h07:['영상id','자막id']`를 추가한다.
+   - 파일 복사: `m/hNN.mp4`, `m/hNN.srt.txt`, 그리고 thumb.png를 540x960으로 줄인 `p/hNN.jpg`.
+   - `/tmp/shot.py`로 JS 오류를 확인한 뒤 `git pull --rebase`, 커밋(한국어), push 순서로 올린다.
+
+## 나레이션 대본 규칙 (gshort.py가 이 구조를 읽는다)
+- 순서: 도입 → "첫째," "둘째," "셋째," "넷째,"로 시작하는 문단 → "그럼 예문 열 개로 연습해 볼게요. 한국어를 듣고, 일본어로 먼저 말해 보세요." → 한국어 예문 10줄(줄마다 . 또는 ?로 끝냄, A0,B0,A1,B1… 순서) → "잘했어요! 예문을 여러 번 따라 말해 보세요."
+- "그럼"은 위 문장에서만 쓴다.
+- EXPL의 ex_t와 tip_t에는 그 문단 안에 실제로 나오는 한글 단어의 앞부분을 쓴다. 예문을 말하는 곳과 팁을 말하는 곳을 가리킨다.
+- 대사 마지막에는 실제 사용 팁을 넣고 4개 항목으로 풍부하게 설명한다(선생님 의견 반영).
