@@ -12,3 +12,4 @@
 - 일본어 쇼츠의 내려받기·자막 버튼은 구글 드라이브 `easy_student/일본어 레벨1 핵심문법` 폴더 링크를 쓴다 (`jp/index.html`의 DRV 표).
 - 커밋 메시지는 한국어로 짧게 쓴다. push한 뒤 바뀐 주소를 선생님께 알린다.
 - 일본어 문법 쇼츠 제작 도구와 순서는 `tools/jp-shorts/README.md`에 있다(공개 안 됨). 새 대화에서는 `sh tools/jp-shorts/setup.sh`부터 실행한다.
+- 겨울방학 홍보 페이지(`public/event/`) 작업 현황과 방법은 `tools/event/README.md`에 있다(공개 안 됨). 새 대화에서는 그 문서를 먼저 읽고 `sh tools/event/setup.sh`를 실행한다.
