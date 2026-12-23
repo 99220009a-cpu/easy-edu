@@ -35,9 +35,11 @@ button{cursor:pointer}
 .app{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh}
 aside.side{background:var(--sidebar);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
 .brand{display:flex;gap:10px;align-items:center}
-.logo{border-radius:10px;border:1px solid var(--line);background:#fff;flex:none;display:block}
-.brand b{display:block;font:800 14px "Plus Jakarta Sans",sans-serif;letter-spacing:.02em}
-.brand span{font-size:13px;color:var(--muted)}
+.logo{flex:none;display:block;border-radius:50%;box-shadow:0 2px 8px #a33f6330}
+.logo+div{border-left:1.5px solid #e3a3bd;padding:5px 0 5px 11px}
+.brand b{display:block;font:800 16px/1.25 "Plus Jakarta Sans",sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.brand b i{font-style:normal;color:#c8156b}
+.brand span{font-size:15px;font-weight:700;color:var(--muted)}
 .prog{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
 .prog .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
 .prog .row em{font-style:normal;color:var(--primary)}
@@ -75,14 +77,14 @@ dialog.how2::backdrop{background:#42263599}
  aside.side{display:none}
  .mtop{display:block;background:var(--sidebar);border-bottom:1px solid var(--line);padding:12px 16px}
  .mtop .brand{justify-content:space-between}
- .mtop .mm{font:700 13px "Plus Jakarta Sans",sans-serif;color:var(--muted)}
+ .mtop .brand .mm{font:700 12px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--muted);text-align:right}
  .mtop label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
  .mtop select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;font-weight:700;color:var(--seltext)}
 }
 </style>
 <div class="app">
 <aside class="side" aria-label="회차 목록">
-  <div class="brand"><img class="logo" src="logo.png" alt="" width="68" height="42"><div><b id="sBrand">EASY ENGLISH SB</b><span id="sAcad"></span></div></div>
+  <div class="brand"><img class="logo" src="logo-round.png" alt="" width="76" height="76"><div><b id="sBrand">EASY ENGLISH <i>SB</i></b><span id="sAcad"></span></div></div>
   <div class="prog"><div class="row"><span>나의 학습 진도</span><em id="sProg">0 / 8</em></div><div class="bar"><i id="sBar" style="width:0"></i></div></div>
   <button class="inst" data-inst><img src="icon-192.png" alt="" width="52" height="52"><span><b>SB영어회화 앱 아이콘</b><small>눌러서 바탕화면에 추가하기</small></span></button>
   <h2 id="sListH">회차별 학습</h2>
@@ -92,7 +94,7 @@ dialog.how2::backdrop{background:#42263599}
 
 <div>
 <header class="mtop">
-  <div class="brand"><div style="display:flex;gap:10px;align-items:center"><img class="logo" src="logo.png" alt="" width="68" height="42"><div><b id="mBrand">EASY ENGLISH SB</b><span id="mAcad" style="font-size:13px;color:var(--muted)"></span></div></div><span class="mm" id="mMonth"></span></div>
+  <div class="brand"><div style="display:flex;gap:10px;align-items:center"><img class="logo" src="logo-round.png" alt="" width="76" height="76"><div><b id="mBrand">EASY ENGLISH <i>SB</i></b><span id="mAcad"></span></div></div><span class="mm" id="mMonth"></span></div>
   <button class="inst" data-inst><img src="icon-192.png" alt="" width="52" height="52"><span><b>SB영어회화 앱 아이콘</b><small>눌러서 바탕화면에 추가하기</small></span></button>
   <label for="usel">회차 선택</label>
   <select id="usel"></select>
@@ -1149,7 +1151,7 @@ const store = {
 const tts = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
 
 function shell() {
-  for (const id of ['sBrand', 'mBrand']) $(id).textContent = C.brand;
+  for (const id of ['sBrand', 'mBrand']) $(id).innerHTML = esc(C.brand).replace(/ SB$/, ' <i>SB</i>');
   for (const id of ['sAcad', 'mAcad']) $(id).textContent = C.academy;
   $('mMonth').textContent = C.monthEn;
   $('bkT').textContent = C.book.title; const bo = isOpen(C.book);
