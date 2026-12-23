@@ -1,0 +1,31 @@
+{
+ "name": "이지어학원 일본어회화",
+ "short_name": "일본어회화",
+ "id": "/jp/",
+ "start_url": "/jp/",
+ "scope": "/jp/",
+ "display": "standalone",
+ "lang": "ko",
+ "background_color": "#fbf8f3",
+ "theme_color": "#fbf8f3",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

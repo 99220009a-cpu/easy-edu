@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이지회화 기초 일본어 학생 페이지</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="일본어회화"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fbf8f3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&family=Noto+Sans+JP:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,12 +31,17 @@ a{color:inherit}html{scroll-padding-top:72px}
 <style>
 nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:62px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:18px;margin-right:auto;text-decoration:none}.logo span{color:var(--org)}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;padding:5px 0}
+.logo img{flex:none;display:block;border-radius:50%;box-shadow:0 2px 8px #1e2a4a30}
+.logo>span{border-left:1.5px solid var(--org);padding:3px 0 3px 10px;line-height:1.25}
+.logo b{display:block;font-weight:800;font-size:16px;letter-spacing:.01em;white-space:nowrap}.logo b i{font-style:normal;color:var(--org)}
+.logo small{display:block;font-size:14px;font-weight:700;color:var(--soft)}
+@media(max-width:600px){nav.top .wrap{gap:2px 16px;padding-bottom:6px}.logo img{width:44px;height:44px}nav.top a.n{font-size:14px}}
 nav.top a.n{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px}
 nav.top a.n:hover{color:var(--ink)}
 </style>
 <nav class="top"><div class="wrap">
-  <a class="logo" href="#lessons">이지회화 기초 일본어 <span>·</span> 이지어학원</a>
+  <a class="logo" href="#lessons" aria-label="EASY JAPANESE 이지어학원"><img src="logo-round.png" alt="" width="52" height="52"><span><b>EASY <i>JAPANESE</i></b><small>이지어학원</small></span></a>
   <a class="n" href="#lessons">회차별 문법</a><a class="n" href="#teacher">강사 소개</a><a class="n" href="#time">수업 시간</a><a class="n" href="#faq">자주 묻는 질문</a>
 </div></nav>
 
@@ -47,6 +56,15 @@ nav.top a.n:hover{color:var(--ink)}
 .hero figure{margin:0;border-radius:22px;overflow:hidden;box-shadow:0 18px 50px #0006;position:relative}
 .hero figure img{display:block;width:100%;height:auto}
 .hero figcaption{position:absolute;left:14px;bottom:14px;background:#fffffff0;color:#1e2a4a;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px}
+.inst{display:flex;align-items:center;gap:12px;width:100%;max-width:340px;text-align:left;margin-top:16px;background:#ffffff12;color:#fff;border:1px solid #ffffff33;border-radius:14px;padding:10px 12px;font:inherit;cursor:pointer}
+.inst:hover{background:#ffffff22}.inst[hidden]{display:none}.inst img{border-radius:12px;flex:none;background:#fff}
+.inst b{display:block;font-size:15px;line-height:1.3}.inst small{font-size:13px;color:#c9d3ea}
+.inst:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+dialog.how2{border:0;border-radius:20px;padding:24px;width:min(400px,calc(100vw - 32px));color:var(--ink);background:var(--card)}
+dialog.how2::backdrop{background:#0f1a2c99}
+.how2 img{display:block;margin:0 auto 12px;border-radius:18px;border:1px solid var(--line)}
+.how2 h2{font-size:21px;text-align:center}.how2 ol{padding-left:22px;margin:14px 0}.how2 li{margin:8px 0}.how2 p{margin:12px 0}
+.how2 .btn{width:100%;margin-top:8px;text-align:center}
 .pats{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .pats span{font-size:14px;background:#ffffff14;border:1px solid #ffffff2a;border-radius:8px;padding:4px 10px}
 @media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}}
@@ -57,6 +75,7 @@ nav.top a.n:hover{color:var(--ink)}
     <h1>말하면서 익히는<br>일본어 핵심문법 48</h1>
     <p>레벨마다 8회, 한 회에 문법 3개씩. 레벨1(기초) 24개에 이어 레벨2(중급) 24개까지. 공식과 후리가나 예문으로 이해하고, 쇼츠 영상으로 한국어를 보자마자 일본어로 말해 봐요. 마지막엔 바로 연습 3문제로 확인!</p>
     <div class="acts"><a class="btn o" href="#lessons">01회부터 시작하기</a><a class="btn l" href="#lv2-l1" id="goL2">레벨2 보기</a><a class="btn l" href="#teacher">강사 소개</a></div>
+    <button class="inst" type="button" data-inst><img src="icon-192.png" alt="" width="52" height="52"><span><b>일본어회화 앱 아이콘</b><small>눌러서 바탕화면에 추가하기</small></span></button>
     <div class="pats jp" id="heroPats"></div>
   </div>
   <figure><img src="p/hero.jpg" alt="교실에서 이름 카드를 들고 자기소개하는 학생과 손가락으로 아니라고 표시하는 친구 웹툰 그림" width="1400" height="933"><figcaption>01회 · です / ではありません</figcaption></figure>
@@ -96,6 +115,11 @@ p.note{color:var(--soft);margin:0 0 14px;font-size:15px}
 .v video{display:block;width:100%;aspect-ratio:9/16;background:#101828}
 .v .t{padding:10px 12px 12px}.v b{display:block;font-size:15px}.v .m{font-size:13px;color:var(--soft)}
 .v .dl{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.rec{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--sky);border-radius:14px;padding:12px 16px;margin:-8px 0 22px}
+.rec b{color:var(--ink);flex:none}.rec a{text-decoration:none}.rec small{flex-basis:100%;color:var(--soft);font-size:13px}
+.v{position:relative}.vgo{position:absolute;left:0;right:0;top:0;aspect-ratio:9/16;display:grid;place-items:center;background:none;border:0;cursor:pointer;padding:0}
+.vgo span{width:64px;height:64px;border-radius:50%;background:#000000a0;color:#fff;font-size:26px;display:grid;place-items:center;padding-left:4px}
+.vgo[hidden]{display:none}.vmsg{font-size:13px;color:var(--soft);margin:4px 0 0}.vmsg:empty{display:none}
 .ph{border:2px dashed var(--line);border-radius:16px;aspect-ratio:9/16;display:grid;place-content:center;text-align:center;padding:16px;color:var(--soft);font-size:14px}
 .ph b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 .chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:600 13px "Noto Sans KR",sans-serif;padding:6px 10px;min-height:32px;cursor:pointer}
@@ -374,17 +398,46 @@ const DRV = {
 const dv = id => `https://drive.google.com/file/d/${id}/view`;
 function vcard(f, b, m) {
   const d = DRV[f];
-  return `<div class="v"><video controls playsinline preload="none" poster="p/${f}.jpg" src="m/${f}.mp4"></video>
-  <div class="t"><b>${esc(b)}</b><span class="m">${esc(m)}</span>
+  return `<div class="v"><video controls playsinline preload="none" poster="p/${f}.jpg" data-src="m/${f}.mp4"></video><button class="vgo" type="button" data-v aria-label="${esc(b)} 영상 재생"><span>▶</span></button>
+  <div class="t"><b>${esc(b)}</b><span class="m">${esc(m)}</span><p class="vmsg" aria-live="polite"></p>
   ${d ? `<div class="dl"><a class="chip" href="${dv(d[0])}" target="_blank" rel="noopener">영상 받기</a><a class="chip" href="${dv(d[1])}" target="_blank" rel="noopener">자막</a></div>` : ''}</div></div>`;
 }
+// 수업 녹화: 회차에 rec: [{date:'1월 5일', label:'1시간 30분', url:'https://...', pw:true}] 를 넣으면 「영상 다시보기」가 나타나요.
+function recHTML(l) {
+  const r = (l.rec || []).filter(x => /^https:\/\//.test(x.url || ''));
+  if (!r.length) return '';
+  return `<div class="rec"><b>수업 녹화</b>${r.map(x => `<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener">영상 다시보기 · ${esc(x.date || '')}${x.label ? ' · ' + esc(x.label) : ''}</a>`).join('')}${r.some(x => x.pw) ? '<small>비밀번호를 물으면 수업 시간에 선생님이 알려 준 비밀번호를 넣으세요.</small>' : ''}</div>`;
+}
+// 이 사이트 서버는 영상을 중간부터 보내지 못해서(Range 미지원), 학생이 누른 영상만 통째로 받아 재생해요(아이폰 재생·중간 이동).
+const blobs = [];
+document.addEventListener('play', e => { for (const o of document.querySelectorAll('video')) if (o !== e.target) o.pause(); }, true);
+async function playV(btn) {
+  const v = btn.previousElementSibling, msg = btn.parentNode.querySelector('.vmsg');
+  if (v.dataset.busy) return; v.dataset.busy = 1; btn.hidden = true;
+  try {
+    msg.textContent = '영상을 불러오고 있어요… 0%';
+    const r = await fetch(v.dataset.src); if (!r.ok) throw new Error(r.status);
+    const total = +r.headers.get('content-length') || 0, parts = []; let got = 0;
+    for (const rd = r.body.getReader();;) {
+      const {done, value} = await rd.read(); if (done) break;
+      parts.push(value); got += value.length;
+      msg.textContent = '영상을 불러오고 있어요… ' + (total ? Math.min(100, Math.round(got / total * 100)) + '%' : (got / 1e6).toFixed(1) + 'MB');
+    }
+    if (!v.isConnected) return;
+    const u = URL.createObjectURL(new Blob(parts, {type: 'video/mp4'})); blobs.push(u);
+    v.src = u; msg.textContent = ''; v.play().catch(() => {});
+  } catch (e) {
+    msg.textContent = '영상을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'; btn.hidden = false;
+  } finally { delete v.dataset.busy; }
+}
 function render() {
+  while (blobs.length) URL.revokeObjectURL(blobs.pop());
   $('#lvs').innerHTML = [1, 2].map(k => `<button class="lv" type="button" data-lv="${k}" aria-pressed="${k === lv}">${LV[k].k}</button>`).join('');
   $('#tabs').innerHTML = A().map(l => `<button class="tab" role="tab" id="tab${l.n}" aria-selected="${l.n === cur}" data-n="${l.n}">${String(l.n).padStart(2, '0')}회<small>${l.g.some(g => g.v) ? '영상 있음' : ''}</small></button>`).join('');
   const l = A()[cur - 1], no = String(l.n).padStart(2, '0'), pre = lv === 2 ? 'L2-' : '';
   $('#pane').innerHTML = `
     <h3 class="sub" style="margin-top:0">${LV[lv].k} · ${no}회 · ${esc(l.t)}</h3>
-    <div class="goal"><b>오늘의 목표</b><span>${esc(l.goal)}</span></div>
+    <div class="goal"><b>오늘의 목표</b><span>${esc(l.goal)}</span></div>${recHTML(l)}
     <div class="gs">${l.g.map((g, i) => `<article class="g">
       <h4><i>${i + 1}</i><span class="jp">${esc(g.h)}</span></h4><p class="d">${esc(g.d)}</p>
       <div class="fm">${g.f.map(f => `<div><small>${esc(f[0])}</small><b>${esc(f[1])}</b></div>`).join('')}</div>
@@ -410,11 +463,37 @@ $('#tabs').addEventListener('keydown', e => {
   cur = Math.min(8, Math.max(1, cur + (e.key === 'ArrowRight' ? 1 : -1))); render(); $('#tab' + cur).focus();
 });
 $('#pane').addEventListener('click', e => {
+  const pv = e.target.closest('[data-v]'); if (pv) { playV(pv); return; }
   const q = e.target.closest('[data-q]');
   if (q) { const a = $('#a' + q.dataset.q), on = a.classList.toggle('on'); q.setAttribute('aria-expanded', on); q.textContent = on ? '정답 숨기기' : '정답 보기'; return; }
 });
 window.addEventListener('hashchange', () => { const m = location.hash.match(/^#(?:lv(\d)-)?l(\d)$/); if (!m) return; lv = m[1] === '2' ? 2 : 1; cur = +m[2] || 1; render(); $('#lessons').scrollIntoView(); });
 render();
+}
+</script>
+<dialog class="how2" id="how2" aria-labelledby="h2T"><img src="icon-192.png" alt="일본어회화 앱 아이콘" width="96" height="96"><h2 id="h2T">바탕화면에 추가하기</h2><div id="h2B"></div><button class="btn l" id="h2X" type="button">닫기</button></dialog>
+<script>
+{ // 바탕화면 아이콘(앱) 추가
+const $ = id => document.getElementById(id), ua = navigator.userAgent, url = 'https://easy-edu.kr/jp/';
+const btns = document.querySelectorAll('[data-inst]');
+const hide = () => btns.forEach(b => b.hidden = true);
+const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+const kakao = /KAKAOTALK/i.test(ua), inapp = kakao || /NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
+let ask = null;
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) hide();
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+addEventListener('appinstalled', hide);
+const guide = () => inapp
+  ? `<p>지금 화면(${kakao ? '카카오톡' : '앱 안의 브라우저'})에서는 아이콘을 만들 수 없어요. ${ios ? 'Safari' : 'Chrome'}에서 열어 주세요.</p>` + (kakao ? `<a class="btn o" href="kakaotalk://web/openExternal?url=${encodeURIComponent(url)}">다른 브라우저로 열기</a>` : '<p>화면의 메뉴(⋯)에서 ‘다른 브라우저로 열기’를 누르세요.</p>')
+  : ios ? '<ol><li>화면 아래의 <b>공유 버튼(네모와 위쪽 화살표)</b>을 누르세요. 안 보이면 <b>⋯</b>를 먼저 누르세요.</li><li><b>홈 화면에 추가</b>를 누르세요.</li><li>오른쪽 위 <b>추가</b>를 누르면 끝나요.</li></ol>'
+  : /Android/.test(ua) ? '<ol><li>브라우저 메뉴(<b>⋮</b> 또는 <b>≡</b>)를 누르세요.</li><li><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 누르세요.</li><li><b>추가</b>(설치)를 누르면 끝나요.</li></ol>'
+  : '<p>휴대폰에서 <b>easy-edu.kr/jp</b>을 연 뒤 이 아이콘을 누르면 바탕화면에 추가할 수 있어요.</p>';
+btns.forEach(b => b.addEventListener('click', async () => {
+  if (ask) { const p = ask; ask = null; p.prompt(); await p.userChoice; return; }
+  $('h2B').innerHTML = guide(); $('how2').showModal();
+}));
+$('h2X').addEventListener('click', () => $('how2').close());
 }
 </script>
 </body>
