@@ -35,7 +35,7 @@ button{cursor:pointer}
 .app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
 aside.side{background:var(--sidebar);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
 .brand{display:flex;gap:10px;align-items:center}
-.mark{width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font:800 20px "Plus Jakarta Sans",sans-serif;flex:none}
+.logo{border-radius:10px;border:1px solid var(--line);background:#fff;flex:none;display:block}
 .brand b{display:block;font:800 14px "Plus Jakarta Sans",sans-serif;letter-spacing:.02em}
 .brand span{font-size:13px;color:var(--muted)}
 .prog{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
@@ -82,7 +82,7 @@ dialog.how2::backdrop{background:#42263599}
 </style>
 <div class="app">
 <aside class="side" aria-label="회차 목록">
-  <div class="brand"><div class="mark" aria-hidden="true">E.</div><div><b id="sBrand">EASY ENGLISH</b><span id="sAcad"></span></div></div>
+  <div class="brand"><img class="logo" src="logo.png" alt="" width="68" height="42"><div><b id="sBrand">EASY ENGLISH SB</b><span id="sAcad"></span></div></div>
   <div class="prog"><div class="row"><span>나의 학습 진도</span><em id="sProg">0 / 8</em></div><div class="bar"><i id="sBar" style="width:0"></i></div></div>
   <button class="inst" data-inst><img src="icon-192.png" alt="" width="52" height="52"><span><b>SB영어회화 앱 아이콘</b><small>눌러서 바탕화면에 추가하기</small></span></button>
   <h2 id="sListH">회차별 학습</h2>
@@ -92,7 +92,7 @@ dialog.how2::backdrop{background:#42263599}
 
 <div>
 <header class="mtop">
-  <div class="brand"><div style="display:flex;gap:10px;align-items:center"><div class="mark" aria-hidden="true">E.</div><div><b id="mBrand">EASY ENGLISH</b><span id="mAcad" style="font-size:13px;color:var(--muted)"></span></div></div><span class="mm" id="mMonth"></span></div>
+  <div class="brand"><div style="display:flex;gap:10px;align-items:center"><img class="logo" src="logo.png" alt="" width="68" height="42"><div><b id="mBrand">EASY ENGLISH SB</b><span id="mAcad" style="font-size:13px;color:var(--muted)"></span></div></div><span class="mm" id="mMonth"></span></div>
   <button class="inst" data-inst><img src="icon-192.png" alt="" width="52" height="52"><span><b>SB영어회화 앱 아이콘</b><small>눌러서 바탕화면에 추가하기</small></span></button>
   <label for="usel">회차 선택</label>
   <select id="usel"></select>
@@ -283,7 +283,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
 <script type="application/json" id="course">
 {
  "academy": "이지어학원",
- "brand": "EASY ENGLISH",
+ "brand": "EASY ENGLISH SB",
  "program": "이지회화 영어회화",
  "level": "Step Basic",
  "month": "2027년 1월",
