@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="출결체크">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<title>출결체크</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;overflow:hidden}
+#wrap{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+iframe{width:100%;height:100%;border:0;display:block}
+</style>
+</head>
+<body>
+<div id="wrap"><iframe id="app" allow="autoplay; fullscreen" title="학원 출결 체크"></iframe></div>
+<script>
+// ▼ 출결 체크 웹 앱 주소 (Apps Script > 배포 관리의 웹 앱 URL). 주소가 바뀌면 여기만 고치세요.
+var APP_URL = 'https://script.google.com/macros/s/AKfycbypdH_4m60RO6vOnxD7nuQw5GWDvdp4RE18Vvq1hAM_S4loZe9Zc5_lR1XASyPUwEFY/exec';
+var BRANCHES = ['송파점','서울대점','안양점','수원역점','안산점','금정점'];
+
+var branch = new URLSearchParams(location.search).get('branch') || '';
+if (BRANCHES.indexOf(branch) >= 0) { try { localStorage.setItem('kioskBranch', branch); } catch (e) {} }
+else { try { branch = localStorage.getItem('kioskBranch') || ''; } catch (e) { branch = ''; } }
+document.getElementById('app').src = APP_URL + (BRANCHES.indexOf(branch) >= 0 ? '?branch=' + encodeURIComponent(branch) : '');
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
