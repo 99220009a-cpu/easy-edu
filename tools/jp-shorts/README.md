@@ -11,6 +11,7 @@ sh /home/claude/easy-edu/tools/jp-shorts/setup.sh
 
 ## 현황 (2026-12-21 오전)
 - 레벨1: 01~08회 24편 완성. 파일은 `public/jp/m/g01~g24`, 드라이브 폴더는 `1ExV_4M0GQlwD7pVMAWtECgGiG8qM3yTV`.
+- 레벨2 1~8회(h01~h08)는 2026-12-23 교재 '이지회화 레벨2 핵심문법 (8회-1)' 기준으로 다시 만들었다(`gs/mkL2r.py`, `gs/narrL2r.py`, cfg51~58, 데이터 `/home/claude/gL2r`, ElevenLabs 플로 '일본어 레벨2 01-08회 쇼츠 (교재 개정판)'). 설명 4항목 = 교재 CHECK POINT 3개 + 교재 추가 포인트, 예문 10개는 교재 문장. 화면 번호는 'UNIT 01'. 강조 괄호 [] 안에는 후리가나를 넣을 수 없다. 제목은 12자 안팎으로 짧게(상단 라벨과 겹침).
 - 레벨2: 01~04회 12편. 파일은 `public/jp/m/h01~h12`, 드라이브 폴더 '일본어 레벨2 중급문법'은 `1ITiu0aRZsRfqO_z27BZ9JNjafa9XITeN`.
   - 03~04회(h07~h12, cfg37~42)는 `gs/mkL2b.py`(예문·화면)와 `gs/narrL2b.py`(나레이션 본문)로 만들었다. ElevenLabs 플로 '일본어 레벨2 03-04회 쇼츠'. 나레이션을 풍부하게(편당 약 1,000자) 쓰면 묶음 하나에 약 5,000크레딧이 든다.
 - 다음은 레벨2 05회(사이트 기준: ば·と·たら·なら ① · ② 등)와 06회. 파일은 h13~h18, cfg43~48, 데이터 폴더는 `/home/claude/gL2c`. 문법 목록은 `public/jp/index.html`의 레벨2 n:5, n:6을 따른다.
