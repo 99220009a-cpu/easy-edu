@@ -1138,9 +1138,9 @@ const sentences = t => (String(t).match(/[^.!?]+[.!?]+/g) || [t]).map(s => s.tri
 const arrows = t => sentences(t).map(s => { const k = s.lastIndexOf(' '), head = k < 0 ? '' : s.slice(0, k + 1), last = s.slice(k + 1);
   return esc(head) + `<span class="nw">${esc(last)}<span class="ar" aria-hidden="true">${s.endsWith('?') && !WH.test(s) ? '↗' : '↘'}</span></span>`; }).join(' ');
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
-// 여는 날짜는 아래 course 자료의 open(한국 시간 자정). 주소 끝에 #preview를 붙이면 선생님 미리보기로 모두 열려요.
+// 여는 날짜는 아래 course 자료의 open 날짜 오전 8시(한국 시간). 주소 끝에 #preview를 붙이면 선생님 미리보기로 모두 열려요.
 const preview = location.hash === '#preview';
-const isOpen = x => preview || !x.open || Date.now() >= Date.parse(x.open + 'T00:00:00+09:00');
+const isOpen = x => preview || !x.open || Date.now() >= Date.parse(x.open + 'T08:00:00+09:00');
 const md = x => { const [, m, d] = x.open.split('-').map(Number); return `${m}월 ${d}일`; };
 const TABS = ['dialog', 'lesson', 'shorts', 'book'];
 let C, U, cur = 1, tab = 'dialog', mode = 'both', showAr = true, done = [];
@@ -1155,12 +1155,12 @@ function shell() {
   for (const id of ['sAcad', 'mAcad']) $(id).textContent = C.academy;
   $('mMonth').textContent = C.monthEn;
   $('bkT').textContent = C.book.title; const bo = isOpen(C.book);
-  $('bkD').textContent = bo ? C.book.desc : `${md(C.book)}(월)에 열려요`; $('bkA').hidden = !bo; if (bo) $('bkA').href = C.book.file;
+  $('bkD').textContent = bo ? C.book.desc : `${md(C.book)}(월) 오전 8시에 열려요`; $('bkA').hidden = !bo; if (bo) $('bkA').href = C.book.file;
   $('ulist').innerHTML = U.map(u => `<li data-n="${u.n}" class="${isOpen(u) ? '' : 'lock'}"><button data-n="${u.n}"><span class="no">${u.n}</span><span><span class="t">${esc(u.title)}</span><span class="k">${esc(u.topic)}</span></span>${isOpen(u) ? '<span class="ok" aria-hidden="true">✓</span>' : `<span class="od">${md(u).replace('월 ', '/').replace('일', '')} 오픈</span>`}</button></li>`).join('');
   $('usel').innerHTML = U.map(u => `<option value="${u.n}">${u.n}회차 · ${esc(u.title)} · ${isOpen(u) ? esc(u.topic) : md(u) + ' 오픈'}</option>`).join('');
   $('steps').innerHTML = C.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('');
   $('chap').innerHTML = C.chapters.map((c, i) => `<button data-i="${i}" aria-current="false"><b>${esc(c.label)}</b><span>${esc(c.name)}</span><small>${fmt(c.t)}${C.chapters[i + 1] ? ' – ' + fmt(C.chapters[i + 1].t) : ' – ' + esc(C.lessonLength)}</small></button>`).join('');
-  $('bAllT').textContent = `${C.book.title} (${C.book.desc.split(' · ')[0]})`; $('bAllD').textContent = bo ? C.book.desc + ' · 모든 회차의 말하기 훈련과 롤플레이' : `${md(C.book)}(월)에 열려요`; $('bAllO').hidden = !bo; $('bAllS').hidden = !bo; if (bo) { $('bAllO').href = $('bAllS').href = C.book.file; $('bAllS').download = `Easy English ${C.level} UNIT 01-08.pdf`; }
+  $('bAllT').textContent = `${C.book.title} (${C.book.desc.split(' · ')[0]})`; $('bAllD').textContent = bo ? C.book.desc + ' · 모든 회차의 말하기 훈련과 롤플레이' : `${md(C.book)}(월) 오전 8시에 열려요`; $('bAllO').hidden = !bo; $('bAllS').hidden = !bo; if (bo) { $('bAllO').href = $('bAllS').href = C.book.file; $('bAllS').download = `Easy English ${C.level} UNIT 01-08.pdf`; }
   $('foot').textContent = `${C.academy} · Easy English ${C.level} · ${C.month} 학생용 학습실`;
   $('ttsNote').textContent = tts ? '▶ 버튼은 이 기기의 음성으로 읽어 줘요. 원어민 영상의 목소리와는 달라요.' : '';
 }
@@ -1230,8 +1230,8 @@ function render() {
   progress();
   if (!open) {
     for (const v of document.querySelectorAll('video')) drop(v);
-    $('lockT').textContent = `${u.n}회차는 ${md(u)} 월요일에 열려요`;
-    $('lockD').textContent = '매주 월요일에 2회차씩 새로 열립니다. 대화 영상, 수업 영상, 쇼츠, 교재를 함께 볼 수 있어요.';
+    $('lockT').textContent = `${u.n}회차는 ${md(u)} 월요일 오전 8시에 열려요`;
+    $('lockD').textContent = '매주 월요일 오전 8시에 2회차씩 새로 열립니다. 대화 영상, 수업 영상, 쇼츠, 교재를 함께 볼 수 있어요.';
     return;
   }
   $('goPdf').href = u.pdf.file;
