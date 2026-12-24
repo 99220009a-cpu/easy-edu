@@ -308,7 +308,8 @@ function compare(a,mine){
 }
 
 // 말한 단어 확인
-const words=s=>s.toLowerCase().replace(/[’‘]/g,"'").replace(/\bi am\b/g,"i'm").replace(/\bit is\b/g,"it's").replace(/\bthat is\b/g,"that's").replace(/\bgonna\b/g,'going to').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+const num=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const words=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b\d+\b/g,d=>num[d]||d).replace(/[’‘]/g,"'").replace(/\bi am\b/g,"i'm").replace(/\bit is\b/g,"it's").replace(/\bthat is\b/g,"that's").replace(/\bgonna\b/g,'going to').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
 function match(target,said){
   const a=words(target),b=words(said),n=a.length,m=b.length,t=Array.from({length:n+1},()=>Array(m+1).fill(0));
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);

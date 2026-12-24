@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2회차 1인칭 대화 연습</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light;--bg:#f8e0e9;--card:#fff;--ink:#422635;--soft:#7a5667;--main:#a33f63;--line:#e0b3c4;--ok:#1f6b47}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;min-height:48px}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+main{min-height:100%;display:flex;flex-direction:column}
+.scene{position:relative;height:54vh;height:54dvh;min-height:330px;background:#2b2024;overflow:hidden}
+.scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 5%}
+.w video{object-position:50% 14%}
+#q{opacity:0}
+.tag{position:absolute;top:14px;left:16px;margin:0;background:#fff;border-radius:10px;padding:5px 12px;font-size:15px;font-weight:700;line-height:1.4}
+.ask{position:absolute;left:12px;right:12px;bottom:12px;background:#422635f0;color:#fff;border-radius:16px;padding:12px 16px}
+.ask p{margin:0}
+.ask .en{font-size:21px;font-weight:700;line-height:1.3}
+.ask .ko{color:#ffda55;margin-top:2px}
+.ask div{display:flex;gap:8px;margin-top:8px}
+.ask button{background:#ffffff24;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-size:15px}
+.swap{position:absolute;top:10px;right:14px;background:#fff;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-size:15px;font-weight:700}
+</style>
+<style>
+.pickbox{max-width:620px;margin:0 auto;padding:22px 16px 28px}
+.pickbox .no{margin:0;font-weight:700;color:var(--main)}
+.pickbox h2{font-size:29px;line-height:1.25;margin:2px 0 4px}
+.pickbox p{margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cards button{display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:0;background:var(--card);border-radius:18px;overflow:hidden;text-align:left;border:3px solid transparent}
+.cards button:hover{border-color:var(--main)}
+.cards img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.cards span{display:block;padding:0 12px}
+.cards .who{font-size:19px;font-weight:700;padding-top:10px}
+.cards .me{color:var(--main);font-weight:700}
+.cards .how{font-size:15px;color:var(--soft);padding-bottom:12px;line-height:1.4}
+</style>
+<section class="pickbox" id="pickbox">
+  <p class="no">2회차 카페</p>
+  <h2>누구와 대화할까요?</h2>
+  <p>고른 사람이 화면에 나와 말해요.</p>
+  <div class="cards">
+    <button type="button" id="pickA"><img src="m/card.jpg" alt="카페에서 라떼를 들고 웃는 남자 동료"><span class="who">B 남자 동료</span><span class="me">나는 A 역할</span><span class="how">내가 먼저 말을 걸어요</span></button>
+    <button type="button" id="pickB"><img src="w/card.jpg" alt="카페에서 웃고 있는 여자 동료"><span class="who">A 여자 동료</span><span class="me">나는 B 역할</span><span class="how">동료가 말을 걸어요</span></button>
+  </div>
+  <p>답이 막히면 한국어로 고르세요. 영어 문장과 발음을 듣고, 내 목소리를 녹음해 비교할 수 있어요.</p>
+  <p class="note">녹음은 저장되지 않고 이 화면에서만 들려요.</p>
+  <button type="button" class="sub" id="mhelp">마이크 설정하기</button>
+</section>
+<style>
+dialog{border:0;border-radius:20px;padding:24px 20px 14px;width:calc(100% - 32px);max-width:440px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#2b2024b3}
+dialog h2{font-size:23px;line-height:1.3;margin:0 0 10px}
+dialog p{margin:0 0 14px}
+dialog .tip{background:var(--bg);border-radius:12px;padding:12px 14px}
+dialog .later{display:block;width:100%;background:transparent;border:0;color:var(--soft)}
+</style>
+<dialog id="mic" aria-labelledby="mt"><h2 id="mt"></h2><p id="mp"></p><p class="tip" id="mtip"></p><button type="button" class="cta" id="mgo"></button><button type="button" class="later" id="mno">나중에 할게요</button></dialog>
+<main id="main" hidden>
+<section class="scene" id="scene" aria-label="카페에서 만난 동료">
+  <video id="idle" muted loop playsinline></video>
+  <video id="q" playsinline></video>
+  <p class="tag" id="tag">2회차 카페</p>
+  <div class="ask" id="ask" hidden>
+    <p class="en" id="qen" lang="en"></p>
+    <p class="ko" id="qko" hidden></p>
+    <div><button id="again">다시 듣기</button><button id="mean" aria-expanded="false">한국어 뜻 보기</button></div>
+  </div>
+  <button type="button" class="swap" id="swap">상대 바꾸기</button>
+</section>
+<style>
+.panel{flex:1;padding:18px 16px 28px;width:100%;max-width:620px;margin:0 auto}
+h1{font-size:21px;line-height:1.3;margin:0 0 12px}
+.panel p{margin:0 0 12px}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px;font-size:18px;font-weight:500;line-height:1.4}
+.opt:hover{border-color:var(--main)}
+.cta{display:block;width:100%;background:var(--main);color:#fff;border:0;border-radius:14px;min-height:56px;font-size:19px;font-weight:700;margin-bottom:10px}
+.sub{display:block;width:100%;background:transparent;border:2px solid var(--main);color:var(--main);border-radius:14px;font-weight:700;margin-bottom:10px;padding:0 14px}
+.ans{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.ans p{margin:0}
+.ans .en{font-size:23px;font-weight:700;line-height:1.35;color:var(--main);margin-top:4px}
+.ans .en .hit{color:var(--ok)}
+.ans .en .miss{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.note{font-size:15px;color:var(--soft)}
+@media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);height:100%}.scene{height:100%}.panel{align-self:center;padding:32px}h1{font-size:28px}}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rec{background:#b3261e}
+ol{list-style:none;margin:0 0 14px;padding:0}
+li{background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+li p{margin:0 0 8px}li .en{font-weight:700;color:var(--main);font-size:18px;line-height:1.35}
+li .sub{margin:0;min-height:44px;font-size:16px}
+</style>
+<section class="panel" id="panel" aria-live="polite"></section>
+</main>
+<script>
+{
+// 대화 내용. says[0]은 교재 대사, 나머지는 바꿔 말하기. line은 그 차례에 동료가 하는 말
+// 파일: {dir}/b{차례}.mp4 동료 영상, {dir}/i{차례}.mp4 기다리는 모습, {dir}/a{차례}-{번호}.mp3 예문 음성
+const roles={
+A:{dir:'m',meFirst:true,turns:[
+ {hint:"반갑게 인사하고 뭘 마시는지 물어보세요.",says:[
+  ["어! 뭐 마시고 있어요?","Hey! What are you drinking?"],
+  ["어, 안녕하세요! 그거 뭐예요? 맛있어 보여요.","Oh, hi! What's that? It looks good."],
+  ["여기 있었네요! 그거 무슨 커피예요?","There you are! What kind of coffee is that?"]],
+  line:["Hi! I'm drinking a vanilla latte. Are you ordering now?","안녕하세요! 바닐라 라떼 마시고 있어요. 지금 주문하는 거예요?"]},
+ {hint:"그렇다고 하고, 메뉴판이 어디 있는지 물어보세요.",says:[
+  ["네. 메뉴판 어디 있어요?","Yeah. Where is the menu?"],
+  ["네, 근데 메뉴판을 못 찾겠어요.","Yes, but I can't find the menu."],
+  ["네. 메뉴판 어디서 볼 수 있어요?","Yeah. Where can I see the menu?"]],
+  line:["It's on the wall, behind the counter.","벽에 있어요, 카운터 뒤에요."]},
+ {hint:"이 카페에 자주 오는지, 마음에 드는지 물어보세요.",says:[
+  ["고마워요. 여기 자주 와요?","Thanks. Do you come here a lot?"],
+  ["아, 보이네요! 이 카페 좋아해요?","Oh, I see it! Do you like this café?"],
+  ["고마워요. 여기서 커피 자주 마셔요?","Thank you. Do you often get coffee here?"]],
+  line:["Yes, I do. The coffee is good, and it's not expensive.","네. 커피 맛있고, 안 비싸거든요."]},
+ {hint:"점심을 먹었는지 물어보세요.",says:[
+  ["점심 먹었어요?","Did you eat lunch?"],
+  ["벌써 점심 먹었어요?","Did you have lunch already?"],
+  ["점심은 좀 먹었어요?","Did you get some lunch?"]],
+  line:["Yes. I had kimbap at my desk. It was quick. Did you?","네. 자리에서 김밥 먹었어요. 금방 먹었어요. 드셨어요?"]},
+ {hint:"아직 안 먹었다고 하고, 여기서 먹을 수 있는지 물어보세요.",says:[
+  ["아직요. 여기 샌드위치 돼요?","Not yet. Can I get a sandwich here?"],
+  ["아뇨, 배고파요. 여기 먹을 것도 돼요?","No, I'm hungry. Can I get some food here?"],
+  ["아직요. 여기서 점심 먹을 수 있어요?","Not yet. Can I have lunch here?"]],
+  line:["Sure, you can. They have egg sandwiches.","그럼요. 에그 샌드위치 있어요."]},
+ {hint:"좋다고 하고, 시간이 많지 않다고 말해 보세요.",says:[
+  ["좋네요. 근데 2시에 다시 들어가야 해요.","Great. But I have to go back to work at two."],
+  ["맛있겠네요. 근데 시간이 별로 없어요.","Sounds good. But I don't have much time."],
+  ["좋네요. 근데 2시에 회의가 있어요.","Nice. But I have a meeting at two."]],
+  line:["No worries. What are you going to order?","괜찮아요. 뭐 주문할 거예요?"]},
+ {hint:"무엇을 주문할지 말해 보세요.",says:[
+  ["아이스 아메리카노랑 에그 샌드위치 할 거예요.","I'm going to get an iced Americano and an egg sandwich."],
+  ["따뜻한 라떼랑 에그 샌드위치 할 거예요.","I'm going to get a hot latte and an egg sandwich."],
+  ["저도 바닐라 라떼 마실래요.","I'll have a vanilla latte, too."]],
+  line:["Good choice!","잘 골랐네요!"]}
+]},
+B:{dir:'w',meFirst:false,turns:[
+ {hint:"뭘 마시는지 대답하고, 주문할 건지 물어보세요.",says:[
+  ["안녕하세요! 바닐라 라떼 마시고 있어요. 지금 주문하는 거예요?","Hi! I'm drinking a vanilla latte. Are you ordering now?"],
+  ["안녕하세요! 그냥 아메리카노예요. 뭐 마실래요?","Hi! It's just an Americano. Do you want a drink?"],
+  ["어, 안녕하세요! 따뜻한 차 마시고 있어요. 커피 마실래요?","Oh, hi! I'm having hot tea. Do you want some coffee?"]],
+  line:["Hey! What are you drinking?","어! 뭐 마시고 있어요?"]},
+ {hint:"메뉴판이 어디 있는지 알려 주세요.",says:[
+  ["벽에 있어요, 카운터 뒤에요.","It's on the wall, behind the counter."],
+  ["카운터 위에 있어요.","It's above the counter."],
+  ["바로 뒤에 있어요.","It's right behind you."]],
+  line:["Yeah. Where is the menu?","네. 메뉴판 어디 있어요?"]},
+ {hint:"이 카페에 자주 오는지 대답하세요.",says:[
+  ["네. 커피 맛있고, 안 비싸거든요.","Yes, I do. The coffee is good, and it's not expensive."],
+  ["네, 거의 매일 와요. 회사에서 가깝거든요.","Yes, almost every day. It's close to work."],
+  ["가끔요. 조용해서 좋아해요.","Sometimes. I like it because it's quiet."]],
+  line:["Thanks. Do you come here a lot?","고마워요. 여기 자주 와요?"]},
+ {hint:"점심에 뭘 먹었는지 말하고, 상대도 먹었는지 물어보세요.",says:[
+  ["네. 자리에서 김밥 먹었어요. 금방 먹었어요. 드셨어요?","Yes. I had kimbap at my desk. It was quick. Did you?"],
+  ["네, 샐러드 먹었어요. 점심 먹었어요?","Yes, I had a salad. Did you eat?"],
+  ["네, 방금 먹었어요. 드셨어요?","Yes, I just ate. How about you?"]],
+  line:["Did you eat lunch?","점심 먹었어요?"]},
+ {hint:"여기서 샌드위치를 먹을 수 있다고 알려 주세요.",says:[
+  ["그럼요. 에그 샌드위치 있어요.","Sure, you can. They have egg sandwiches."],
+  ["그럼요. 여기 샌드위치 진짜 맛있어요.","Of course. The sandwiches here are really good."],
+  ["네, 돼요. 금방 나오기도 하고요.","Yes, you can. They're quick, too."]],
+  line:["Not yet. Can I get a sandwich here?","아직요. 여기 샌드위치 돼요?"]},
+ {hint:"괜찮다고 하고, 뭘 주문할지 물어보세요.",says:[
+  ["괜찮아요. 뭐 주문할 거예요?","No worries. What are you going to order?"],
+  ["시간 있어요. 뭐 먹을래요?","You have time. What would you like?"],
+  ["걱정 마요. 뭐 시킬 거예요?","Don't worry. What are you going to get?"]],
+  line:["Great. But I have to go back to work at two.","좋네요. 근데 2시에 다시 들어가야 해요."]},
+ {hint:"잘 골랐다고 말하고 대화를 마무리하세요.",says:[
+  ["잘 골랐네요!","Good choice!"],
+  ["맛있겠네요! 점심 맛있게 먹어요.","Sounds good! Enjoy your lunch."],
+  ["좋아요! 자리 맡아 둘게요.","Great! I'll save your seat."]],
+  line:["I'm going to get an iced Americano and an egg sandwich.","아이스 아메리카노랑 에그 샌드위치 할 거예요."]}
+]}};
+for(const r of Object.values(roles))r.turns.forEach((t,i)=>{t.says=t.says.map(([ko,en],k)=>({ko,en,audio:`${r.dir}/a${i+1}-${k+1}.mp3`}))});
+let role=roles.A,turns=role.turns,cur=0;
+
+const $=id=>document.getElementById(id),panel=$('panel'),q=$('q'),idle=$('idle');
+const SR=self.SpeechRecognition||self.webkitSpeechRecognition;
+let turn=0,pick=null,rec=null,player=null,tape=null,noSpeech=!SR,playing=0,log=[];
+
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const btn=(cls,text,fn)=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',()=>fn(b));return b};
+const row=(...k)=>{const r=el('div','row');r.append(...k.filter(Boolean));return r};
+const english=(cls,text)=>{const p=el('p',cls,text);p.lang='en';return p};
+const show=(title,...kids)=>{panel.replaceChildren(el('h1','',title),...kids.filter(Boolean))};
+
+// 서버가 영상 구간 요청을 지원하지 않아서 파일을 통째로 받아 재생한다
+const files={};
+const load=n=>files[n]??=fetch(n+'.mp4').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(e=>{delete files[n];throw e});
+async function preload(list){for(const n of list)try{await load(n)}catch{}}
+preload(['w/b1','w/i1','m/i0','m/b1']);
+
+function quiet(){
+  if(rec){const r=rec;rec=null;r.onresult=r.onerror=r.onend=null;try{r.abort()}catch{}}
+  if(tape){const t=tape;tape=null;t.drop=true;try{t.m.stop()}catch{}closeMic(t.s)}
+  if(player){player.pause();player=null}
+}
+// 말하는 중에 다른 버튼을 누르면 기다리는 모습으로 돌아간다
+function rest(){playing++;q.pause();idle.play().catch(()=>{});q.style.opacity=0}
+function playUrl(u,note){
+  quiet();rest();player=new Audio(u);
+  player.play().catch(e=>{if(e.name!=='AbortError')note.textContent='소리가 나오지 않았어요. 한 번 더 눌러 주세요.'});
+}
+
+// 동료가 말하기
+async function talk(n){
+  quiet();const id=++playing,r=turns[n-1].line,d=role.dir;cur=n;
+  $('qen').textContent=r[0];$('qko').textContent=r[1];$('ask').hidden=false;$('again').textContent='불러오는 중';
+  try{
+    const u=await load(d+'/b'+n),next=await load(d+'/i'+n);if(id!==playing)return;
+    q.onplaying=()=>{q.style.opacity=1;$('again').textContent='다시 듣기';if(idle.src!==next)idle.src=next};
+    q.onended=()=>{if(id!==playing)return;idle.currentTime=0;idle.onplaying=()=>{if(q.ended)q.style.opacity=0;idle.onplaying=null};idle.play().catch(()=>{})};
+    q.src=u;await q.play();
+  }catch(e){if(id===playing&&e.name!=='AbortError')$('again').textContent='눌러서 듣기'}
+}
+
+function home(){
+  quiet();pick=null;const t=turns[turn];
+  $('tag').textContent=`2회차 카페 ${turn+1} / ${turns.length}`;
+  show(turn||!role.meFirst?'영어로 대답해 보세요':'먼저 말을 걸어 보세요',el('p','',t.hint),noSpeech?null:btn('cta','영어로 바로 말하기',speak),btn(noSpeech?'cta':'sub','답이 막혀요. 한국어로 고를게요',choose));
+}
+function choose(){
+  quiet();pick=null;
+  show('뭐라고 말할까요?',...turns[turn].says.map(a=>btn('opt',a.ko,()=>practice(a))),btn('sub','고르지 않고 말해 볼게요',home));
+}
+function next(){
+  quiet();
+  log[turn]={...log[turn],a:pick||log[turn]?.a||turns[turn].says[0]};
+  const n=turn+1;
+  const more=n<turns.length;
+  if(more){turn=n;home()}else finish();
+  if(role.meFirst)talk(n);else if(more)talk(n+1);else rest();scrollTo({top:0,behavior:'smooth'});
+}
+const nextBtn=cls=>btn(cls,turn+1<turns.length?'다음 대화로':'대화 마무리하기',next);
+
+function practice(a){
+  quiet();pick=a;
+  const box=el('div','ans'),note=el('p','note');box.append(el('p','',a.ko),english('en',a.en));
+  show('이 문장으로 말해 보세요',box,row(btn('sub','발음 듣기',()=>playUrl(a.audio,note)),btn('sub','다른 답 고르기',choose)),
+    btn('cta','내 목소리 녹음하기',b=>record(b,note)),note,
+    row(noSpeech?null:btn('sub','말한 단어 확인',speak),nextBtn('sub')));
+}
+
+// 마이크: 평소에는 녹음이 끝나면 끈다. 같은 화면에서 허용 창이 또 뜨는 휴대폰이면 그때부터 켜 두고 다시 쓴다
+let held=null,hold=false,opened=0;
+async function openMic(){
+  if(held?.getTracks().every(x=>x.readyState==='live'&&!x.muted)){held.getTracks().forEach(x=>x.enabled=true);return held}
+  held=null;const t=performance.now(),s=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(opened++&&performance.now()-t>1500)hold=true;
+  if(hold)held=s;return s;
+}
+function closeMic(s){if(s===held)s.getTracks().forEach(x=>x.enabled=false);else s.getTracks().forEach(x=>x.stop())}
+addEventListener('pagehide',()=>held?.getTracks().forEach(x=>x.stop()));
+
+const ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const micState=async()=>{try{return(await navigator.permissions.query({name:'microphone'})).state}catch{return'prompt'}};
+// 카카오톡 안에서는 마이크가 안 될 수 있어서 휴대폰의 기본 브라우저로 보낸다
+const openOut=()=>{location.href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href)};
+function micCard(blocked){
+  const can=!!navigator.mediaDevices?.getUserMedia&&!kakao;
+  $('mt').textContent=kakao?(ios?'Safari로 열어 드릴게요':'인터넷 브라우저로 열어 드릴게요'):!can?'Chrome이나 Safari에서 열어 주세요':blocked?'마이크가 막혀 있어요':'마이크를 한 번만 허용해 주세요';
+  $('mp').textContent=kakao?'카카오톡 안에서는 마이크가 안 될 수 있어요. 자동으로 넘어가지 않으면 아래 버튼을 누르세요.':!can?'이 화면에서는 마이크가 안 될 수 있어요.':blocked?'아래 방법으로 허용한 뒤 다시 확인해 주세요.':'영어로 말하기와 내 목소리 다시 듣기에 써요. 녹음은 저장되지 않아요.';
+  $('mtip').textContent=!can?(kakao?'버튼도 안 되면 카카오톡 화면의 메뉴에서 「다른 브라우저로 열기」를 누르세요.':'주소를 복사해 Chrome이나 Safari에 붙여 넣어 주세요.')
+    :ios?(blocked?'주소창의 페이지 메뉴를 누르고 「웹 사이트 설정」에서 마이크를 「허용」으로 바꾸세요.':'허용 창이 뜨면 「허용」을 누르세요. 다음에도 묻지 않게 하려면 주소창의 페이지 메뉴 → 웹 사이트 설정 → 마이크를 「허용」으로 바꾸세요.')
+    :(blocked?'주소창 왼쪽 아이콘을 누르고 「권한」에서 마이크를 「허용」으로 바꾸세요.':'허용 창이 뜨면 「사이트 방문 시 허용」을 누르세요. 「이번만 허용」을 누르면 다음에 또 물어요.');
+  $('mgo').hidden=!can&&!kakao;$('mgo').textContent=kakao?(ios?'Safari로 열기':'브라우저로 열기'):blocked?'다시 확인하기':'마이크 허용하기';$('mno').textContent=kakao?'카카오톡에서 계속하기':can?'나중에 할게요':'닫기';
+  if(!$('mic').open)$('mic').showModal();
+}
+$('mgo').addEventListener('click',async()=>{
+  if(kakao){openOut();return}
+  const b=$('mgo');b.disabled=true;
+  try{closeMic(await openMic());$('mic').close()}catch(e){if(e.name==='NotFoundError'){$('mt').textContent='마이크를 찾지 못했어요';$('mp').textContent='이 기기에 마이크가 있는지 확인해 주세요.'}else micCard(true)}
+  b.disabled=false;
+});
+$('mno').addEventListener('click',()=>$('mic').close());
+$('mhelp').addEventListener('click',async()=>micCard(await micState()==='denied'));
+if(kakao){
+  micCard(false);let tried=false;try{tried=sessionStorage.getItem('out');sessionStorage.setItem('out','1')}catch{}
+  if(!tried)setTimeout(openOut,300);
+}else micState().then(x=>{if(x!=='granted')micCard(x==='denied')});
+
+// 내 목소리 녹음: 이 화면의 메모리에만 두고 저장하거나 보내지 않는다
+async function record(b,note){
+  if(tape){tape.m.stop();return}
+  quiet();rest();note.textContent='';
+  if(!navigator.mediaDevices?.getUserMedia||!self.MediaRecorder){note.textContent='';micCard(false);return}
+  b.disabled=true;let s;
+  try{s=await openMic()}
+  catch(e){b.disabled=false;if(e.name==='NotFoundError')note.textContent='마이크를 찾지 못했어요.';else micCard(true);return}
+  b.disabled=false;
+  if(!b.isConnected){closeMic(s);return}
+  const m=new MediaRecorder(s),parts=[],t={m,s},a=pick,at=turn;tape=t;
+  m.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
+  m.onstop=()=>{
+    clearTimeout(t.timer);closeMic(s);
+    if(t.drop)return;tape=null;
+    if(!parts.length){b.classList.remove('rec');b.textContent='내 목소리 녹음하기';note.textContent='녹음된 소리가 없어요. 다시 해 보세요.';return}
+    if(log[at]?.mine)URL.revokeObjectURL(log[at].mine);
+    log[at]={a,mine:URL.createObjectURL(new Blob(parts,{type:m.mimeType||parts[0].type}))};compare(a,log[at].mine);
+  };
+  m.start();t.timer=setTimeout(()=>{if(tape===t)m.stop()},20000);
+  b.classList.add('rec');b.textContent='녹음 중이에요. 다 말하면 누르세요';
+}
+function compare(a,mine){
+  const box=el('div','ans'),note=el('p','note','녹음은 저장되지 않고 이 화면에서만 들려요.');box.append(el('p','',a.ko),english('en',a.en));
+  show('내 목소리를 들어 보세요',box,btn('cta','내 목소리 다시 듣기',()=>playUrl(mine,note)),row(btn('sub','원어민 발음 듣기',()=>playUrl(a.audio,note)),btn('sub','다시 녹음하기',()=>practice(a))),note,nextBtn('cta'));
+}
+
+// 말한 단어 확인
+const num=['zero','one','two','three','four','five','six','seven','eight','nine','ten'];
+const words=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b\d+\b/g,d=>num[d]||d).replace(/[’‘]/g,"'").replace(/\bi am\b/g,"i'm").replace(/\bit is\b/g,"it's").replace(/\bthat is\b/g,"that's").replace(/\bgonna\b/g,'going to').replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean);
+function match(target,said){
+  const a=words(target),b=words(said),n=a.length,m=b.length,t=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)t[i][j]=a[i]===b[j]?t[i+1][j+1]+1:Math.max(t[i+1][j],t[i][j+1]);
+  const hit=[];let i=0,j=0;
+  while(i<n&&j<m){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(t[i+1][j]>=t[i][j+1])i++;else j++}
+  return{hit,rate:t[0][0]/n};
+}
+function speak(b){
+  if(rec){rec.stop();return}
+  quiet();rest();if(held){held.getTracks().forEach(x=>x.stop());held=null}
+  const label=b.textContent;let text='',failed='';
+  const r=new SR();rec=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=e=>{text=Array.from(e.results,x=>x[0].transcript).join(' ');b.textContent=text||'듣고 있어요'};
+  r.onerror=e=>{failed=e.error};
+  r.onend=()=>{
+    if(rec!==r)return;rec=null;
+    if(text.trim())return result(text.trim());
+    b.classList.remove('rec');b.textContent=label;
+    if(/not-allowed|audio-capture/.test(failed))noMic();
+    else show('소리가 들리지 않았어요',el('p','','조금 더 크게, 마이크 가까이에서 말해 보세요.'),btn('cta','다시 말하기',speak),btn('sub','한국어로 답 고르기',choose));
+  };
+  if(b.classList.contains('cta'))b.classList.add('rec');b.textContent='듣고 있어요. 말해 보세요';
+  try{r.start()}catch{rec=null;noMic()}
+}
+function noMic(){
+  noSpeech=true;const a=pick;
+  show('말한 단어를 확인할 수 없어요',el('p','','이 브라우저에서 음성 인식이나 마이크를 쓸 수 없어요. 문장을 골라 발음을 듣고 따라 말할 수 있어요.'),btn('cta',a?'문장으로 돌아가기':'한국어로 답 고르기',()=>a?practice(a):choose()));
+}
+function result(said){
+  const best=(pick?[pick]:turns[turn].says).map(a=>({a,...match(a.en,said)})).sort((x,y)=>y.rate-x.rate)[0];
+  const heard=el('div','ans');heard.append(el('p','note','이렇게 들렸어요'),english('en',said));
+  if(!pick&&best.rate<.6){
+    show('내 말로 대답했어요',heard,el('p','','뜻이 통하면 정해진 답과 달라도 괜찮아요. 예시 답과 비교해 보세요.'),btn('sub','예시 답 보기',choose),nextBtn('cta'));return;
+  }
+  const a=best.a,full=best.rate>=.999,model=el('div','ans'),line=english('en',''),note=el('p','note');let k=0;
+  a.en.split(' ').forEach((w,i)=>{const ok=words(w).map(()=>best.hit[k++]).every(Boolean);if(i)line.append(' ');line.append(el('span',ok?'hit':'miss',w))});
+  model.append(el('p','note',full?'모두 들렸어요':'밑줄 친 단어를 한 번 더 말해 보세요'),line);pick=a;
+  show(full?'문장이 다 들렸어요':best.rate>=.8?'거의 다 됐어요':'한 번 더 해 볼까요?',full?null:heard,model,row(btn('sub','발음 듣기',()=>playUrl(a.audio,note)),btn('sub','내 목소리 녹음',()=>practice(a))),full?null:btn('sub','다시 말하기',speak),note,nextBtn('cta'));
+}
+function finish(){
+  const note=el('p','note'),list=el('ol');
+  $('tag').textContent='2회차 카페 완료';
+  log.forEach(({a,mine})=>{const li=el('li');li.append(el('p','',a.ko),english('en',a.en),row(btn('sub','원어민 발음',()=>playUrl(a.audio,note)),mine?btn('sub','내 목소리',()=>playUrl(mine,note)):null));list.append(li)});
+  show('대화를 끝까지 했어요',el('p','','오늘 대화에 나온 문장이에요.'),list,note,btn('cta',role.meFirst?'역할 바꿔 여자 동료와 대화하기':'역할 바꿔 남자 동료와 대화하기',()=>begin(role===roles.A?roles.B:roles.A)),btn('sub','같은 역할로 다시 하기',()=>begin(role)));
+}
+function clear(){quiet();playing++;log.forEach(x=>x.mine&&URL.revokeObjectURL(x.mine));log=[];turn=0;cur=0;q.pause();q.style.opacity=0;idle.pause();idle.removeAttribute('src');idle.load();$('ask').hidden=true}
+function begin(r){
+  clear();role=r;turns=r.turns;idle.poster=r.dir+'/poster.jpg';$('scene').classList.toggle('w',r.dir==='w');
+  $('pickbox').hidden=true;$('main').hidden=false;home();scrollTo(0,0);
+  if(r.meFirst)load(r.dir+'/i0').then(u=>{if(role===r&&!idle.src){idle.src=u;idle.play().catch(()=>{})}}).catch(()=>{});else talk(1);
+  preload(r.turns.map((_,i)=>i+1).flatMap(n=>[`${r.dir}/b${n}`,`${r.dir}/i${n}`]));
+}
+$('pickA').addEventListener('click',()=>begin(roles.A));
+$('pickB').addEventListener('click',()=>begin(roles.B));
+$('swap').addEventListener('click',()=>{clear();$('main').hidden=true;$('pickbox').hidden=false;scrollTo(0,0)});
+$('again').addEventListener('click',()=>talk(cur));
+$('mean').addEventListener('click',()=>{const k=$('qko'),b=$('mean');k.hidden=!k.hidden;b.textContent=k.hidden?'한국어 뜻 보기':'한국어 뜻 숨기기';b.setAttribute('aria-expanded',String(!k.hidden))});
+}
+</script>
+</body>
+</html>
