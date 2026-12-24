@@ -258,7 +258,7 @@ const micState=async()=>{try{return(await navigator.permissions.query({name:'mic
 function micCard(blocked){
   const can=!!navigator.mediaDevices?.getUserMedia&&!kakao;
   $('mt').textContent=!can?'Chrome이나 Safari에서 열어 주세요':blocked?'마이크가 막혀 있어요':'마이크를 한 번만 허용해 주세요';
-  $('mp').textContent=!can?'이 화면에서는 마이크가 안 될 수 있어요.':blocked?'아래 방법으로 허용한 뒤 다시 확인해 주세요.':'내 목소리를 녹음해서 다시 듣는 데만 써요. 녹음은 저장되지 않아요.';
+  $('mp').textContent=!can?'이 화면에서는 마이크가 안 될 수 있어요.':blocked?'아래 방법으로 허용한 뒤 다시 확인해 주세요.':'영어로 말하기와 내 목소리 다시 듣기에 써요. 녹음은 저장되지 않아요.';
   $('mtip').textContent=!can?(kakao?'카카오톡 화면의 메뉴에서 「다른 브라우저로 열기」를 눌러 주세요.':'주소를 복사해 Chrome이나 Safari에 붙여 넣어 주세요.')
     :ios?(blocked?'주소창의 페이지 메뉴를 누르고 「웹 사이트 설정」에서 마이크를 「허용」으로 바꾸세요.':'허용 창이 뜨면 「허용」을 누르세요. 다음에도 묻지 않게 하려면 주소창의 페이지 메뉴 → 웹 사이트 설정 → 마이크를 「허용」으로 바꾸세요.')
     :(blocked?'주소창 왼쪽 아이콘을 누르고 「권한」에서 마이크를 「허용」으로 바꾸세요.':'허용 창이 뜨면 「사이트 방문 시 허용」을 누르세요. 「이번만 허용」을 누르면 다음에 또 물어요.');
