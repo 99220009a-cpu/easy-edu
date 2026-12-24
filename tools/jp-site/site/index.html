@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이지회화 일본어 학습실</title>
+<meta name="claude:search" content="성인 기초·초급 일본어회화 학생 학습실. 레벨1(3개월 24회)과 레벨2를 왼쪽 목록에서 골라 핵심문법 카드, 후리가나 예문, 문법 쇼츠 영상, 바로 연습 문제, 교재 말하기 연습, 단원별 교재 PDF를 탭으로 오가며 학습 완료를 기록한다. 연한 하늘색과 흰색의 차분한 학습 서비스 화면.">
+<meta name="theme-color" content="#e1ecfb">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f7faff;--sidebar:#e1ecfb;--hero:#e8f1fd;--card:#fff;--selected:#bcd5f6;--selnum:#6f9fe0;--seltext:#173f7a;--primary:#2a5fb0;--primary-h:#1f4c93;--link:#2559a6;--tab:#2f66b8;--ink:#1d2a3d;--muted:#55657d;--line:#d9e4f2;--player:#111723;--a:#e6effc;--b:#eaf6f3;--bink:#22766a}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.15}
+.en{font-family:"Plus Jakarta Sans","Noto Sans KR",sans-serif}
+[lang=ja],.jp{font-family:"Noto Sans JP","Noto Sans KR",sans-serif;word-break:normal;line-break:strict}
+ruby rt{font-size:.5em;color:var(--muted);font-weight:500}
+.nofuri rt{visibility:hidden}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid transparent;font-weight:700;font-size:15px;text-decoration:none;background:var(--primary);color:#fff}
+.btn:hover{background:var(--primary-h)}
+.btn.l{background:var(--card);color:var(--link);border-color:var(--line)}
+.btn.l:hover{background:var(--hero)}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--link);font-weight:700;font-size:14px;text-decoration:none}
+.skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:8px 14px;border-radius:8px;z-index:9}.skip:focus{left:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">학습 내용 바로가기</a>
+
+<style>
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+aside.side{background:var(--sidebar);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow-y:auto;display:flex;flex-direction:column;gap:16px}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{flex:none;display:block;border-radius:50%;box-shadow:0 2px 8px #1e3a6a30}.logo+div{border-left:1.5px solid var(--primary);padding:3px 0 3px 10px}
+.mark{width:40px;height:40px;border-radius:12px;background:var(--primary);color:#fff;display:grid;place-items:center;font:800 20px "Plus Jakarta Sans",sans-serif;flex:none}
+.brand b{display:block;font:800 15px "Plus Jakarta Sans",sans-serif;letter-spacing:.02em;white-space:nowrap}.brand b i{font-style:normal;color:var(--primary)}
+.brand span{font-size:13px;color:var(--muted)}
+.lvseg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.lvseg button{border:0;background:none;border-radius:9px;min-height:38px;font-weight:700;font-size:14px;color:var(--muted)}
+.lvseg button[aria-pressed=true]{background:var(--primary);color:#fff}
+.prog{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.prog .row{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.prog .row em{font-style:normal;color:var(--primary)}
+.prog small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.bar{height:8px;border-radius:8px;background:var(--hero);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:8px;transition:width .3s}
+.side h2{font-size:13px;color:var(--muted);font-weight:700;margin:0 4px}
+.mh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800;color:var(--seltext);margin:10px 6px 4px}
+.mh:first-child{margin-top:0}.mh small{font-weight:600;color:var(--muted);font-size:12px}
+.ulist{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.ulist button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:0;border-radius:12px;padding:6px 10px;min-height:50px}
+.ulist button:hover{background:#ebf2fd}
+.ulist .no{width:34px;height:34px;border-radius:10px;background:var(--card);display:grid;place-items:center;font:800 14px "Plus Jakarta Sans",sans-serif;color:var(--muted)}
+.ulist .t{display:block;font:700 14px/1.25 "Noto Sans JP","Noto Sans KR",sans-serif}
+.ulist .k{display:block;font-size:12px;color:var(--muted);line-height:1.3;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ulist .ok{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;background:var(--primary);visibility:hidden}
+.ulist li.done .ok{visibility:visible}
+.ulist button[aria-current=true]{background:var(--selected);color:var(--seltext)}
+.ulist button[aria-current=true] .no{background:var(--selnum);color:#fff}
+.ulist button[aria-current=true] .k{color:var(--seltext)}
+.infob{width:100%;justify-content:flex-start;gap:10px}
+.infob[aria-current=true]{background:var(--selected);color:var(--seltext);border-color:var(--selnum)}
+.bookcard{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.bookcard b{display:block;font-size:15px}.bookcard span{font-size:13px;color:var(--muted)}
+.bookcard a{margin-top:10px;width:100%}
+.mtop{display:none}
+@media(max-width:710px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside.side{display:none}
+ .mtop{display:block;background:var(--sidebar);border-bottom:1px solid var(--line);padding:12px 16px}
+ .mtop .brand{justify-content:space-between}
+ .mtop .lvseg{margin-top:12px}
+ .mtop label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+ .mtop select{width:100%;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-size:16px;font-weight:700;color:var(--seltext)}
+ .mtop .row2{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px;color:var(--muted);gap:8px}
+ .mtop .row2 .bar{flex:1;margin:0 8px}
+}
+</style>
+<div class="app">
+<aside class="side" aria-label="회차 목록">
+  <div class="brand"><img class="logo" src="logo-round.png" alt="" width="52" height="52"><div><b id="sBrand"></b><span id="sAcad"></span></div></div>
+  <div class="lvseg" id="sLv" role="group" aria-label="레벨 선택"></div>
+  <div class="prog"><div class="row"><span>나의 학습 진도</span><em id="sProg">0 / 24</em></div><small id="sPer"></small><div class="bar"><i id="sBar" style="width:0"></i></div></div>
+  <nav aria-label="회차별 학습" id="ulist"></nav>
+  <button class="btn l infob" id="sInfo" aria-current="false">ⓘ 수업 안내 <small style="font-weight:500;color:var(--muted)">강사 · 시간표 · 질문</small></button>
+  <div class="bookcard"><b id="bkT"></b><span id="bkD"></span><a class="btn l" id="bkA" target="_blank" rel="noopener">PDF 열기</a></div>
+</aside>
+
+<div>
+<header class="mtop">
+  <div class="brand"><div style="display:flex;gap:10px;align-items:center"><img class="logo" src="logo-round.png" alt="" width="52" height="52"><div><b id="mBrand"></b><span id="mAcad" style="font-size:13px;color:var(--muted)"></span></div></div><a class="chip" href="#info" id="mInfo">수업 안내</a></div>
+  <div class="lvseg" id="mLv" role="group" aria-label="레벨 선택"></div>
+  <label for="usel">회차 선택</label>
+  <select id="usel"></select>
+  <div class="row2"><span>나의 진도</span><div class="bar"><i id="mBar" style="width:0"></i></div><b id="mProg" style="color:var(--primary)"></b></div>
+</header>
+
+<style>
+main{padding:18px clamp(16px,3vw,36px) 40px;max-width:1240px}
+.topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.crumb{font-size:14px;color:var(--muted);margin-right:auto}.crumb b{color:var(--ink)}
+.nav2{display:flex;gap:6px}
+.nav2 button{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 12px;font-weight:700;font-size:14px;color:var(--link)}
+.nav2 button:disabled{opacity:.4;cursor:default}
+.hero{background:var(--hero);border-radius:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);overflow:hidden}
+.hero .txt{padding:clamp(20px,3vw,34px);display:flex;flex-direction:column;justify-content:center;gap:8px}
+.uno{font:800 14px "Plus Jakarta Sans",sans-serif;color:var(--primary)}
+.hero h1{font:800 clamp(28px,4vw,46px)/1.12 "Noto Sans JP","Noto Sans KR",sans-serif;color:var(--ink)}
+.hero .topic{font-size:19px;font-weight:700}
+.hero .sit{color:var(--muted);margin:0}
+.hero .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.hcard{margin:clamp(14px,2.4vw,24px);margin-left:0;background:var(--card);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:0 6px 22px -14px #2a5fb055}
+.hcard small{font:800 12px "Plus Jakarta Sans",sans-serif;color:var(--primary);letter-spacing:.06em}
+.hcard .big{font:700 clamp(22px,2.6vw,30px)/1.5 "Noto Sans JP",sans-serif;color:var(--seltext)}
+.hcard .ko{color:var(--muted);font-size:15px}
+.hpage{display:block;margin:clamp(14px,2.4vw,24px);margin-left:0;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 6px 22px -12px #2a5fb066;position:relative;align-self:center}
+.hpage img{display:block;width:100%;height:auto}
+.hpage span{display:block;text-align:right;background:var(--primary);color:#fff;font-size:13px;font-weight:700;padding:7px 14px}
+.hpage:hover span{background:var(--primary-h)}
+.hero.withp{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.hcard em,.quiz em{font-style:normal;color:var(--primary)}
+@media(max-width:1000px){.hero,.hero.withp{grid-template-columns:minmax(0,1fr)}.hcard,.hpage{margin:0 clamp(14px,2.4vw,24px) clamp(14px,2.4vw,24px)}}
+@media(max-width:710px){.topbar{display:none}main{padding-top:14px}}
+</style>
+<main id="main">
+ <div id="unitView">
+  <div class="topbar">
+    <div class="crumb" id="crumb"></div>
+    <div class="nav2"><button id="prev">← 이전 회차</button><button id="next">다음 회차 →</button></div>
+  </div>
+  <section class="hero" aria-labelledby="uTitle">
+    <div class="txt">
+      <div class="uno" id="uNo"></div>
+      <h1 id="uTitle" lang="ja"></h1>
+      <div class="topic" id="uTopic"></div>
+      <p class="sit" id="uSit"></p>
+      <div class="acts"><button class="btn" id="goG">핵심문법 시작</button><a class="btn l" id="goPdf" target="_blank" rel="noopener">교재 열기 PDF</a></div>
+    </div>
+    <a class="hpage" id="hPage" target="_blank" rel="noopener" hidden><img id="hImg" alt=""><span>교재 펼쳐 보기 →</span></a>
+    <div class="hcard" id="hCard" aria-label="오늘의 예문"><small>TODAY'S SENTENCE</small><div class="big" lang="ja" id="hJa"></div><div class="ko" id="hKo"></div></div>
+  </section>
+
+<style>
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:22px 0 18px;overflow-x:auto}
+.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:12px 14px;min-height:48px;font-weight:700;font-size:15px;color:var(--muted)}
+.tabs button[aria-selected=true]{color:var(--tab);border-bottom-color:var(--tab)}
+.tabs button:hover{color:var(--ink)}
+@media(max-width:600px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;overflow:visible}.tabs button{padding:10px 2px;font-size:13.5px;line-height:1.25;white-space:normal}}
+.work{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+@media(max-width:1100px){.work{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 2px 10px -6px #2a5fb022}
+.card+.card{margin-top:16px}
+.verr{display:none;margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fdf0f0;color:var(--seltext);font-size:14px}
+.verr.on{display:block}
+.cap{color:var(--muted);font-size:14px;margin:10px 2px 0}
+.lab{font:800 12px "Plus Jakarta Sans",sans-serif;color:var(--primary);letter-spacing:.06em}
+.pg{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+</style>
+  <div class="tabs" role="tablist" aria-label="학습 탭" id="tabs">
+    <button role="tab" id="t-grammar" aria-controls="p-grammar" data-t="grammar">◉ 핵심문법</button>
+    <button role="tab" id="t-shorts" aria-controls="p-shorts" data-t="shorts">▶ 문법 쇼츠</button>
+    <button role="tab" id="t-practice" aria-controls="p-practice" data-t="practice">✎ 바로 연습</button>
+    <button role="tab" id="t-book" aria-controls="p-book" data-t="book">▣ 학습자료</button>
+  </div>
+
+  <div class="work">
+  <div>
+
+<style>
+.cp{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none;counter-reset:c}
+.cp li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;counter-increment:c;background:var(--hero);border-radius:12px;padding:10px 12px}
+.cp li::before{content:counter(c);width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font:800 13px "Plus Jakarta Sans",sans-serif}
+.cp b{display:block;font:700 18px "Noto Sans JP",sans-serif;color:var(--seltext)}
+.cp span{font-size:14px;color:var(--muted)}
+.gh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gh h2{font:800 22px "Noto Sans JP","Noto Sans KR",sans-serif}
+.gd{margin:6px 0 0;color:var(--muted)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:14px}
+.fm div{background:var(--hero);border-radius:12px;padding:10px 14px}
+.fm small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
+.fm b{font:700 16px "Noto Sans JP","Noto Sans KR",sans-serif;color:var(--seltext)}
+.tipx{margin-top:14px;background:#fff6e5;border-radius:12px;padding:10px 14px;font-size:14.5px}
+.tipx::before{content:"TIP ";font:800 12px "Plus Jakarta Sans",sans-serif;color:#b5651d}
+.dctl{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 4px}
+.seg{display:flex;background:var(--hero);border-radius:12px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;border-radius:9px;min-height:40px;padding:0 12px;font-weight:700;font-size:14px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--seltext);box-shadow:0 1px 4px #2a5fb026}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.tog input{width:20px;height:20px;accent-color:var(--primary)}
+.ln{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px dashed var(--line);align-items:start}
+.ln:first-child{border-top:0}
+.ln .num{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:800 14px "Plus Jakarta Sans",sans-serif;background:var(--a);color:var(--primary)}
+.ln .e{font:500 19px/1.9 "Noto Sans JP",sans-serif}
+.ln .e em{font-style:normal;color:var(--primary);font-weight:700}
+.ln .h{color:var(--muted);font-size:14.5px;margin-top:2px}
+.peek{margin-top:6px;border:1.5px dashed var(--line);background:var(--card);border-radius:10px;min-height:36px;padding:0 12px;font-size:14px;font-weight:600;color:var(--link)}
+.say{border:1.5px solid var(--line);background:var(--card);border-radius:10px;width:40px;height:40px;color:var(--link);font-size:14px;flex:none}
+.tts{font-size:13px;color:var(--muted);margin:4px 0 0}
+</style>
+  <section role="tabpanel" id="p-grammar" aria-labelledby="t-grammar">
+    <div class="card" id="cpCard"><span class="lab">CHECK POINT · 교재 핵심문법</span><h2 style="font-size:19px;margin-top:4px" id="cpSub"></h2><ol class="cp" id="cpList"></ol></div>
+    <div class="card">
+      <div class="gh"><span class="lab">GRAMMAR</span><h2 lang="ja" id="gH"></h2></div>
+      <p class="gd" id="gD"></p>
+      <div class="fm" id="gF"></div>
+      <div class="dctl">
+        <div class="seg" id="mode" role="group" aria-label="예문 표시 방법"><button data-m="both">일본어 + 한국어</button><button data-m="ja">일본어만</button><button data-m="ko">한국어만 보고 말하기</button></div>
+        <label class="tog"><input type="checkbox" id="fuT" checked> 후리가나 보기</label>
+      </div>
+      <p class="tts" id="ttsNote"></p>
+      <div id="exs"></div>
+      <div class="tipx" id="gTip"></div>
+    </div>
+  </section>
+
+<style>
+.sh{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:760px){.sh{grid-template-columns:minmax(0,1fr)}.sh .vw{max-width:280px;width:100%;margin:0 auto}}
+.vshort{width:100%;aspect-ratio:9/16;border-radius:16px;background:var(--player);display:block}
+.ph{aspect-ratio:9/16;border-radius:16px;background:var(--hero);display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted);font-weight:700}
+.ph b{display:block;font:700 20px "Noto Sans JP",sans-serif;color:var(--seltext);margin-bottom:8px}
+ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+</style>
+  <section role="tabpanel" id="p-shorts" aria-labelledby="t-shorts" hidden>
+    <div class="card sh">
+      <div class="vw" id="shV"></div>
+      <div>
+        <span class="lab">GRAMMAR SHORTS</span>
+        <h2 style="font-size:20px;margin-top:4px" id="shT" lang="ja"></h2>
+        <p class="cap" id="shM" style="margin-top:4px"></p>
+        <h3 style="font-size:17px;margin-top:16px">복습 방법</h3>
+        <ol class="how"><li>소리를 켜고 설명을 한 번 들어요.</li><li>예문에서 한국어가 나오면 1.5초 안에 먼저 일본어로 말해요.</li><li>원어민 발음이 나오면 그대로 따라 말해요.</li><li>마지막에 자막을 보지 않고 다시 들어요.</li></ol>
+        <div class="dl" id="shDl"></div>
+        <p class="cap" id="shNote"></p>
+      </div>
+    </div>
+  </section>
+
+<style>
+.quiz{display:grid;gap:10px;margin-top:10px}
+.quiz .qj{font:500 20px/1.9 "Noto Sans JP",sans-serif}
+.quiz .hint{display:inline-block;margin-left:6px;color:var(--muted);font-size:15px}
+.ansb{justify-self:start}
+.ans{display:none;background:var(--hero);border-radius:12px;padding:10px 14px}
+.ans.on{display:block}
+.ans b{display:block;font:700 18px "Noto Sans JP",sans-serif;color:var(--primary)}
+.ps{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.ps:first-of-type{border-top:0;margin-top:6px;padding-top:0}
+.psh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.psh h3{font-size:17px}
+.pl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px;counter-reset:p}
+.pl li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px 0;counter-increment:p;border-bottom:1px dashed var(--line)}
+.pl li::before{content:counter(p);font:800 13px "Plus Jakarta Sans",sans-serif;color:var(--primary);text-align:center}
+.pl .jp{font-size:17px}
+.pl .say{width:36px;height:36px}
+.wd{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.wd div{background:var(--hero);border-radius:12px;padding:8px 12px}
+.wd b{display:block;font:700 17px "Noto Sans JP",sans-serif;color:var(--seltext)}
+.wd small{display:block;font-size:12.5px;color:var(--muted)}
+.wd span{font-size:14px}
+.tbl{overflow-x:auto;margin-top:10px}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;min-width:480px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{background:var(--hero);font-weight:700}
+.tbl td{font-family:"Noto Sans JP","Noto Sans KR",sans-serif}
+.pnote{margin:8px 0 0;font-size:13.5px;color:var(--muted);background:#f4f7fb;border-radius:10px;padding:8px 12px}
+.qa{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.qa li{background:#f4f7fb;border-radius:12px;padding:10px 12px}
+.qa .q,.qa .a{font-family:"Noto Sans JP",sans-serif}
+.qa .a{color:var(--muted);margin-top:2px}
+</style>
+  <section role="tabpanel" id="p-practice" aria-labelledby="t-practice" hidden>
+    <div class="card"><span class="lab">QUICK CHECK</span><h2 style="font-size:19px;margin-top:4px">빈칸 채우기</h2>
+      <div class="quiz" id="quiz"></div></div>
+    <div class="card" id="bookPr"><span class="lab">SPEAKING &amp; WRITING · 교재 연습</span><h2 style="font-size:19px;margin-top:4px">교재 말하기 · 작문 연습</h2>
+      <p class="cap" style="margin-top:4px">교재 문장 그대로예요. 소리 내어 읽고, 한국어 문장은 일본어로 바꿔 말해 보세요. 정답은 수업 시간에 함께 확인해요.</p>
+      <div id="secs" style="margin-top:14px"></div></div>
+  </section>
+
+<style>
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.bk{display:flex;flex-direction:column;gap:6px}
+.bk h3{font-size:19px}.bk p{margin:0;color:var(--muted);font-size:14px}
+.bk .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+</style>
+  <section role="tabpanel" id="p-book" aria-labelledby="t-book" hidden>
+    <div class="books">
+      <div class="card bk"><span class="lab">THIS UNIT</span><h3 id="bUnitT"></h3><p id="bUnitD"></p><div class="row"><a class="btn" id="bUnitO" target="_blank" rel="noopener">PDF 열기</a></div></div>
+      <div class="card bk" style="margin-top:0"><span class="lab">FULL BOOK</span><h3 id="bAllT"></h3><p id="bAllD"></p><div class="row"><a class="btn" id="bAllO" target="_blank" rel="noopener">PDF 열기</a></div></div>
+      <div class="card bk" style="margin-top:0"><span class="lab">GOOGLE DRIVE</span><h3>쇼츠 · 자막 폴더</h3><p>문법 쇼츠 영상과 SRT 자막을 모아 둔 구글 드라이브 폴더예요.</p><div class="row"><a class="btn l" id="bDrv" target="_blank" rel="noopener">폴더 열기</a></div></div>
+    </div>
+    <p class="cap">드라이브 화면 오른쪽 위 내려받기 아이콘을 누르면 저장돼요.</p>
+  </section>
+  </div>
+
+<style>
+.aside{display:grid;gap:16px}
+.aside .card+.card{margin-top:0}
+.steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--hero);color:var(--primary);display:grid;place-items:center;font:800 13px "Plus Jakarta Sans",sans-serif}
+.rec a{width:100%;margin-top:10px;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 14px;line-height:1.3}.rec a small{font-weight:500;opacity:.85}.rec>small{display:block;color:var(--muted);font-size:12.5px;margin-top:10px}
+.done-card p{margin:6px 0 12px;color:var(--muted);font-size:14px}
+#doneB{width:100%}
+#doneB[aria-pressed=true]{background:var(--card);color:var(--primary);border-color:var(--primary)}
+.done-card small{display:block;color:var(--muted);font-size:12.5px;margin-top:10px}
+</style>
+  <div class="aside">
+    <div class="card rec" id="recCard" hidden><h2 style="font-size:17px">수업 녹화</h2><div id="recList"></div><small id="recNote"></small></div>
+    <div class="card"><h2 style="font-size:17px">오늘의 학습 순서</h2><ol class="steps" id="steps"></ol></div>
+    <div class="card done-card"><h2 style="font-size:17px">학습 완료</h2><p id="doneP"></p><button class="btn" id="doneB" aria-pressed="false">학습 완료로 표시</button><small>진도는 이 기기(브라우저)에만 저장돼요. 학원 서버와 연결되지 않아요.</small></div>
+  </div>
+  </div>
+ </div>
+
+<style>
+.ihead{background:var(--hero);border-radius:20px;padding:clamp(20px,3vw,34px)}
+.ihead h1{font:800 clamp(26px,3.6vw,40px)/1.15 "Noto Sans KR",sans-serif}
+.ihead p{margin:8px 0 0;color:var(--muted)}
+.tch{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(18px,3vw,36px);align-items:start}
+.tch figure{margin:0;border-radius:16px;overflow:hidden;max-height:620px;overflow-y:auto;border:1px solid var(--line)}
+.tch img{display:block;width:100%;height:auto}
+.tch h2{font-size:clamp(22px,2.8vw,30px);margin:8px 0 10px}
+.tch .lead{font-size:17px;margin:0 0 14px}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pts li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start}
+.pts i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font:800 13px "Plus Jakarta Sans",sans-serif}
+.pts span{display:block;color:var(--muted);font-size:14px}
+.qt{margin:16px 0 0;font-weight:700;color:var(--seltext);border-left:4px solid var(--selnum);padding-left:12px}
+@media(max-width:760px){.tch{grid-template-columns:minmax(0,1fr)}.tch figure{max-height:440px}}
+.days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+.day h3{font-size:17px;margin-bottom:8px;display:flex;gap:8px;align-items:center}
+.day h3 span{background:var(--primary);color:#fff;border-radius:8px;padding:2px 10px;font-size:14px}
+.slot{display:grid;grid-template-columns:minmax(0,7.4em) minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.slot b{font-weight:800}.slot small{display:block;color:var(--muted);font-size:12.5px}
+@media(max-width:900px){.days{grid-template-columns:minmax(0,1fr)}}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer;font-size:16px;min-height:30px}
+details p{margin:8px 0 0;color:var(--muted)}
+</style>
+ <div id="infoView" hidden>
+  <div class="ihead"><span class="lab">CLASS INFO</span><h1>수업 안내</h1><p>강사 소개, 방학특강 수업 시간, 자주 묻는 질문을 모았어요.</p><div style="margin-top:14px"><button class="btn l" id="backU">← 학습으로 돌아가기</button></div></div>
+  <section class="card" style="margin-top:16px" aria-labelledby="tchH"><div class="tch"><figure><img id="tImg" alt=""></figure><div><span class="lab">TEACHER</span><h2 id="tchH"></h2><p class="lead" id="tLead"></p><ul class="pts" id="tPts"></ul><p class="qt" id="tQ"></p></div></div></section>
+  <section class="card" aria-labelledby="schH"><span class="lab">SCHEDULE</span><h2 style="font-size:22px;margin-top:4px" id="schH"></h2><p class="cap" id="schN" style="margin-top:4px"></p><div class="days" id="days"></div></section>
+  <section class="card" aria-labelledby="faqH"><span class="lab">FAQ</span><h2 style="font-size:22px;margin:4px 0 4px" id="faqH">자주 묻는 질문</h2><div id="faq"></div></section>
+ </div>
+</main>
+
+<style>footer{border-top:1px solid var(--line);padding:18px clamp(16px,3vw,36px);color:var(--muted);font-size:13px}</style>
+<footer id="foot"></footer>
+</div>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+// 후리가나 {漢字|かな} → <ruby>. 예문의 <em>만 강조 태그로 허용
+const rb = s => esc(s).replace(/&lt;(\/?)em&gt;/g, '<$1em>').replace(/\{([^|}]+)\|([^}]+)\}/g, (m, a, b) => `<ruby>${a}<rt>${b.replace(/!$/, '')}</rt></ruby>`);
+const plain = s => String(s).replace(/\{([^|}]+)\|[^}]+\}/g, '$1').replace(/<[^>]+>/g, '');
+const isJa = s => /[\u3040-\u30ff\u4e00-\u9fff]/.test(s) && !/[\uac00-\ud7a3]/.test(s);
+const jaSpan = s => isJa(s) ? `<span class="jp" lang="ja">${esc(s)}</span>` : esc(s);
+const TABS = ['grammar', 'shorts', 'practice', 'book'];
+const TNAME = {grammar: '핵심문법', shorts: '문법 쇼츠', practice: '바로 연습', book: '학습자료'};
+let C, lv = 1, cur = 1, tab = 'grammar', view = 'unit', mode = 'both', furi = true, done = [];
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(C.storageKey + '-' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(C.storageKey + '-' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const tts = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+const LV = () => C.levels[lv - 1], U = () => LV().units, key = n => lv + '-' + n;
+const sayBtn = (txt, label) => tts ? `<button class="say" data-say="${esc(plain(txt))}" aria-label="${esc(label)} 기기 음성으로 듣기">▶</button>` : '<span></span>';
+
+function speak(t) {
+  if (!tts) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = 0.85;
+  const v = speechSynthesis.getVoices().find(x => /^ja/i.test(x.lang)); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function shell() {
+  for (const id of ['sBrand', 'mBrand']) $(id).innerHTML = esc(C.brand).replace(/ JAPANESE$/, ' <i>JAPANESE</i>');
+  for (const id of ['sAcad', 'mAcad']) $(id).textContent = C.academy;
+  $('steps').innerHTML = C.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('');
+  $('ttsNote').textContent = tts ? '▶ 버튼은 이 기기의 일본어 음성으로 읽어 줘요. 쇼츠 영상의 원어민 목소리와는 달라요.' : '';
+  const T = C.teacher;
+  $('tImg').src = T.photo; $('tImg').alt = T.photoAlt; $('tchH').textContent = T.name; $('tLead').textContent = T.lead; $('tQ').textContent = T.quote;
+  $('tPts').innerHTML = T.points.map((p, i) => `<li><i>${i + 1}</i><div><b>${esc(p[0])}</b>${p[1] ? `<span>${esc(p[1])}</span>` : ''}</div></li>`).join('');
+  $('schH').textContent = C.schedule.title; $('schN').textContent = C.schedule.note;
+  $('days').innerHTML = C.schedule.days.map(d => `<div class="day"><h3><span>${esc(d.d)}</span>${esc(d.t)}</h3>${d.s.map(s => `<div class="slot"><b>${esc(s[0])}</b><div>${esc(s[1])}<small>${esc(s[2])}</small></div></div>`).join('')}</div>`).join('');
+  $('faq').innerHTML = C.faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
+}
+function levelShell() {
+  const L = LV();
+  const seg = C.levels.map(x => `<button data-lv="${x.id}" aria-pressed="${x.id === lv}">${esc(x.name)}</button>`).join('');
+  $('sLv').innerHTML = seg; $('mLv').innerHTML = seg;
+  $('sPer').textContent = L.period;
+  $('bkT').textContent = L.book.title; $('bkD').textContent = L.book.desc; $('bkA').href = L.book.file;
+  $('ulist').innerHTML = L.months.map(m => `<div class="mh">${esc(m.name)}<small>${esc(m.desc)}</small></div><ul class="ulist">${U().filter(u => u.month === m.m).map(u =>
+    `<li data-n="${u.n}"><button data-n="${u.n}"><span class="no">${u.n}</span><span><span class="t" lang="ja">${esc(u.title)}</span><span class="k">${esc(u.sub)}</span></span><span class="ok" aria-hidden="true">✓</span></button></li>`).join('')}</ul>`).join('');
+  $('usel').innerHTML = L.months.map(m => `<optgroup label="${esc(L.short + ' ' + m.name + ' · ' + m.desc)}">${U().filter(u => u.month === m.m).map(u => `<option value="${u.n}">${u.n}회 · ${esc(u.title)}</option>`).join('')}</optgroup>`).join('');
+  $('foot').textContent = `${C.academy} · ${C.program} ${L.name} · 학생용 학습실 · 이 페이지의 영상과 자료는 수강생 복습용이에요.`;
+}
+function progress() {
+  const n = done.filter(x => U().some(u => key(u.n) === x)).length, t = U().length;
+  for (const id of ['sProg', 'mProg']) $(id).textContent = `${n} / ${t}`;
+  for (const id of ['sBar', 'mBar']) $(id).style.width = (n / t * 100) + '%';
+  for (const li of document.querySelectorAll('#ulist li')) li.classList.toggle('done', done.includes(key(+li.dataset.n)));
+  const d = done.includes(key(cur));
+  $('doneB').setAttribute('aria-pressed', d); $('doneB').textContent = d ? '✓ 학습 완료 (취소하려면 누르기)' : '학습 완료로 표시';
+  $('doneP').textContent = d ? `${cur}회 학습을 마쳤어요. 다음 회차로 넘어가 보세요.` : '문법 카드와 쇼츠, 바로 연습까지 마친 뒤 학습 완료를 기록해 보세요.';
+}
+function examples() {
+  const g = U()[cur - 1].card;
+  $('exs').className = furi ? '' : 'nofuri';
+  $('exs').innerHTML = g.ex.map((e, i) => {
+    const ja = `<div class="e" lang="ja">${rb(e[0])}</div>`, ko = `<div class="h">${esc(e[1])}</div>`;
+    const body = mode === 'both' ? ja + ko : mode === 'ja' ? ja
+      : `<div class="e" style="font-family:inherit;font-size:17px">${esc(e[1])}</div><div hidden id="rv${i}"><div class="e" lang="ja">${rb(e[0])}</div></div><button class="peek" data-i="${i}" aria-expanded="false">일본어 보기</button>`;
+    return `<div class="ln"><span class="num">${i + 1}</span><div>${body}</div>${sayBtn(e[0], `${i + 1}번째 예문`)}</div>`;
+  }).join('');
+  for (const b of document.querySelectorAll('#mode button')) b.setAttribute('aria-pressed', b.dataset.m === mode);
+}
+function secHTML(s) {
+  let b = '';
+  if (s.kind === 'list') b = `<ol class="pl">${s.body.map((t, i) => `<li>${isJa(t) ? `<span class="jp" lang="ja">${esc(t)}</span>${sayBtn(t, `${s.title} ${i + 1}번`)}` : `<span>${esc(t)}</span><span></span>`}</li>`).join('')}</ol>`;
+  else if (s.kind === 'words') b = `<div class="wd">${s.body.map(w => `<div><b lang="ja">${esc(w[0])}</b>${w[1] ? `<small lang="ja">${esc(w[1])}</small>` : ''}<span>${esc([w[2], w[3]].filter(Boolean).join(' · '))}</span></div>`).join('')}</div>`;
+  else if (s.kind === 'pairs') b = `<div class="wd">${s.body.map(w => `<div><b lang="ja">${esc(w[0])}</b><span lang="ja">${esc(w[1])}</span></div>`).join('')}</div>`;
+  else if (s.kind === 'table') b = `<div class="tbl"><table><thead><tr>${s.body.h.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.body.r.map(r => `<tr>${r.map((c, i) => i ? `<td lang="ja">${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>${s.body.note ? `<p class="pnote">${esc(s.body.note)}</p>` : ''}`;
+  else if (s.kind === 'dialog') b = `<ul class="qa">${s.body.map(x => `<li><div class="q" lang="ja"><b>${esc(x[0])}</b> ${esc(x[1])}</div></li>`).join('')}</ul>`;
+  else if (s.kind === 'qa') b = `<ul class="qa">${s.body.map((x, i) => `<li><div class="q" lang="ja"><b>Q${i + 1}</b> ${esc(x[0])}</div><div class="a" lang="ja"><b>A</b> ${esc(x[1])}</div></li>`).join('')}</ul>`;
+  return `<div class="ps"><div class="psh"><h3>${jaSpan(s.title)}</h3><span class="pg">${esc(s.label)} · 교재 ${s.page}쪽</span></div>${b}${s.note ? `<p class="pnote">${jaSpan(s.note)}</p>` : ''}</div>`;
+}
+function render() {
+  const L = LV(), u = U()[cur - 1], nn = String(u.n).padStart(2, '0'), g = u.card, mo = L.months[u.month - 1];
+  $('crumb').innerHTML = `${esc(C.program)} 학습실 · <b>${esc(L.name)} · ${esc(mo.name)}</b>`;
+  $('uNo').textContent = `${L.short.toUpperCase().replace('레벨', 'LEVEL ')} · UNIT ${nn} · ${mo.name} · ${u.n} / ${U().length}회`;
+  $('uTitle').textContent = u.title; $('uTopic').innerHTML = jaSpan(u.sub); $('uSit').textContent = u.goal;
+  $('hJa').innerHTML = rb(g.ex[0][0]); $('hKo').textContent = g.ex[0][1]; $('hJa').parentElement.className = 'hcard' + (furi ? '' : ' nofuri');
+  $('goPdf').href = u.pdf.file;
+  const cv = u.cover; $('hPage').hidden = !cv; $('hCard').hidden = !!cv; document.querySelector('.hero').classList.toggle('withp', !!cv);
+  if (cv) { $('hImg').src = cv.file; $('hImg').alt = cv.alt; $('hPage').href = u.pdf.file; $('hPage').setAttribute('aria-label', `${cv.alt} · 단원 교재 PDF 열기`); }
+  $('prev').disabled = u.n === 1; $('next').disabled = u.n === U().length;
+  for (const b of document.querySelectorAll('#ulist button')) b.setAttribute('aria-current', view === 'unit' && +b.dataset.n === u.n);
+  $('usel').value = u.n;
+  for (const v of document.querySelectorAll('video')) v.pause();
+  if (tts) speechSynthesis.cancel();
+  // 핵심문법
+  $('cpCard').hidden = !u.cp;
+  if (u.cp) { $('cpSub').textContent = u.cp.sub; $('cpList').innerHTML = u.cp.pts.map(p => `<li><div><b lang="ja">${esc(p[0])}</b><span>${esc(p[1])}</span></div></li>`).join(''); }
+  $('gH').textContent = g.h; $('gD').textContent = g.d;
+  $('gF').innerHTML = g.f.map(f => `<div><small>${esc(f[0])}</small><b lang="ja">${esc(f[1])}</b></div>`).join('');
+  $('gTip').textContent = g.tip;
+  // 쇼츠
+  const s = u.short;
+  $('shT').textContent = g.h;
+  if (s) {
+    $('shV').innerHTML = `<video class="vshort" id="vSh" controls playsinline preload="none" poster="${esc(s.poster)}" src="${esc(s.file)}"></video><p class="verr" id="eSh"></p>`;
+    $('vSh').addEventListener('error', () => { $('eSh').textContent = '영상을 불러오지 못했어요. 잠시 후 다시 시도하거나 아래 ‘영상 받기’로 열어 주세요.'; $('eSh').classList.add('on'); });
+    $('vSh').addEventListener('play', () => { if (tts) speechSynthesis.cancel(); });
+    $('shM').textContent = `${L.short}-${nn} · ${s.meta}`;
+    $('shDl').innerHTML = s.drv ? `<a class="chip" href="https://drive.google.com/file/d/${esc(s.drv[0])}/view" target="_blank" rel="noopener">영상 받기</a><a class="chip" href="https://drive.google.com/file/d/${esc(s.drv[1])}/view" target="_blank" rel="noopener">자막 (SRT)</a>` : '';
+    $('shNote').textContent = s.drv ? '받기 버튼은 구글 드라이브로 열려요.' : '';
+  } else {
+    $('shV').innerHTML = `<div class="ph"><div><b lang="ja">${esc(g.h)}</b>영상 준비 중이에요</div></div>`;
+    $('shM').textContent = '이 문법의 쇼츠는 준비 중이에요. 먼저 핵심문법 카드와 바로 연습으로 공부해 주세요.'; $('shDl').innerHTML = ''; $('shNote').textContent = '';
+  }
+  // 바로 연습
+  const q = u.quiz;
+  $('quiz').className = 'quiz' + (furi ? '' : ' nofuri');
+  $('quiz').innerHTML = `<div>${esc(q.ko)}</div><div class="qj" lang="ja">${rb(q.jp)}${q.hint ? `<span class="hint" lang="ja">${esc(q.hint)}</span>` : ''}</div>
+    <button class="chip ansb" id="ansB" aria-expanded="false" aria-controls="ansA">정답 보기</button><div class="ans" id="ansA"><b lang="ja">${esc(q.ans)}</b>${esc(q.why)}</div>`;
+  $('bookPr').hidden = !u.practice.length;
+  $('secs').innerHTML = u.practice.map(secHTML).join('');
+  // 학습자료
+  $('bUnitT').textContent = u.pdf.name; $('bUnitD').textContent = u.pdf.desc; $('bUnitO').href = u.pdf.file;
+  $('bAllT').textContent = L.book.title; $('bAllD').textContent = L.book.desc; $('bAllO').href = L.book.file;
+  $('bDrv').href = `https://drive.google.com/drive/folders/${L.folder}`;
+  // 녹화
+  const rec = (u.recordings || []).filter(x => /^https:\/\//.test(x.url));
+  $('recCard').hidden = !rec.length; $('recNote').textContent = C.recordingNote || '';
+  $('recList').innerHTML = rec.map(x => `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">수업 녹화 보기<small>${esc([x.date, x.label].filter(Boolean).join(' · '))}</small></a>`).join('');
+  examples(); progress(); showTab();
+  document.title = `${L.short} ${u.n}회 ${plain(u.title)} · ${C.program} 학습실`;
+}
+function showTab() {
+  for (const t of TABS) { $('t-' + t).setAttribute('aria-selected', t === tab); $('t-' + t).tabIndex = t === tab ? 0 : -1; $('p-' + t).hidden = t !== tab; }
+  for (const v of document.querySelectorAll('video')) if (v.closest('[hidden]')) v.pause();
+}
+function showView() {
+  $('unitView').hidden = view !== 'unit'; $('infoView').hidden = view !== 'info';
+  $('sInfo').setAttribute('aria-current', view === 'info');
+  if (view === 'info') { for (const v of document.querySelectorAll('video')) v.pause(); document.title = `수업 안내 · ${C.program} 학습실`; for (const b of document.querySelectorAll('#ulist button')) b.setAttribute('aria-current', false); }
+}
+function go(l, n, t, push = true) {
+  if (l !== lv) { lv = l; store.set('lv', lv); levelShell(); }
+  cur = Math.min(Math.max(1, n), U().length); if (t) tab = t; view = 'unit';
+  const h = `#l${lv}-u${cur}` + (tab === 'grammar' ? '' : '-' + tab);
+  if (push && location.hash !== h) history.replaceState(null, '', h);
+  showView(); render();
+}
+function info(push = true) {
+  view = 'info'; if (push && location.hash !== '#info') history.replaceState(null, '', '#info');
+  showView(); scrollTo({top: 0});
+}
+function route() {
+  if (location.hash === '#info') return info(false);
+  const m = location.hash.match(/^#l([12])-u(\d+)(?:-(grammar|shorts|practice|book))?$/);
+  if (m) go(+m[1], +m[2], m[3] || 'grammar', false); else go(lv, cur, tab, false);
+}
+function bind() {
+  $('ulist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(lv, +b.dataset.n); });
+  for (const id of ['sLv', 'mLv']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && +b.dataset.lv !== lv) go(+b.dataset.lv, 1, 'grammar'); });
+  $('usel').addEventListener('change', e => go(lv, +e.target.value));
+  $('prev').addEventListener('click', () => go(lv, cur - 1));
+  $('next').addEventListener('click', () => go(lv, cur + 1));
+  $('sInfo').addEventListener('click', () => info());
+  $('mInfo').addEventListener('click', e => { e.preventDefault(); info(); });
+  $('backU').addEventListener('click', () => go(lv, cur, tab));
+  $('goG').addEventListener('click', () => { go(lv, cur, 'grammar'); $('p-grammar').scrollIntoView({behavior: 'smooth', block: 'start'}); $('t-grammar').focus({preventScroll: true}); });
+  $('tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(lv, cur, b.dataset.t); });
+  $('tabs').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = (TABS.indexOf(tab) + (e.key === 'ArrowRight' ? 1 : 3)) % 4; go(lv, cur, TABS[i]); $('t-' + TABS[i]).focus();
+  });
+  $('mode').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; store.set('mode', mode); examples(); });
+  $('fuT').addEventListener('change', e => { furi = e.target.checked; store.set('furi', furi); render(); });
+  document.addEventListener('click', e => {
+    const p = e.target.closest('.peek');
+    if (p) { const r = $('rv' + p.dataset.i); r.hidden = !r.hidden; p.textContent = r.hidden ? '일본어 보기' : '숨기기'; p.setAttribute('aria-expanded', !r.hidden); return; }
+    const s = e.target.closest('[data-say]'); if (s) { for (const v of document.querySelectorAll('video')) v.pause(); speak(s.dataset.say); return; }
+    if (e.target.id === 'ansB') { const a = $('ansA'), on = a.classList.toggle('on'); e.target.setAttribute('aria-expanded', on); e.target.textContent = on ? '정답 숨기기' : '정답 보기'; }
+  });
+  $('doneB').addEventListener('click', () => { const k = key(cur); done = done.includes(k) ? done.filter(x => x !== k) : [...done, k]; store.set('done', done); progress(); });
+  addEventListener('hashchange', route);
+}
+
+fetch('data/course.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  C = data;
+  mode = store.get('mode', 'both'); furi = store.get('furi', true); done = store.get('done', []); lv = store.get('lv', 1) === 2 ? 2 : 1;
+  $('fuT').checked = furi;
+  shell(); levelShell(); bind(); route();
+}).catch(() => { $('main').innerHTML = '<div class="card">학습 자료를 불러오지 못했어요. 새로고침해 주세요.</div>'; });
+}
+</script>
+</body>
+</html>
