@@ -21,6 +21,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 main{min-height:100%;display:flex;flex-direction:column}
 .scene{position:relative;height:54vh;height:54dvh;min-height:330px;background:#2b2024;overflow:hidden}
 .scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.w video{object-position:50% 0}
 #q{opacity:0}
 .tag{position:absolute;top:14px;left:16px;margin:0;background:#fff;border-radius:10px;padding:5px 12px;font-size:15px;font-weight:700;line-height:1.4}
 .ask{position:absolute;left:12px;right:12px;bottom:12px;background:#422635f0;color:#fff;border-radius:16px;padding:12px 16px}
@@ -29,13 +30,36 @@ main{min-height:100%;display:flex;flex-direction:column}
 .ask .ko{color:#ffda55;margin-top:2px}
 .ask div{display:flex;gap:8px;margin-top:8px}
 .ask button{background:#ffffff24;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-size:15px}
-.start{position:absolute;inset:0;display:grid;place-content:end center;justify-items:center;padding:0 20px 24px;background:linear-gradient(transparent 40%,#2b2024e6);color:#fff;text-align:center}
-.start p{margin:0 0 14px;font-size:18px;font-weight:700}
-.start button{background:var(--main);color:#fff;border:0;border-radius:16px;padding:0 34px;min-height:56px;font-size:19px;font-weight:700}
+.swap{position:absolute;top:10px;right:14px;background:#fff;border:0;border-radius:10px;padding:0 14px;min-height:44px;font-size:15px;font-weight:700}
 </style>
-<main>
-<section class="scene" aria-label="마트에서 만난 동료">
-  <video id="idle" muted loop playsinline poster="m/poster.jpg"></video>
+<style>
+.pickbox{max-width:620px;margin:0 auto;padding:22px 16px 28px}
+.pickbox .no{margin:0;font-weight:700;color:var(--main)}
+.pickbox h2{font-size:29px;line-height:1.25;margin:2px 0 4px}
+.pickbox p{margin:0 0 14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.cards button{display:flex;flex-direction:column;justify-content:flex-start;padding:0;border:0;background:var(--card);border-radius:18px;overflow:hidden;text-align:left;border:3px solid transparent}
+.cards button:hover{border-color:var(--main)}
+.cards img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.cards span{display:block;padding:0 12px}
+.cards .who{font-size:19px;font-weight:700;padding-top:10px}
+.cards .me{color:var(--main);font-weight:700}
+.cards .how{font-size:15px;color:var(--soft);padding-bottom:12px;line-height:1.4}
+</style>
+<section class="pickbox" id="pickbox">
+  <p class="no">1회차 마트</p>
+  <h2>누구와 대화할까요?</h2>
+  <p>고른 사람이 화면에 나와 말해요.</p>
+  <div class="cards">
+    <button type="button" id="pickA"><img src="m/card.jpg" alt="마트에서 웃고 있는 남자 동료"><span class="who">B 남자 동료</span><span class="me">나는 A 역할</span><span class="how">내가 먼저 말을 걸어요</span></button>
+    <button type="button" id="pickB"><img src="w/card.jpg" alt="마트에서 웃고 있는 여자 동료"><span class="who">A 여자 동료</span><span class="me">나는 B 역할</span><span class="how">동료가 말을 걸어요</span></button>
+  </div>
+  <p>답이 막히면 한국어로 고르세요. 영어 문장과 발음을 듣고, 내 목소리를 녹음해 비교할 수 있어요.</p>
+  <p class="note">마이크를 쓰려면 Chrome이나 Safari에서 여세요. 카카오톡 안에서는 안 될 수 있어요. 녹음은 저장되지 않고 이 화면에서만 들려요.</p>
+</section>
+<main id="main" hidden>
+<section class="scene" id="scene" aria-label="마트에서 만난 동료">
+  <video id="idle" muted loop playsinline></video>
   <video id="q" playsinline></video>
   <p class="tag" id="tag">1회차 마트</p>
   <div class="ask" id="ask" hidden>
@@ -43,7 +67,7 @@ main{min-height:100%;display:flex;flex-direction:column}
     <p class="ko" id="qko" hidden></p>
     <div><button id="again">다시 듣기</button><button id="mean" aria-expanded="false">한국어 뜻 보기</button></div>
   </div>
-  <div class="start" id="start"><p>마트에서 직장 동료를 만났어요.<br>여섯 번 주고받으며 이야기해 보세요.</p><button id="go">대화 시작하기</button></div>
+  <button type="button" class="swap" id="swap">상대 바꾸기</button>
 </section>
 <style>
 .panel{flex:1;padding:18px 16px 28px;width:100%;max-width:620px;margin:0 auto}
@@ -67,48 +91,79 @@ li{background:var(--card);border-radius:14px;padding:12px 16px;margin-bottom:10p
 li p{margin:0 0 8px}li .en{font-weight:700;color:var(--main);font-size:18px;line-height:1.35}
 li .sub{margin:0;min-height:44px;font-size:16px}
 </style>
-<section class="panel" id="panel" aria-live="polite">
-  <h1>이렇게 연습해요</h1>
-  <p>영어로 바로 말해 보고, 답이 막히면 한국어로 고르세요. 영어 문장과 발음을 듣고, 내 목소리를 녹음해 비교할 수 있어요.</p>
-  <p class="note">마이크를 쓰려면 Chrome이나 Safari에서 여세요. 카카오톡 안에서는 안 될 수 있어요. 녹음은 저장되지 않고 이 화면에서만 들려요.</p>
-</section>
+<section class="panel" id="panel" aria-live="polite"></section>
 </main>
 <script>
 {
-// 대화 내용. says[0]은 교재 대사, 나머지는 바꿔 말하기. 음성은 m/a{차례}-{번호}.mp3, 동료 영상은 m/b{차례}.mp4
-const turns=[
+// 대화 내용. says[0]은 교재 대사, 나머지는 바꿔 말하기. line은 그 차례에 동료가 하는 말
+// 파일: {dir}/b{차례}.mp4 동료 영상, {dir}/i{차례}.mp4 기다리는 모습, {dir}/a{차례}-{번호}.mp3 예문 음성
+const roles={
+A:{dir:'m',meFirst:true,turns:[
  {hint:'반갑게 인사하고 뭐 하는지 물어보세요.',says:[
   ['어, 안녕하세요! 여기서 뭐 해요?','Oh, hi! What are you doing here?'],
   ['어, 여기서 다 만나네요! 장 보러 왔어요?','Oh, what a surprise! Are you shopping?'],
   ['안녕하세요! 뭐 사러 왔어요?','Hi! What are you shopping for?']],
-  reply:["Hi! I'm just picking up a few things. Are you shopping for dinner?",'안녕하세요! 그냥 몇 가지 사는 중이에요. 저녁거리 사러 왔어요?']},
+  line:["Hi! I'm just picking up a few things. Are you shopping for dinner?",'안녕하세요! 그냥 몇 가지 사는 중이에요. 저녁거리 사러 왔어요?']},
  {hint:'계란이 어디 있는지 물어보세요.',says:[
   ['네. 계란 찾고 있는데, 어디 있어요?',"Yeah. I'm looking for eggs. Where are they?"],
   ['네, 계란이 필요한데요. 어디 있는지 아세요?','Yes, I need some eggs. Do you know where they are?'],
   ['아뇨, 계란만 좀 사려고요. 어디 있어요?','No, I just need some eggs. Where are they?']],
-  reply:["They're over there, next to the milk.",'저기요, 우유 옆에 있어요.']},
+  line:["They're over there, next to the milk.",'저기요, 우유 옆에 있어요.']},
  {hint:'이 마트에 자주 오는지, 마음에 드는지 물어보세요.',says:[
   ['고마워요. 보통 여기서 장 봐요?','Thanks. Do you usually shop here?'],
   ['고마워요. 여기 자주 와요?','Thank you. Do you come here often?'],
   ['아, 보이네요! 이 마트 좋아해요?','Oh, I see them! Do you like this store?']],
-  reply:["Yes, I do. It's close to my house, and it's not busy after seven.",'네. 집에서 가깝고, 7시 넘으면 안 붐비거든요.']},
+  line:["Yes, I do. It's close to my house, and it's not busy after seven.",'네. 집에서 가깝고, 7시 넘으면 안 붐비거든요.']},
  {hint:'동료가 장을 많이 봤네요. 요리를 하는지 물어보세요.',says:[
   ['카트가 꽉 찼네요! 요리할 줄 알아요?','Your cart is full! Can you cook?'],
   ['와, 먹을 거 진짜 많네요! 요리 잘해요?',"Wow, that's a lot of food! Are you a good cook?"],
   ['많이 샀네요! 요리 자주 해요?','You bought a lot! Do you cook a lot?']],
-  reply:['Not really. I can make a few simple dishes.','아뇨, 별로요. 간단한 요리는 몇 가지 할 줄 알아요.']},
+  line:['Not really. I can make a few simple dishes.','아뇨, 별로요. 간단한 요리는 몇 가지 할 줄 알아요.']},
  {hint:'오늘 저녁에 요리해야 한다고 말해 보세요.',says:[
   ['저도요. 오늘 밤에 애들 밥 해 줘야 돼요.','Me too. I have to cook for my kids tonight.'],
   ['저도 그래요. 오늘은 제가 저녁 할 차례예요.',"Same here. It's my turn to cook tonight."],
   ['저도 요리 잘 못해요. 그래도 오늘은 하려고요.',"I'm not a good cook, either. But I'm cooking tonight."]],
-  reply:['Oh, what are you going to make?','아, 뭐 만들 거예요?']},
+  line:['Oh, what are you going to make?','아, 뭐 만들 거예요?']},
  {hint:'무엇을 만들지 말해 보세요.',says:[
   ['김치볶음밥 하려고요. 빠르고 쉽잖아요.',"I'm going to make kimchi fried rice. It's quick and easy."],
   ['계란 요리 하려고요. 간단하거든요.',"I'm going to make some eggs. It's simple."],
   ['카레 하려고요. 우리 가족이 좋아하거든요.',"I'm going to make curry. My family loves it."]],
-  reply:['Sounds good! See you at work tomorrow.','좋네요! 내일 회사에서 봐요.']}
-];
-turns.forEach((t,i)=>{t.says=t.says.map(([ko,en],k)=>({ko,en,audio:`m/a${i+1}-${k+1}.mp3`}))});
+  line:['Sounds good! See you at work tomorrow.','좋네요! 내일 회사에서 봐요.']}
+]},
+B:{dir:'w',meFirst:false,turns:[
+ {hint:'반갑게 대답하고, 무엇을 사러 왔는지 물어보세요.',says:[
+  ['안녕하세요! 그냥 몇 가지 사는 중이에요. 저녁거리 사러 왔어요?',"Hi! I'm just picking up a few things. Are you shopping for dinner?"],
+  ['안녕하세요! 우유 좀 사려고요. 뭐 도와줄까요?',"Hi! I'm just getting some milk. Do you need any help?"],
+  ['어, 안녕하세요! 저녁거리 사고 있어요. 뭐 찾는 거 있어요?',"Oh, hi! I'm shopping for dinner. Are you looking for something?"]],
+  line:['Oh, hi! What are you doing here?','어, 안녕하세요! 여기서 뭐 해요?']},
+ {hint:'계란이 어디 있는지 알려 주세요.',says:[
+  ['저기요, 우유 옆에 있어요.',"They're over there, next to the milk."],
+  ['바로 뒤에 있어요.',"They're right behind you."],
+  ['따라오세요. 알려 줄게요.',"Follow me. I'll show you."]],
+  line:["Yeah. I'm looking for eggs. Where are they?",'네. 계란 찾고 있는데, 어디 있어요?']},
+ {hint:'이 마트에 자주 오는지 대답하세요.',says:[
+  ['네. 집에서 가깝고, 7시 넘으면 안 붐비거든요.',"Yes, I do. It's close to my house, and it's not busy after seven."],
+  ['네, 매주 와요. 가격이 괜찮거든요.','Yes, every week. The prices are good.'],
+  ['아뇨, 가끔만 와요. 근데 여기 채소가 신선해요.','No, just sometimes. But the vegetables are fresh here.']],
+  line:['Thanks. Do you usually shop here?','고마워요. 보통 여기서 장 봐요?']},
+ {hint:'요리를 얼마나 하는지 대답하세요.',says:[
+  ['아뇨, 별로요. 간단한 요리는 몇 가지 할 줄 알아요.','Not really. I can make a few simple dishes.'],
+  ['조금요. 쉬운 요리만 할 줄 알아요.','A little. I can only make easy dishes.'],
+  ['잘은 못해요. 그래도 요리하는 건 좋아해요.','Not very well. But I like cooking.']],
+  line:['Your cart is full! Can you cook?','카트가 꽉 찼네요! 요리할 줄 알아요?']},
+ {hint:'오늘 저녁에 무엇을 만드는지 물어보세요.',says:[
+  ['아, 뭐 만들 거예요?','Oh, what are you going to make?'],
+  ['오, 저녁 메뉴가 뭐예요?',"Oh, what's for dinner?"],
+  ['그래요? 뭐 만들려고요?','Really? What are you making?']],
+  line:['Me too. I have to cook for my kids tonight.','저도요. 오늘 밤에 애들 밥 해 줘야 돼요.']},
+ {hint:'맛있겠다고 말하고 인사하세요.',says:[
+  ['좋네요! 내일 회사에서 봐요.','Sounds good! See you at work tomorrow.'],
+  ['맛있겠네요! 내일 봐요.','That sounds delicious! See you tomorrow.'],
+  ['좋네요! 저녁 맛있게 먹어요.','Nice! Enjoy your dinner.']],
+  line:["I'm going to make kimchi fried rice. It's quick and easy.",'김치볶음밥 하려고요. 빠르고 쉽잖아요.']}
+]}};
+for(const r of Object.values(roles))r.turns.forEach((t,i)=>{t.says=t.says.map(([ko,en],k)=>({ko,en,audio:`${r.dir}/a${i+1}-${k+1}.mp3`}))});
+let role=roles.A,turns=role.turns,cur=0;
 
 const $=id=>document.getElementById(id),panel=$('panel'),q=$('q'),idle=$('idle');
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;
@@ -122,8 +177,9 @@ const show=(title,...kids)=>{panel.replaceChildren(el('h1','',title),...kids.fil
 
 // 서버가 영상 구간 요청을 지원하지 않아서 파일을 통째로 받아 재생한다
 const files={};
-const load=n=>files[n]??=fetch(`m/${n}.mp4`).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(e=>{delete files[n];throw e});
-(async()=>{for(const n of ['i0','b1','i1','b2','i2','b3','i3','b4','i4','b5','i5','b6','i6'])try{const u=await load(n);if(n==='i0'&&!idle.src){idle.src=u;idle.play().catch(()=>{})}}catch{}})();
+const load=n=>files[n]??=fetch(n+'.mp4').then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(e=>{delete files[n];throw e});
+async function preload(list){for(const n of list)try{await load(n)}catch{}}
+preload(['w/b1','w/i1','m/i0','m/b1']);
 
 function quiet(){
   if(rec){const r=rec;rec=null;r.onresult=r.onerror=r.onend=null;try{r.abort()}catch{}}
@@ -139,11 +195,11 @@ function playUrl(u,note){
 
 // 동료가 말하기
 async function talk(n){
-  quiet();const id=++playing,r=turns[n-1].reply;
-  $('qen').textContent=r[0];$('qko').textContent=r[1];$('ask').hidden=false;$('again').textContent='다시 듣기';
+  quiet();const id=++playing,r=turns[n-1].line,d=role.dir;cur=n;
+  $('qen').textContent=r[0];$('qko').textContent=r[1];$('ask').hidden=false;$('again').textContent='불러오는 중';
   try{
-    const u=await load('b'+n),next=await load('i'+n);if(id!==playing)return;
-    q.onplaying=()=>{q.style.opacity=1;if(idle.src!==next)idle.src=next};
+    const u=await load(d+'/b'+n),next=await load(d+'/i'+n);if(id!==playing)return;
+    q.onplaying=()=>{q.style.opacity=1;$('again').textContent='다시 듣기';if(idle.src!==next)idle.src=next};
     q.onended=()=>{if(id!==playing)return;idle.currentTime=0;idle.onplaying=()=>{if(q.ended)q.style.opacity=0;idle.onplaying=null};idle.play().catch(()=>{})};
     q.src=u;await q.play();
   }catch(e){if(id===playing&&e.name!=='AbortError')$('again').textContent='눌러서 듣기'}
@@ -152,7 +208,7 @@ async function talk(n){
 function home(){
   quiet();pick=null;const t=turns[turn];
   $('tag').textContent=`1회차 마트 ${turn+1} / ${turns.length}`;
-  show(turn?'영어로 대답해 보세요':'먼저 말을 걸어 보세요',el('p','',t.hint),noSpeech?null:btn('cta','영어로 바로 말하기',speak),btn(noSpeech?'cta':'sub','답이 막혀요. 한국어로 고를게요',choose));
+  show(turn||!role.meFirst?'영어로 대답해 보세요':'먼저 말을 걸어 보세요',el('p','',t.hint),noSpeech?null:btn('cta','영어로 바로 말하기',speak),btn(noSpeech?'cta':'sub','답이 막혀요. 한국어로 고를게요',choose));
 }
 function choose(){
   quiet();pick=null;
@@ -162,8 +218,9 @@ function next(){
   quiet();
   log[turn]={...log[turn],a:pick||log[turn]?.a||turns[turn].says[0]};
   const n=turn+1;
-  if(n<turns.length){turn=n;home()}else finish();
-  talk(n);scrollTo({top:0,behavior:'smooth'});
+  const more=n<turns.length;
+  if(more){turn=n;home()}else finish();
+  if(role.meFirst)talk(n);else if(more)talk(n+1);else rest();scrollTo({top:0,behavior:'smooth'});
 }
 const nextBtn=cls=>btn(cls,turn+1<turns.length?'다음 대화로':'대화 마무리하기',next);
 
@@ -247,14 +304,19 @@ function finish(){
   const note=el('p','note'),list=el('ol');
   $('tag').textContent='1회차 마트 완료';
   log.forEach(({a,mine})=>{const li=el('li');li.append(el('p','',a.ko),english('en',a.en),row(btn('sub','원어민 발음',()=>playUrl(a.audio,note)),mine?btn('sub','내 목소리',()=>playUrl(mine,note)):null));list.append(li)});
-  show('대화를 끝까지 했어요',el('p','','오늘 대화에 나온 문장이에요.'),list,note,btn('cta','처음부터 다시 하기',restart));
+  show('대화를 끝까지 했어요',el('p','','오늘 대화에 나온 문장이에요.'),list,note,btn('cta',role.meFirst?'역할 바꿔 여자 동료와 대화하기':'역할 바꿔 남자 동료와 대화하기',()=>begin(role===roles.A?roles.B:roles.A)),btn('sub','같은 역할로 다시 하기',()=>begin(role)));
 }
-function restart(){
-  quiet();playing++;log.forEach(x=>x.mine&&URL.revokeObjectURL(x.mine));log=[];turn=0;q.pause();q.style.opacity=0;$('ask').hidden=true;home();scrollTo(0,0);
+function clear(){quiet();playing++;log.forEach(x=>x.mine&&URL.revokeObjectURL(x.mine));log=[];turn=0;cur=0;q.pause();q.style.opacity=0;idle.pause();idle.removeAttribute('src');idle.load();$('ask').hidden=true}
+function begin(r){
+  clear();role=r;turns=r.turns;idle.poster=r.dir+'/poster.jpg';$('scene').classList.toggle('w',r.dir==='w');
+  $('pickbox').hidden=true;$('main').hidden=false;home();scrollTo(0,0);
+  if(r.meFirst)load(r.dir+'/i0').then(u=>{if(role===r&&!idle.src){idle.src=u;idle.play().catch(()=>{})}}).catch(()=>{});else talk(1);
+  preload([1,2,3,4,5,6].flatMap(n=>[`${r.dir}/b${n}`,`${r.dir}/i${n}`]));
 }
-
-$('go').addEventListener('click',()=>{$('start').hidden=true;home();idle.play().catch(()=>{})});
-$('again').addEventListener('click',()=>talk(turn===turns.length-1&&$('tag').textContent.includes('완료')?turns.length:turn));
+$('pickA').addEventListener('click',()=>begin(roles.A));
+$('pickB').addEventListener('click',()=>begin(roles.B));
+$('swap').addEventListener('click',()=>{clear();$('main').hidden=true;$('pickbox').hidden=false;scrollTo(0,0)});
+$('again').addEventListener('click',()=>talk(cur));
 $('mean').addEventListener('click',()=>{const k=$('qko'),b=$('mean');k.hidden=!k.hidden;b.textContent=k.hidden?'한국어 뜻 보기':'한국어 뜻 숨기기';b.setAttribute('aria-expanded',String(!k.hidden))});
 }
 </script>
