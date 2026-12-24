@@ -265,6 +265,10 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
 .steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:14px;align-items:start;counter-increment:s}
 .steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--hero);color:var(--primary);display:grid;place-items:center;font:800 13px "Plus Jakarta Sans",sans-serif}
 .rec a{width:100%;margin-top:10px;flex-direction:column;align-items:flex-start;justify-content:center;padding:8px 14px;line-height:1.3}.rec a small{font-weight:500;opacity:.85}.rec>small{display:block;color:var(--muted);font-size:12.5px;margin-top:10px}
+.talk .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.talk .duo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 18%;border-radius:12px}
+.talk p{margin:0 0 12px;color:var(--muted);font-size:14px}.talk .btn{width:100%}
+@media(min-width:600px) and (max-width:1100px){.talk .duo{max-width:420px}}
 .done-card p{margin:6px 0 12px;color:var(--muted);font-size:14px}
 #doneB{width:100%}
 #doneB[aria-pressed=true]{background:var(--card);color:var(--primary);border-color:var(--primary)}
@@ -273,6 +277,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
   <div class="aside">
     <div class="card rec" id="recCard" hidden><h2 style="font-size:17px">수업 녹화</h2><div id="recList"></div><small id="recNote"></small></div>
     <div class="card"><h2 style="font-size:17px">오늘의 학습 순서</h2><ol class="steps" id="steps"></ol></div>
+    <div class="card talk" id="talkCard" hidden><h2 style="font-size:17px">1인칭 대화 연습</h2><div class="duo" id="talkImg"></div><p id="talkD"></p><a class="btn" id="talkA" target="_blank" rel="noopener">대화 시작하기</a></div>
     <div class="card done-card"><h2 style="font-size:17px">학습 완료</h2><p id="doneP">수업 내용을 복습한 뒤 학습 완료를 기록해 보세요.</p><button class="btn" id="doneB" aria-pressed="false">학습 완료로 표시</button><small>진도는 이 기기(브라우저)에만 저장돼요. 학원 서버와 연결되지 않아요.</small></div>
   </div>
   </div>
@@ -408,7 +413,21 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "05–15"
    },
    "recordings": [],
-   "open": "2027-01-04"
+   "open": "2027-01-04",
+   "talk": {
+    "url": "talk/",
+    "desc": "마트에서 만난 동료와 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
+    "photos": [
+     {
+      "src": "talk/m/card.jpg",
+      "alt": "마트에서 웃고 있는 남자 동료"
+     },
+     {
+      "src": "talk/w/card.jpg",
+      "alt": "마트에서 웃고 있는 여자 동료"
+     }
+    ]
+   }
   },
   {
    "n": 2,
@@ -1247,6 +1266,8 @@ function render() {
   $('ex').innerHTML = u.expressions.map(x => `<div><b>${esc(x.en)}</b><span>${esc(x.ko)}</span></div>`).join('');
   $('bUnitT').textContent = `UNIT ${nn} 교재`; $('bUnitD').textContent = `${u.topic} · 교재 ${u.pdf.pages}쪽`; $('bUnitO').href = $('bUnitS').href = u.pdf.file; $('bUnitS').download = `Easy English UNIT ${nn}.pdf`;
   const rec = (u.recordings || []).filter(x => /^https:\/\//.test(x.url));
+  const tk = u.talk; $('talkCard').hidden = !tk;   // units[n].talk이 있는 회차에만 1인칭 대화 연습을 보여 줘요
+  if (tk) { $('talkA').href = tk.url; $('talkD').textContent = tk.desc; $('talkImg').innerHTML = tk.photos.map(p => `<img src="${esc(p.src)}" alt="${esc(p.alt)}" loading="lazy">`).join(''); }
   $('recCard').hidden = !rec.length; $('recNote').textContent = C.recordingNote || '';
   $('recList').innerHTML = rec.map(x => `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">수업 녹화 보기<small>${esc([x.date, x.label].filter(Boolean).join(' · '))}</small></a>`).join('');
   dialog(); showTab();
