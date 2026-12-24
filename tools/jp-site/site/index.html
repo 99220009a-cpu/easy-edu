@@ -64,7 +64,7 @@ aside.side{background:var(--sidebar);border-right:1px solid var(--line);padding:
 .ulist button[aria-current=true]{background:var(--selected);color:var(--seltext)}
 .ulist button[aria-current=true] .no{background:var(--selnum);color:#fff}
 .ulist button[aria-current=true] .k{color:var(--seltext)}
-.infob{width:100%;justify-content:flex-start;gap:10px}
+.infob{width:100%;justify-content:flex-start;gap:2px 10px;flex-wrap:wrap;white-space:nowrap}
 .infob[aria-current=true]{background:var(--selected);color:var(--seltext);border-color:var(--selnum)}
 .bookcard{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
 .bookcard b{display:block;font-size:15px}.bookcard span{font-size:13px;color:var(--muted)}
@@ -160,8 +160,11 @@ main{padding:18px clamp(16px,3vw,36px) 40px;max-width:1240px}
 .verr.on{display:block}
 .cap{color:var(--muted);font-size:14px;margin:10px 2px 0}
 .lab{font:800 12px "Plus Jakarta Sans",sans-serif;color:var(--primary);letter-spacing:.06em}
+.lockbox{margin-top:22px;text-align:center;padding:40px 18px}.lockbox .lk{font-size:34px}.lockbox h2{font-size:22px;color:var(--seltext);margin-top:8px}.lockbox p{margin:10px 0 0;color:var(--muted)}
+.ulist li.lock .t,.ulist li.lock .no{opacity:.55}
 .pg{font-size:12.5px;color:var(--muted);font-weight:600;white-space:nowrap}
 </style>
+  <div class="card lockbox" id="lockBox" hidden><div class="lk" aria-hidden="true">🔒</div><h2 id="lockT"></h2><p id="lockD"></p></div>
   <div class="tabs" role="tablist" aria-label="학습 탭" id="tabs">
     <button role="tab" id="t-grammar" aria-controls="p-grammar" data-t="grammar">◉ 핵심문법</button>
     <button role="tab" id="t-shorts" aria-controls="p-shorts" data-t="shorts">▶ 문법 쇼츠</button>
@@ -398,15 +401,20 @@ function shell() {
   $('days').innerHTML = C.schedule.days.map(d => `<div class="day"><h3><span>${esc(d.d)}</span>${esc(d.t)}</h3>${d.s.map(s => `<div class="slot"><b>${esc(s[0])}</b><div>${esc(s[1])}<small>${esc(s[2])}</small></div></div>`).join('')}</div>`).join('');
   $('faq').innerHTML = C.faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${esc(f[0])}</summary><p>${esc(f[1])}</p></details>`).join('');
 }
+// 여는 시각: 회차의 open 날짜 + 오전 8시(한국 시간). 주소에 ?preview 를 붙이면 선생님 미리보기로 모두 열려요.
+const preview = /[?&]preview\b/.test(location.search);
+const isOpen = u => preview || !u.open || Date.now() >= Date.parse(u.open + 'T' + (C.openTime || '00:00') + ':00+09:00');
+const md = u => { const [, m, d] = u.open.split('-').map(Number); return `${m}/${d}`; };
 function levelShell() {
   const L = LV();
   const seg = C.levels.map(x => `<button data-lv="${x.id}" aria-pressed="${x.id === lv}">${esc(x.name)}</button>`).join('');
   $('sLv').innerHTML = seg; $('mLv').innerHTML = seg;
   $('sPer').textContent = L.period;
-  $('bkT').textContent = L.book.title; $('bkD').textContent = L.book.desc; $('bkA').href = L.book.file;
+  document.querySelector('.bookcard').hidden = !L.book;
+  if (L.book) { $('bkT').textContent = L.book.title; $('bkD').textContent = L.book.desc; $('bkA').href = L.book.file; }
   $('ulist').innerHTML = L.months.map(m => `<div class="mh">${esc(m.name)}<small>${esc(m.desc)}</small></div><ul class="ulist">${U().filter(u => u.month === m.m).map(u =>
-    `<li data-n="${u.n}"><button data-n="${u.n}"><span class="no">${u.n}</span><span><span class="t" lang="ja">${esc(u.title)}</span><span class="k">${esc(u.sub)}</span></span><span class="ok" aria-hidden="true">✓</span></button></li>`).join('')}</ul>`).join('');
-  $('usel').innerHTML = L.months.map(m => `<optgroup label="${esc(L.short + ' ' + m.name + ' · ' + m.desc)}">${U().filter(u => u.month === m.m).map(u => `<option value="${u.n}">${u.n}회 · ${esc(u.title)}</option>`).join('')}</optgroup>`).join('');
+    `<li data-n="${u.n}" class="${isOpen(u) ? '' : 'lock'}"><button data-n="${u.n}"><span class="no">${u.n}</span><span><span class="t" lang="ja">${esc(u.title)}</span><span class="k">${isOpen(u) ? esc(u.sub) : md(u) + ' 오픈'}</span></span><span class="ok" aria-hidden="true">${isOpen(u) ? '✓' : '🔒'}</span></button></li>`).join('')}</ul>`).join('');
+  $('usel').innerHTML = L.months.map(m => `<optgroup label="${esc(L.short + ' ' + m.name + ' · ' + m.desc)}">${U().filter(u => u.month === m.m).map(u => `<option value="${u.n}">${u.n}회 · ${esc(u.title)}${isOpen(u) ? '' : ' · ' + md(u) + ' 오픈'}</option>`).join('')}</optgroup>`).join('');
   $('foot').textContent = `${C.academy} · ${C.program} ${L.name} · 학생용 학습실 · 이 페이지의 영상과 자료는 수강생 복습용이에요.`;
 }
 function progress() {
@@ -482,14 +490,26 @@ function render() {
   $('secs').innerHTML = u.practice.map(secHTML).join('');
   // 학습자료
   $('bUnitT').textContent = u.pdf.name; $('bUnitD').textContent = u.pdf.desc; $('bUnitO').href = u.pdf.file;
-  $('bAllT').textContent = L.book.title; $('bAllD').textContent = L.book.desc; $('bAllO').href = L.book.file;
-  $('bDrv').href = `https://drive.google.com/drive/folders/${L.folder}`;
+  $('bAllO').closest('.card').hidden = !L.book; $('bDrv').closest('.card').hidden = !L.folder;
+  if (L.book) { $('bAllT').textContent = L.book.title; $('bAllD').textContent = L.book.desc; $('bAllO').href = L.book.file; }
+  if (L.folder) $('bDrv').href = `https://drive.google.com/drive/folders/${L.folder}`;
+  // 잠긴 회차: 내용 대신 여는 날짜만 보여 줘요
+  const open = isOpen(u);
+  $('lockBox').hidden = open;
+  for (const el of [$('tabs'), document.querySelector('.work'), document.querySelector('.hero .acts'), $('uSit')]) el.hidden = !open;
+  if (!open) {
+    $('hPage').hidden = $('hCard').hidden = true; document.querySelector('.hero').classList.remove('withp');
+    const [, m, d] = u.open.split('-').map(Number);
+    $('lockT').textContent = `${u.n}회는 ${m}월 ${d}일 월요일 오전 8시에 열려요`;
+    $('lockD').textContent = '매주 월요일 오전 8시에 2회씩 열려요. 열리기 전에는 지난 회차를 복습해 보세요.';
+    document.title = `${L.short} ${u.n}회 (${m}/${d} 오픈) · ${C.program} 학습실`;
+  }
   // 녹화
   const rec = (u.recordings || []).filter(x => /^https:\/\//.test(x.url));
   $('recCard').hidden = !rec.length; $('recNote').textContent = C.recordingNote || '';
   $('recList').innerHTML = rec.map(x => `<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">수업 녹화 보기<small>${esc([x.date, x.label].filter(Boolean).join(' · '))}</small></a>`).join('');
   examples(); progress(); showTab();
-  document.title = `${L.short} ${u.n}회 ${plain(u.title)} · ${C.program} 학습실`;
+  if (open) document.title = `${L.short} ${u.n}회 ${plain(u.title)} · ${C.program} 학습실`;
 }
 function showTab() {
   for (const t of TABS) { $('t-' + t).setAttribute('aria-selected', t === tab); $('t-' + t).tabIndex = t === tab ? 0 : -1; $('p-' + t).hidden = t !== tab; }

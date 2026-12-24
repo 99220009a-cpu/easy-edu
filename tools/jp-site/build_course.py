@@ -107,5 +107,15 @@ C = {
     ['SRT 파일은 뭐예요?', '영상 자막 파일이에요. 컴퓨터 영상 플레이어에서 영상과 같은 이름으로 두면 자막이 함께 나와요. 휴대폰으로 볼 때는 필요 없어요.'],
   ],
 }
+# 2026-12-24 선생님 요청: 1개월차(1~8회)만 보이고, 2027-01-04부터 매주 월요일 오전 8시(한국 시간)에 2회씩 열림.
+# 전체 교재 PDF와 드라이브 폴더 링크는 넣지 않는다(2·3개월차 자료가 드러나지 않게).
+OPEN = ['2027-01-04', '2027-01-04', '2027-01-11', '2027-01-11', '2027-01-18', '2027-01-18', '2027-01-25', '2027-01-25']
+for L in C['levels']:
+    L['units'] = [u for u in L['units'] if u['month'] == 1]
+    for u in L['units']: u['open'] = OPEN[u['n'] - 1]
+    L['months'] = L['months'][:1]
+    L['period'] = '1개월차 · 8회 · 매주 월요일 2회씩'
+    L.pop('book', None); L.pop('folder', None)
+C['openTime'] = '08:00'
 json.dump(C, open('/home/claude/jpx/site/data/course.json', 'w'), ensure_ascii=False, indent=1)
 print('units', len(u1), len(u2), 'shorts', sum(1 for u in u1 + u2 if u['short']))

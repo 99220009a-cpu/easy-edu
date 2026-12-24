@@ -8,3 +8,9 @@
 - 수업 녹화: course.json의 단원(`levels[n].units[i]`)에 `"recordings": [{"date":"1월 5일","label":"1시간 30분","url":"https://..."}]`를 넣고 make_site.py를 다시 돌린다. https 링크만 「수업 녹화 보기」로 나타난다.
 - 레벨 이름: 레벨1 · 기초, 레벨2 · 초급 (선생님 요청).
 - 파일: `public/jp/d/`(단원 PDF, level1-month1.pdf, level2-book.pdf, l2/unit01~08.pdf), `p/cp`, `p/cp2`(교재 첫 페이지), `p/teacher.jpg`, `m/`(쇼츠). 
+
+## 공개 일정 (2026-12-24 선생님 요청)
+- 레벨1·레벨2 모두 1개월차(1~8회)만 페이지에 넣는다. 2·3개월차는 course.json에서 뺐다(build_course.py 끝부분).
+- 매주 월요일 오전 8시(한국 시간)에 2회씩 열림: 1·2회 1/4, 3·4회 1/11, 5·6회 1/18, 7·8회 1/25. 날짜는 build_course.py의 OPEN, 시각은 C['openTime'].
+- 선생님 미리보기: https://easy-edu.kr/jp/?preview (모든 회차가 열려 보임).
+- 전체 교재 PDF(level1-month1.pdf, level2-book.pdf)와 드라이브 폴더 링크는 넣지 않는다. 단원별 PDF만 연결.
