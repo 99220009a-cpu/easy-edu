@@ -55,8 +55,18 @@ main{min-height:100%;display:flex;flex-direction:column}
     <button type="button" id="pickB"><img src="w/card.jpg" alt="마트에서 웃고 있는 여자 동료"><span class="who">A 여자 동료</span><span class="me">나는 B 역할</span><span class="how">동료가 말을 걸어요</span></button>
   </div>
   <p>답이 막히면 한국어로 고르세요. 영어 문장과 발음을 듣고, 내 목소리를 녹음해 비교할 수 있어요.</p>
-  <p class="note">마이크를 쓰려면 Chrome이나 Safari에서 여세요. 카카오톡 안에서는 안 될 수 있어요. 녹음은 저장되지 않고 이 화면에서만 들려요.</p>
+  <p class="note">녹음은 저장되지 않고 이 화면에서만 들려요.</p>
+  <button type="button" class="sub" id="mhelp">마이크 설정하기</button>
 </section>
+<style>
+dialog{border:0;border-radius:20px;padding:24px 20px 14px;width:calc(100% - 32px);max-width:440px;background:#fff;color:var(--ink)}
+dialog::backdrop{background:#2b2024b3}
+dialog h2{font-size:23px;line-height:1.3;margin:0 0 10px}
+dialog p{margin:0 0 14px}
+dialog .tip{background:var(--bg);border-radius:12px;padding:12px 14px}
+dialog .later{display:block;width:100%;background:transparent;border:0;color:var(--soft)}
+</style>
+<dialog id="mic" aria-labelledby="mt"><h2 id="mt"></h2><p id="mp"></p><p class="tip" id="mtip"></p><button type="button" class="cta" id="mgo"></button><button type="button" class="later" id="mno">나중에 할게요</button></dialog>
 <main id="main" hidden>
 <section class="scene" id="scene" aria-label="마트에서 만난 동료">
   <video id="idle" muted loop playsinline></video>
@@ -183,7 +193,7 @@ preload(['w/b1','w/i1','m/i0','m/b1']);
 
 function quiet(){
   if(rec){const r=rec;rec=null;r.onresult=r.onerror=r.onend=null;try{r.abort()}catch{}}
-  if(tape){const t=tape;tape=null;t.drop=true;try{t.m.stop()}catch{}t.s.getTracks().forEach(x=>x.stop())}
+  if(tape){const t=tape;tape=null;t.drop=true;try{t.m.stop()}catch{}closeMic(t.s)}
   if(player){player.pause();player=null}
 }
 // 말하는 중에 다른 버튼을 누르면 기다리는 모습으로 돌아간다
@@ -232,20 +242,52 @@ function practice(a){
     row(noSpeech?null:btn('sub','말한 단어 확인',speak),nextBtn('sub')));
 }
 
+// 마이크: 평소에는 녹음이 끝나면 끈다. 같은 화면에서 허용 창이 또 뜨는 휴대폰이면 그때부터 켜 두고 다시 쓴다
+let held=null,hold=false,opened=0;
+async function openMic(){
+  if(held?.getTracks().every(x=>x.readyState==='live'&&!x.muted)){held.getTracks().forEach(x=>x.enabled=true);return held}
+  held=null;const t=performance.now(),s=await navigator.mediaDevices.getUserMedia({audio:true});
+  if(opened++&&performance.now()-t>1500)hold=true;
+  if(hold)held=s;return s;
+}
+function closeMic(s){if(s===held)s.getTracks().forEach(x=>x.enabled=false);else s.getTracks().forEach(x=>x.stop())}
+addEventListener('pagehide',()=>held?.getTracks().forEach(x=>x.stop()));
+
+const ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+const micState=async()=>{try{return(await navigator.permissions.query({name:'microphone'})).state}catch{return'prompt'}};
+function micCard(blocked){
+  const can=!!navigator.mediaDevices?.getUserMedia&&!kakao;
+  $('mt').textContent=!can?'Chrome이나 Safari에서 열어 주세요':blocked?'마이크가 막혀 있어요':'마이크를 한 번만 허용해 주세요';
+  $('mp').textContent=!can?'이 화면에서는 마이크가 안 될 수 있어요.':blocked?'아래 방법으로 허용한 뒤 다시 확인해 주세요.':'내 목소리를 녹음해서 다시 듣는 데만 써요. 녹음은 저장되지 않아요.';
+  $('mtip').textContent=!can?(kakao?'카카오톡 화면의 메뉴에서 「다른 브라우저로 열기」를 눌러 주세요.':'주소를 복사해 Chrome이나 Safari에 붙여 넣어 주세요.')
+    :ios?(blocked?'주소창의 페이지 메뉴를 누르고 「웹 사이트 설정」에서 마이크를 「허용」으로 바꾸세요.':'허용 창이 뜨면 「허용」을 누르세요. 다음에도 묻지 않게 하려면 주소창의 페이지 메뉴 → 웹 사이트 설정 → 마이크를 「허용」으로 바꾸세요.')
+    :(blocked?'주소창 왼쪽 아이콘을 누르고 「권한」에서 마이크를 「허용」으로 바꾸세요.':'허용 창이 뜨면 「사이트 방문 시 허용」을 누르세요. 「이번만 허용」을 누르면 다음에 또 물어요.');
+  $('mgo').hidden=!can;$('mgo').textContent=blocked?'다시 확인하기':'마이크 허용하기';$('mno').textContent=can?'나중에 할게요':'닫기';
+  if(!$('mic').open)$('mic').showModal();
+}
+$('mgo').addEventListener('click',async()=>{
+  const b=$('mgo');b.disabled=true;
+  try{closeMic(await openMic());$('mic').close()}catch(e){if(e.name==='NotFoundError'){$('mt').textContent='마이크를 찾지 못했어요';$('mp').textContent='이 기기에 마이크가 있는지 확인해 주세요.'}else micCard(true)}
+  b.disabled=false;
+});
+$('mno').addEventListener('click',()=>$('mic').close());
+$('mhelp').addEventListener('click',async()=>micCard(await micState()==='denied'));
+micState().then(x=>{if(x!=='granted'||kakao)micCard(x==='denied')});
+
 // 내 목소리 녹음: 이 화면의 메모리에만 두고 저장하거나 보내지 않는다
 async function record(b,note){
   if(tape){tape.m.stop();return}
   quiet();rest();note.textContent='';
-  if(!navigator.mediaDevices?.getUserMedia||!self.MediaRecorder){note.textContent='이 화면에서는 녹음할 수 없어요. Chrome이나 Safari에서 열어 주세요.';return}
+  if(!navigator.mediaDevices?.getUserMedia||!self.MediaRecorder){note.textContent='';micCard(false);return}
   b.disabled=true;let s;
-  try{s=await navigator.mediaDevices.getUserMedia({audio:true})}
-  catch(e){b.disabled=false;note.textContent=e.name==='NotFoundError'?'마이크를 찾지 못했어요.':'마이크를 쓸 수 없어요. 브라우저 설정에서 마이크를 허용한 뒤 다시 눌러 주세요.';return}
+  try{s=await openMic()}
+  catch(e){b.disabled=false;if(e.name==='NotFoundError')note.textContent='마이크를 찾지 못했어요.';else micCard(true);return}
   b.disabled=false;
-  if(!b.isConnected){s.getTracks().forEach(x=>x.stop());return}
+  if(!b.isConnected){closeMic(s);return}
   const m=new MediaRecorder(s),parts=[],t={m,s},a=pick,at=turn;tape=t;
   m.ondataavailable=e=>{if(e.data.size)parts.push(e.data)};
   m.onstop=()=>{
-    clearTimeout(t.timer);s.getTracks().forEach(x=>x.stop());
+    clearTimeout(t.timer);closeMic(s);
     if(t.drop)return;tape=null;
     if(!parts.length){b.classList.remove('rec');b.textContent='내 목소리 녹음하기';note.textContent='녹음된 소리가 없어요. 다시 해 보세요.';return}
     if(log[at]?.mine)URL.revokeObjectURL(log[at].mine);
@@ -270,7 +312,7 @@ function match(target,said){
 }
 function speak(b){
   if(rec){rec.stop();return}
-  quiet();rest();
+  quiet();rest();if(held){held.getTracks().forEach(x=>x.stop());held=null}
   const label=b.textContent;let text='',failed='';
   const r=new SR();rec=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=1;
   r.onresult=e=>{text=Array.from(e.results,x=>x[0].transcript).join(' ');b.textContent=text||'듣고 있어요'};
