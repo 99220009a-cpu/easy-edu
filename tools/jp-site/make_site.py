@@ -13,6 +13,11 @@ def rep(a, b, n=1):
     assert s.count(a) == n, (a[:60], s.count(a))
     s = s.replace(a, b)
 
+# 구글 애널리틱스 조회수 집계 (모든 페이지에 같은 코드)
+rep('<meta charset="utf-8">', '''<meta charset="utf-8">
+<!-- 구글 애널리틱스 조회수 집계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WYCLNMKR4Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());gtag(\'config\',\'G-WYCLNMKR4Q\');</script>''')
 rep('<title>이지회화 일본어 학습실</title>', '''<title>이지어학원 일본어회화 학습실</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">

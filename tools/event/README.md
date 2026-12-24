@@ -18,6 +18,7 @@
 - 할인 마감과 날짜 문구는 페이지 안 JS가 한국 시간으로 계산해 저절로 바뀐다(`left(2026,12,24)`나 `Date.UTC(...)` 형태). 바꾼 뒤에는 Playwright의 `clock.set_fixed_time`으로 날짜를 바꿔 가며 확인한다.
 - 테스트는 360/390/820/1440px에서 가로 넘침(scrollWidth), JS 오류, 스크린샷을 본다.
 - 올리기: `git add … && git commit -qm "한국어 짧게" && git pull -q --rebase origin main && git push -q origin main`. pull 전에 커밋부터 한다. 일본어 쇼츠 작업이 같은 저장소에 같이 올라오기 때문이다.
+- 조회수 집계: 모든 페이지의 `<meta charset>` 바로 아래에 구글 애널리틱스 코드(G-WYCLNMKR4Q)가 있다. **새 페이지를 만들면 같은 코드를 넣는다.** 두 번 집계되므로 구글 태그 관리자(GTM) 코드는 함께 넣지 않는다. `public/index.html`은 `/jp/`로 바로 넘어가서 넣지 않았다. `/jp/`는 `tools/jp-site/make_site.py`가 넣는다.
 - CSS 주의
   - `display:grid`는 `hidden` 속성을 덮는다. `[hidden]{display:none}`을 넣는다.
   - 페이지마다 `.r`, `.cal`, `.hd`, `.t`, `.who` 같은 짧은 클래스가 이미 다른 뜻으로 쓰인다. 다른 페이지 블록을 옮겨 올 때는 클래스 이름을 바꾸거나 범위를 좁힌다.
