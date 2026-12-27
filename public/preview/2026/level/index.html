@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>레벨 표현 네 가지 | 이지어학원 26년형 시안</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>레벨 표현 1안과 3안 | 이지어학원 26년형 시안</title>
 <!-- 로드맵 레벨 표현을 고르기 위한 비교 페이지. 레벨 내용은 tools/event/2026/index.src.html의 RD, EX 표에서 온다(level.py로 만든다) -->
 <style>@font-face{font-family:Pretendard;font-weight:45 920;font-display:swap;src:url(l.woff2) format("woff2")}
 @font-face{font-family:LJ;font-weight:100 900;font-display:swap;src:url(j.woff2) format("woff2")}
@@ -9,7 +9,10 @@ body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.6 Pretendard,"App
 h1,h2,h3,p,dl,dd{margin:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
 header{padding:20px var(--g) 28px}header a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
 h1{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:28px 0 10px}
-.sb{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px var(--g);background:#fff;border-block:1px solid var(--line)}
+/* 2026-12-28 대표가 1안과 3안으로 좁혔다. 2안과 4안은 주소에 ?all=1을 붙이면 보인다 */
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;gap:0 24px;background:#fff;border-block:1px solid var(--line)}.sb{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 0 10px var(--g)}
+.vw{flex:none;display:flex;padding-right:var(--g)}.vw button{padding:0 14px;min-height:46px;font-weight:600;color:var(--soft);box-shadow:inset 0 -3px 0 transparent}.vw button[aria-pressed=true]{color:var(--ink);font-weight:800;box-shadow:inset 0 -3px 0 var(--ink)}
+body:not(.all) :is(#o2,#o4),.m1 #o3,.m3 #o1{display:none}
 .sb button{flex:none;min-height:46px;padding:0 16px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}.sb button[aria-pressed=true]{background:var(--c);color:var(--t);box-shadow:none}
 .o{padding:clamp(44px,5vw,76px) var(--g)}.o>h2{font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.25}.o>h2+p{margin-bottom:26px;max-width:36em}
 /* 레벨 설명 */
@@ -33,11 +36,12 @@ h1{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-he
 /* 4안 원 */
 #o4{background:#f1f3f8}.rg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}.rg svg{display:block;width:100%;height:auto;overflow:visible}.rg path{cursor:pointer;transition:fill .4s;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}.rg .lb{position:relative;height:56px;border-top:3px solid var(--ink)}.rg .lb button{position:absolute;top:0;height:56px;text-align:right;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.03em;font-weight:500;white-space:nowrap}.rg .lb button[aria-pressed=true]{font-weight:850}
 .rg .d{grid-template-columns:1fr;gap:16px;padding-top:18px}.rg .nm{font-size:clamp(56px,7vw,104px)}
-@media(max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}.sp button{justify-self:start}.d,.rg{grid-template-columns:minmax(0,1fr)}.d{gap:14px}.d dt{min-width:6.4em}}
+@media(min-width:1100px){.m0:not(.all) main{display:grid;grid-template-columns:1fr 1fr}.m0:not(.all) .o{--g:40px;padding-block:44px}.m0:not(.all) .cv{height:430px}.m0:not(.all) .nm{font-size:92px}.m0:not(.all) :is(.d,.sp){grid-template-columns:minmax(0,1fr);gap:14px}.m0:not(.all) .sp button{justify-self:start}.m0:not(.all) .ty b{font-size:clamp(50px,4.6vw,72px)}.m0:not(.all) .ty li>button span{font-size:16px}}
+@media(max-width:860px){.bar{display:block}.vw{padding:0 var(--g);border-top:1px solid var(--line)}.vw button{flex:1}.sp{grid-template-columns:minmax(0,1fr)}.sp button{justify-self:start}.d,.rg{grid-template-columns:minmax(0,1fr)}.d{gap:14px}.d dt{min-width:6.4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현 네 가지</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 네 가지가 함께 바뀝니다.</p><p class="ai">영어회화와 일본어는 "주말에 뭐 했어요?"라는 같은 질문에 레벨마다 어떻게 답하는지 들을 수 있습니다. AI로 만든 예시 음성이며, 실제 수강생의 녹음이 아닙니다.</p></header>
-<div class="sb" id="sb" role="group" aria-label="과목"></div>
+<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현, 1안과 3안</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 두 안이 함께 바뀝니다.</p><p class="ai">영어회화와 일본어는 "주말에 뭐 했어요?"라는 같은 질문에 레벨마다 어떻게 답하는지 들을 수 있습니다. AI로 만든 예시 음성이며, 실제 수강생의 녹음이 아닙니다.</p></header>
+<div class="bar"><div class="sb" id="sb" role="group" aria-label="과목"></div><div class="vw" id="vw" role="group" aria-label="볼 안"><button type="button">둘 다</button><button type="button">1안만</button><button type="button">3안만</button></div></div>
 <main>
 <section class="o" id="o1"><h2>1안. 오르는 곡선</h2><p>한 줄의 선이 목표까지 올라갑니다. 지금 레벨까지의 길만 밝게 켜집니다.</p><div class="cv"><svg aria-hidden="true"></svg><div class="tx"><div class="nm"></div><div class="wh"></div></div></div><div class="tk" role="group" aria-label="레벨"></div><div class="d" aria-live="polite"></div></section>
 <section class="o" id="o2"><h2>2안. 말소리 파형</h2><p>레벨이 오를수록 말이 끊기지 않고 길고 풍부해지는 모습입니다.</p><div class="nm"></div><div class="wh"></div><div class="wv"><canvas aria-hidden="true"></canvas><div class="hit"></div></div><div class="tk" role="group" aria-label="레벨"></div><div class="d" aria-live="polite"></div></section>
@@ -125,6 +129,9 @@ function subj(i){if(play>-1)stop();si=i;document.body.classList.toggle('v',!!V[S
  rings();$$('.tk').forEach(t=>$$('button',t).forEach((b,x)=>b.onclick=()=>pick(x)));$$('.hit i').forEach((b,x)=>b.onclick=()=>pick(x));$$('.lb button').forEach((b,x)=>b.onclick=()=>pick(x));$$('.ty li>button').forEach((b,x)=>b.onclick=()=>pick(x));
  pick(Math.min(at,m-1),1)}
 $('#sb').innerHTML=S.map(s=>`<button type="button" style="--c:${s[2]};--t:${s[3]}">${s[1]}</button>`).join('');$$('#sb button').forEach((b,i)=>b.onclick=()=>subj(i));
+const mode=n=>{[0,1,3].forEach((m,i)=>{document.body.classList.toggle('m'+m,m===n);$$('#vw button')[i].setAttribute('aria-pressed',m===n)})};
+$$('#vw button').forEach((b,i)=>b.onclick=()=>{const y=$('.bar').getBoundingClientRect().top<=0;mode([0,1,3][i]);if(y)scrollTo(0,$('main').offsetTop-$('.bar').offsetHeight)});mode(0);
+if(new URLSearchParams(location.search).get('all'))document.body.classList.add('all');
 cv.onpointerdown=cv.onpointermove=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=cv.getBoundingClientRect(),i=Math.max(0,Math.min(L().length-1,Math.floor((e.clientX-r.left)/r.width*L().length)));if(i!==at)pick(i)};
 subj(si);{const b=$$('#sb button')[si],s=$('#sb');s.scrollLeft=b.offsetLeft-(s.clientWidth-b.offsetWidth)/2}
 new ResizeObserver(()=>{curve();wave()}).observe(cv);
