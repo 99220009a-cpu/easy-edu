@@ -35,7 +35,8 @@
 | `/event/{지점}-talk/` | 회화 소수반(일본어 최우연, 중국어 윤은정, 영어 Ryan 원장), 최우연 1:1 관리 카톡 캡처 포함 |
 | `/event/direct/` | 다이렉트 수업 안내(영상: 토스 최경미, 오픽 신지은, 일본어 최우연) |
 | `/event/songpa-speaking/toss.mp4` | 최경미 토스 수업 영상(26초, 블러 완료). 4개 speaking 페이지와 direct가 같이 쓴다 |
-| `/preview/2026/` | 26년형 홈페이지 시안(noindex). 한 파일에 4개 지점(`?b=songpa` 등), 기술 1~10 이름표. 지점·과목·시간표는 파일 안 B, SUBJ 표, 레벨 로드맵은 RD·TR(토익 반)·EX(시험), 수강료 금액은 FEE, 과목 페이지(`?s=toss` 등)의 목표 제목은 GO, 강사 TB, 수업 HW, 혜택 BE, 후기는 RV, 공지는 NT에서 고친다. 글꼴·사진을 빼 둔 원본은 `tools/event/2026/index.src.html`. 영상은 event 폴더 mp4를 같이 쓴다 |
+| `/preview/2026/` | 26년형 홈페이지 시안(noindex). 한 파일에 4개 지점(`?b=songpa` 등), 기술 1~10 이름표. 지점·과목·시간표는 파일 안 B, SUBJ 표, 레벨 로드맵은 RD·TR(토익 반)·EX(시험), 수강료 금액은 FEE, 과목 페이지(`?s=toss` 등)의 목표 제목은 GO, 강사 TB, 수업 HW, 혜택 BE, 후기는 RV, 첫 화면 과목 순서와 묶음은 HERO·GR에서 고친다. 글꼴·사진을 빼 둔 원본은 `tools/event/2026/index.src.html`. 영상은 event 폴더 mp4를 같이 쓴다 |
+| `/preview/2026/board/` | 시안의 공지사항·수강후기. 2026-12-27에 기존 사이트(easyedu.net)에서 옮겨 와 기존 사이트 없이 쓴다. 새 공지는 `notice.json` 맨 위에 한 줄 추가한다(id는 겹치지 않게, img는 `i/` 안의 [파일, 너비, 높이]). 본페이지에는 위 4개가 저절로 나온다. 다시 가져오기: `python3 tools/event/2026/board/fetch.py /tmp/raw` 다음 `python3 tools/event/2026/board/build.py /tmp/raw`(손으로 쓴 공지는 그대로 남는다). 공개 공지는 2026년분, 전체 349개의 글은 `tools/event/2026/board/notice-all.json`. 후기에 붙은 사진은 이름·점수표가 있어 옮기지 않았다 |
 | `/preview/` | 홈페이지 시안 A·B·C·C+·D (noindex). 선생님 선택을 기다리는 중 |
 
 ## 할인 칸 (2026-12-25 선생님 결정, 아래 12/19~21 내용보다 우선)
