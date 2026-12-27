@@ -2,6 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>레벨 표현 네 가지 | 이지어학원 26년형 시안</title>
 <!-- 로드맵 레벨 표현을 고르기 위한 비교 페이지. 레벨 내용은 tools/event/2026/index.src.html의 RD, EX 표에서 온다(level.py로 만든다) -->
 <style>@font-face{font-family:Pretendard;font-weight:45 920;font-display:swap;src:url(l.woff2) format("woff2")}
+@font-face{font-family:LJ;font-weight:100 900;font-display:swap;src:url(j.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#0c1020;--soft:#565d70;--line:#d9dde6;--g:clamp(18px,4vw,64px);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
@@ -15,6 +16,10 @@ h1{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-he
 .d{display:grid;grid-template-columns:1.3fr 1fr;gap:8px 56px;padding-top:24px}.d p{font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:27em}.d dl{display:grid;gap:4px;align-content:start}.d dl div{display:flex;gap:14px}.d dt{flex:none;min-width:6em}.d dd{font-weight:700}
 .nm{font-size:clamp(60px,10vw,148px);font-weight:800;letter-spacing:-.065em;line-height:1;white-space:nowrap}.wh{font-size:clamp(18px,1.7vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.35;margin-top:10px}
 .tk{display:flex}.tk button{flex:1 1 0;min-height:56px;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.03em;white-space:nowrap;font-weight:500}.tk button[aria-pressed=true]{font-weight:850}
+/* 말소리 */
+.sp{display:none;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:14px 20px;align-items:start;padding-top:18px;margin-top:8px;border-top:1px solid}.v .sp{display:grid}.sp button{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;font-weight:700;background:var(--ink);color:#fff;white-space:nowrap}#o1 .sp button{background:var(--b);color:var(--ink)}.sp button i{width:14px;height:16px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.sp.on button i{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.sp q{display:block;quotes:none;font-size:clamp(18px,1.5vw,21px);font-weight:600;line-height:1.5;max-width:34em}.sp q[lang=ja]{font-family:LJ,Pretendard,sans-serif;word-break:normal;line-break:strict}.d .sp p{font-size:16px;margin-top:4px;max-width:36em}
+.ai{display:none;max-width:40em;margin-top:8px}.v .ai{display:block}
 /* 1안 곡선 */
 #o1{background:var(--ink);color:#fff}.cv{position:relative;height:clamp(400px,38vw,560px);touch-action:pan-y}.cv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cv .tx{position:absolute;left:0;top:0;pointer-events:none}.cv .wh{max-width:13em}
 #o1 .tk{border-top:1px solid #ffffff4d}#o1 .tk button{color:#c3c8d8}#o1 .tk button[aria-pressed=true]{color:var(--b)}
@@ -22,15 +27,15 @@ h1{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-he
 #o2{background:var(--c);color:var(--t);transition:background .4s,color .4s}.wv{position:relative;height:clamp(200px,24vw,340px);margin-top:18px}.wv canvas{position:absolute;inset:0;width:100%;height:100%}.wv .hit{position:absolute;inset:0;display:flex}.wv .hit i{flex:1 1 0;cursor:pointer}
 #o2 .tk{border-top:1px solid}
 /* 3안 글자 */
-.ty{border-top:2px solid var(--ink)}.ty li{border-bottom:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.ty button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(6px,.8vw,12px) 0}.ty b{font-size:clamp(44px,6.6vw,100px);letter-spacing:-.06em;line-height:1.14;transition:transform .45s var(--ease)}.ty span{font-size:clamp(15px,1.3vw,19px);line-height:1.35;text-align:right;color:var(--soft);max-width:11em}
-.ty .bx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}.ty .bx>div{overflow:hidden}.ty .d{padding:4px 0 26px}.ty li{transition:background .3s;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.ty li.on{background:var(--c);color:var(--t)}.ty li.on span{color:inherit;font-weight:700}.ty li.on .bx{grid-template-rows:1fr;visibility:visible}
+.ty{border-top:2px solid var(--ink)}.ty li{border-bottom:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.ty li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(6px,.8vw,12px) 0}.ty b{font-size:clamp(44px,6.6vw,100px);letter-spacing:-.06em;line-height:1.14;transition:transform .45s var(--ease)}.ty li>button span{font-size:clamp(15px,1.3vw,19px);line-height:1.35;text-align:right;color:var(--soft);max-width:11em}
+.ty .bx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}.ty .bx>div{overflow:hidden}.ty .d{padding:4px 0 26px}.ty li{transition:background .3s;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.ty li.on{background:var(--c);color:var(--t)}.ty li.on>button span{color:inherit;font-weight:700}.ty li.on .bx{grid-template-rows:1fr;visibility:visible}
 /* 4안 원 */
 #o4{background:#f1f3f8}.rg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}.rg svg{display:block;width:100%;height:auto;overflow:visible}.rg path{cursor:pointer;transition:fill .4s;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}.rg .lb{position:relative;height:56px;border-top:3px solid var(--ink)}.rg .lb button{position:absolute;top:0;height:56px;text-align:right;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.03em;font-weight:500;white-space:nowrap}.rg .lb button[aria-pressed=true]{font-weight:850}
 .rg .d{grid-template-columns:1fr;gap:16px;padding-top:18px}.rg .nm{font-size:clamp(56px,7vw,104px)}
-@media(max-width:860px){.d,.rg{grid-template-columns:minmax(0,1fr)}.d{gap:14px}.d dt{min-width:6.4em}}
+@media(max-width:860px){.sp{grid-template-columns:minmax(0,1fr)}.sp button{justify-self:start}.d,.rg{grid-template-columns:minmax(0,1fr)}.d{gap:14px}.d dt{min-width:6.4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현 네 가지</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 네 가지가 함께 바뀝니다.</p></header>
+<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현 네 가지</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 네 가지가 함께 바뀝니다.</p><p class="ai">영어회화와 일본어는 "주말에 뭐 했어요?"라는 같은 질문에 레벨마다 어떻게 답하는지 들을 수 있습니다. AI로 만든 예시 음성이며, 실제 수강생의 녹음이 아닙니다.</p></header>
 <div class="sb" id="sb" role="group" aria-label="과목"></div>
 <main>
 <section class="o" id="o1"><h2>1안. 오르는 곡선</h2><p>한 줄의 선이 목표까지 올라갑니다. 지금 레벨까지의 길만 밝게 켜집니다.</p><div class="cv"><svg aria-hidden="true"></svg><div class="tx"><div class="nm"></div><div class="wh"></div></div></div><div class="tk" role="group" aria-label="레벨"></div><div class="d" aria-live="polite"></div></section>
@@ -49,11 +54,26 @@ ko:[['기초','입문자, 자신감이 필요한 분','글자와 발음, 기초 
 const EX={eng:[['토익',['','550~600','700~750','800+'],['','1~2개월','1~2개월','1~4개월']],['토스·오픽',['','IM1','IM2','IM3~IH'],['','1~2개월','1~2개월','1~2개월']]],jp:[['JLPT',['','N4','N3','N2','N1'],['','4개월','4개월','4개월','6개월']]],cn:[['HSK',['3급','4급','5급','6급'],['3개월','4개월','4~6개월','4~6개월']],['TSC',['','3~4급','5~6급','7~8급'],['','4개월','4개월','4개월']]]};
 /* 과목: [키, 이름, 색, 그 위 글자색, 어두운 바탕에서 쓰는 색] */
 const S=[['toeic','토익','#1b3bff','#fff','#8c9dff'],['toss','토스·오픽','#ffd400','#0c1020','#ffd400'],['eng','영어회화','#8ad4ff','#0c1020','#8ad4ff'],['jp','일본어·JLPT','#ff5a36','#0c1020','#ff7657'],['cn','중국어·HSK','#16b886','#0c1020','#2fd6a2'],['ko','한국어·제2외국어','#ff9ecb','#0c1020','#ff9ecb'],['one','퍼스널 1:1','#c9b8ff','#0c1020','#c9b8ff']];
+/* 레벨별 말하기 예시: [음성 파일 v/이름.mp3, 말, 우리말 뜻, 파형 80칸] AI로 만든 음성이다 */
+const V={eng:[
+["e0", "Weekend… um… I… home. Sleep. Ah, movie! Movie… good.", "주말… 음… 저… 집. 잠. 아, 영화! 영화… 좋아요.", "24505965320002332220000003775431002952000000036000000006722994610000675940046210"],
+["e1", "On Saturday… I met my friend. We… we ate pizza. It was… very good.", "토요일에… 친구를 만났어요. 우리… 피자를 먹었어요. 아주… 맛있었어요.", "46400356466541000014573620432100000003543100000269304304100000007561000046536400"],
+["e2", "Last weekend, I go… ah, I went to Suwon with my friend. We ate chicken, and… we walked around the old fortress. It was fun!", "지난 주말에 친구와 수원에 갔어요. 치킨을 먹고 옛 성곽을 걸었어요. 재미있었어요! (go를 went로 스스로 고칩니다)", "44015165520330433210054165654297424042000002972545314442069838777162200049707620"],
+["e3", "Last weekend, I went to Suwon with a friend. The weather was really nice, so we walked around the old fortress for about two hours. After that, we had fried chicken, because it's famous there.", "지난 주말에 친구와 수원에 갔어요. 날씨가 정말 좋아서 옛 성곽을 두 시간쯤 걸었어요. 그다음에 치킨을 먹었어요. 거기가 유명하거든요.", "93636317540564243100046541385320065673744414231450563000052593373734413530641210"],
+["e4", "A friend of mine had never been to Suwon, so I showed her around the old fortress. We were planning to go home early, but we ended up staying until the lights came on, and honestly, that was the best part.", "수원에 한 번도 안 가 본 친구가 있어서 옛 성곽을 구경시켜 줬어요. 일찍 돌아갈 생각이었는데 결국 불이 켜질 때까지 있었고, 솔직히 그때가 제일 좋았어요.", "38586687642552105674587562411000019265586484425365506644651321032362730543160430"],
+["e5", "You know, I used to think a good weekend meant doing as much as possible. But last Saturday, I just wandered around the old fortress with a friend, with no plan at all, and it made me realize that we tend to treat rest like another task to finish. If you ask me, that's worth questioning.", "예전에는 되도록 많은 일을 해야 좋은 주말이라고 생각했어요. 그런데 지난 토요일에 아무 계획 없이 친구와 옛 성곽을 거닐다 보니, 우리가 쉬는 것마저 끝내야 할 일처럼 대한다는 걸 깨달았어요. 저는 그게 한번 돌아볼 만한 일이라고 생각해요.", "78057463955536562411007555443568655334403746920455853325327135232210059960343320"]],
+jp:[
+["j0", "しゅうまつ… えっと… えいが… えいが、です。おもしろい… です。", "주말… 음… 영화… 영화예요. 재미있어… 요.", "11115677700497520000020022100000588141000000009835101300000000003771797510022000"],
+["j1", "しゅうまつは… 友だちに… 会いました。いっしょに… 映画を見ました。おもしろかったです。", "주말에는… 친구를… 만났어요. 같이… 영화를 봤어요. 재미있었어요.", "00245402575200001544034431001443020000000000040455400495633302000000003746343210"],
+["j2", "週末は、友だちとスウォンに行きました。天気がよかったので、お城のまわりを歩きました。えっと… 夜は、もっときれいだそうです。", "주말에는 친구와 수원에 갔어요. 날씨가 좋아서 성 주변을 걸었어요. 음… 밤에는 더 예쁘다고 해요.", "47628800466052685232120000074745243312365766542502000000001100006996218175942320"],
+["j3", "週末は友だちを案内して、スウォンのお城を歩いてきました。早く帰るつもりだったんですけど、夜の景色がきれいだと聞いたので、暗くなるまで待っていました。", "주말에는 친구를 안내해서 수원의 성을 걷고 왔어요. 일찍 돌아갈 생각이었는데, 야경이 예쁘다고 들어서 어두워질 때까지 기다렸어요.", "27639768468451430097526757442400000391774872743650499323318753475500646644365040"],
+["j4", "久しぶりに休みが取れたので、友だちとスウォンのお城を歩いてきました。昼間もいいんですが、ライトがついたとたんに雰囲気ががらっと変わって、思わず足を止めてしまいました。", "오랜만에 쉴 수 있어서 친구와 수원의 성을 걷고 왔어요. 낮에도 좋지만, 불이 켜지자마자 분위기가 확 바뀌어서 저도 모르게 걸음을 멈췄어요.", "23665556554430244141954265833230000057765454045633224445353535534028943524465130"],
+["j5", "以前は、休みの日こそ予定を詰め込まないともったいないと思っていたんです。でも先週末、何も決めずに古いお城のまわりを歩いてみたら、休むことまで仕事のようにこなしていた自分に気づきまして。本当の休みとは何か、改めて考えさせられました。", "예전에는 쉬는 날일수록 일정을 꽉 채우지 않으면 아깝다고 생각했어요. 그런데 지난 주말에 아무것도 정하지 않고 오래된 성 주변을 걸어 보니, 쉬는 것까지 일처럼 해치우던 제 모습을 알게 됐어요. 진짜 휴식이란 무엇인지 새삼 생각하게 됐습니다.", "68723464777565438966400067695148555967888562059664896545645320077966551256455631"]]};
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const q0=S.findIndex(s=>s[0]===new URLSearchParams(location.search).get('s'));
 let si=q0<0?4:q0,at=2,pos=2,raf=0;
 const L=()=>RD[S[si][0]],K=()=>S[si][0];
-const det=i=>{const r=L()[i],k=K();return `<p>${r[2]}</p><dl><div><dt>${k==='toeic'||k==='toss'?'목표와 기간':k==='ko'||k==='one'?'수업 시간':'기간'}</dt><dd>${r[3]}</dd></div>${(EX[k]||[]).filter(x=>x[1][i]).map(x=>`<div><dt>마친 뒤 ${x[0]}</dt><dd>${x[1][i]}, ${x[2][i]}</dd></div>`).join('')}</dl>`};
+const det=i=>{const r=L()[i],k=K();return `<p>${r[2]}</p><dl><div><dt>${k==='toeic'||k==='toss'?'목표와 기간':k==='ko'||k==='one'?'수업 시간':'기간'}</dt><dd>${r[3]}</dd></div>${(EX[k]||[]).filter(x=>x[1][i]).map(x=>`<div><dt>마친 뒤 ${x[0]}</dt><dd>${x[1][i]}, ${x[2][i]}</dd></div>`).join('')}</dl>${V[k]?`<div class="sp" data-i="${i}"><button type="button"><i></i><span>이 레벨의 말하기 듣기</span></button><div><q lang="${k==='jp'?'ja':'en'}">${V[k][i][1]}</q><p>${V[k][i][2]}</p></div></div>`:''}`};
 
 /* 1안 */
 const cv=$('.cv'),sv=$('svg',cv);let W=0,H=0;
@@ -65,12 +85,22 @@ function curve(){W=cv.clientWidth;H=cv.clientHeight;const m=L().length,b=S[si][4
 
 /* 2안: 막대의 높이와 쉬는 틈이 레벨마다 달라진다 */
 const cs=$('.wv canvas'),rnd=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+/* 말소리 재생: 한 번에 하나만 */
+const au=new Audio();au.preload='none';let play=-1;
+const sel0=u=>play<0||Math.floor(u)!==play||u-play<=au.currentTime/(au.duration||99);
+const spUI=()=>$$('.sp').forEach(e=>{const on=play===+e.dataset.i;e.classList.toggle('on',on);$('span',e).textContent=on?'멈추기':'이 레벨의 말하기 듣기'});
+const stop=()=>{au.pause();play=-1;spUI();wave()};
+const tick=()=>{if(play<0)return;wave();requestAnimationFrame(tick)};
+function say(i){if(play===i)return stop();play=i;au.src=`v/${V[K()][i][0]}.mp3`;spUI();au.play().then(tick).catch(()=>{if(play===i)stop()})}
+au.onended=stop;
+document.addEventListener('click',e=>{const b=e.target.closest('.sp button');if(b)say(+b.parentNode.dataset.i)});
 function wave(){const w=cs.clientWidth,h=cs.clientHeight,r=Math.min(2,devicePixelRatio||1);cs.width=w*r;cs.height=h*r;const g=cs.getContext('2d'),m=L().length,st=w<600?4:7,bw=w<600?2:3;g.scale(r,r);g.fillStyle=S[si][3];
  for(let x=0,n=0;x+bw<=w;x+=st,n++){const u=x/w*m,i=Math.min(m-1,Math.floor(u)),t=m>1?i/(m-1):1,f=u-i;
   const words=2+Math.round(t*2),p=f*words%1,gap=.5-.42*t,on=p<1-gap;const env=on?Math.sin(Math.PI*p/(1-gap)):0;
-  const amp=(.16+.84*Math.pow(t,1.15))*(.35+.65*rnd(n))*Math.pow(env,.6);
+  const vv=V[K()],ph=sel0(u);let amp=(.16+.84*Math.pow(t,1.15))*(.35+.65*rnd(n))*Math.pow(env,.6);
+  if(vv)amp=(.3+.7*t)*Math.pow(+vv[i][3][Math.min(79,Math.floor(f*80))]/9,.8);
   const near=Math.max(0,1-Math.abs(u-.5-pos)*1.0),sel=Math.abs(u-.5-pos)<=.5;
-  g.globalAlpha=sel?1:.3;const hh=Math.max(bw,amp*h*.96);g.fillRect(x,(h-hh)/2,bw,hh)}}
+  g.globalAlpha=sel?(ph?1:.5):.3;const hh=Math.max(bw,amp*h*.96);g.fillRect(x,(h-hh)/2,bw,hh)}}
 
 /* 4안 */
 function rings(){const m=L().length,s=$('#o4 svg'),R=500;s.setAttribute('viewBox',`0 0 1000 501`);const c=S[si][2];
@@ -79,16 +109,16 @@ function rings(){const m=L().length,s=$('#o4 svg'),R=500;s.setAttribute('viewBox
  $('#o4 .lb').innerHTML=L().map((r,i)=>`<button type="button" style="left:${100*i/m}%;width:${100/m}%">${r[0]}</button>`).join('')}
 const paint=()=>{const c=S[si][2];$$('#o4 path').forEach(p=>{const i=+p.dataset.i;p.style.fill=i===at?c:i<at?`color-mix(in srgb,${c} 38%,#fff)`:'#fff'})};
 
-function pick(i,now){at=i;const r=L()[i];
+function pick(i,now){if(play>-1&&play!==i)stop();at=i;const r=L()[i];
  ['#o1','#o2','#o4'].forEach(o=>{$(o+' .nm').textContent=r[0];$(o+' .wh').textContent=r[1];$(o+' .d').innerHTML=det(i);$$(o+' :is(.tk,.lb) button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i))});
  $$('.ty li').forEach((l,x)=>{l.classList.toggle('on',x===i);$('button',l).setAttribute('aria-expanded',x===i)});paint();
  cancelAnimationFrame(raf);if(now||RM){pos=i;curve();wave();return}
  const a=pos,t0=performance.now(),f=t=>{const z=Math.min(1,Math.max(0,(t-t0)/600)),e=1-Math.pow(1-z,3);pos=a+(i-a)*e;curve();wave();if(z<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-function subj(i){si=i;const s=S[i],m=L().length;['c','t','b'].forEach((v,j)=>document.documentElement.style.setProperty('--'+v,s[j+2]));
+function subj(i){if(play>-1)stop();si=i;document.body.classList.toggle('v',!!V[S[i][0]]);const s=S[i],m=L().length;['c','t','b'].forEach((v,j)=>document.documentElement.style.setProperty('--'+v,s[j+2]));
  $$('#sb button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i));
  $$('.tk').forEach(t=>{t.innerHTML=L().map(r=>`<button type="button">${r[0]}</button>`).join('')});$('.hit').innerHTML=L().map(()=>'<i></i>').join('');
  $('.ty').innerHTML=L().map((r,x)=>`<li><button type="button"><b style="font-weight:${Math.round(120+780*x/(m-1))}">${r[0]}</b><span>${r[1]}</span></button><div class="bx"><div><div class="d">${det(x)}</div></div></div></li>`).join('');
- rings();$$('.tk').forEach(t=>$$('button',t).forEach((b,x)=>b.onclick=()=>pick(x)));$$('.hit i').forEach((b,x)=>b.onclick=()=>pick(x));$$('.lb button').forEach((b,x)=>b.onclick=()=>pick(x));$$('.ty button').forEach((b,x)=>b.onclick=()=>pick(x));
+ rings();$$('.tk').forEach(t=>$$('button',t).forEach((b,x)=>b.onclick=()=>pick(x)));$$('.hit i').forEach((b,x)=>b.onclick=()=>pick(x));$$('.lb button').forEach((b,x)=>b.onclick=()=>pick(x));$$('.ty li>button').forEach((b,x)=>b.onclick=()=>pick(x));
  pick(Math.min(at,m-1),1)}
 $('#sb').innerHTML=S.map(s=>`<button type="button" style="--c:${s[2]};--t:${s[3]}">${s[1]}</button>`).join('');$$('#sb button').forEach((b,i)=>b.onclick=()=>subj(i));
 cv.onpointerdown=cv.onpointermove=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=cv.getBoundingClientRect(),i=Math.max(0,Math.min(L().length-1,Math.floor((e.clientX-r.left)/r.width*L().length)));if(i!==at)pick(i)};
