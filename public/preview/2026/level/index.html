@@ -27,8 +27,9 @@ h1{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-he
 #o2{background:var(--c);color:var(--t);transition:background .4s,color .4s}.wv{position:relative;height:clamp(200px,24vw,340px);margin-top:18px}.wv canvas{position:absolute;inset:0;width:100%;height:100%}.wv .hit{position:absolute;inset:0;display:flex}.wv .hit i{flex:1 1 0;cursor:pointer}
 #o2 .tk{border-top:1px solid}
 /* 3안 글자 */
-.ty{border-top:2px solid var(--ink)}.ty li{border-bottom:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.ty li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(6px,.8vw,12px) 0}.ty b{font-size:clamp(44px,6.6vw,100px);letter-spacing:-.06em;line-height:1.14;transition:transform .45s var(--ease)}.ty li>button span{font-size:clamp(15px,1.3vw,19px);line-height:1.35;text-align:right;color:var(--soft);max-width:11em}
+.ty{border-top:2px solid var(--ink)}.ty li{border-bottom:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.ty li>button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(6px,.8vw,12px) 0}.ty b{font-size:clamp(44px,6.6vw,100px);letter-spacing:-.06em;line-height:1.14;transition:transform .45s var(--ease)}.ty li>button span{font-size:clamp(15px,1.3vw,19px);line-height:1.35;text-align:right;color:var(--soft);max-width:13em}
 .ty .bx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}.ty .bx>div{overflow:hidden}.ty .d{padding:4px 0 26px}.ty li{transition:background .3s;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.ty li.on{background:var(--c);color:var(--t)}.ty li.on>button span{color:inherit;font-weight:700}.ty li.on .bx{grid-template-rows:1fr;visibility:visible}
+.sc #o3 dl{display:none}.ty strong{display:block;color:var(--ink);font-size:1.15em;font-weight:750;letter-spacing:-.02em}.ty li.on strong{color:inherit}
 /* 4안 원 */
 #o4{background:#f1f3f8}.rg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}.rg svg{display:block;width:100%;height:auto;overflow:visible}.rg path{cursor:pointer;transition:fill .4s;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}.rg .lb{position:relative;height:56px;border-top:3px solid var(--ink)}.rg .lb button{position:absolute;top:0;height:56px;text-align:right;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.03em;font-weight:500;white-space:nowrap}.rg .lb button[aria-pressed=true]{font-weight:850}
 .rg .d{grid-template-columns:1fr;gap:16px;padding-top:18px}.rg .nm{font-size:clamp(56px,7vw,104px)}
@@ -52,6 +53,9 @@ cn:[['입문','중국어가 처음','발음과 성조부터 잡고 짧은 생활
 one:[['기초','입문자, 자신감이 필요한 분','1:1로 기초를 쌓은 뒤 정규반으로 옮겨 갑니다.','50분 또는 80분'],['병행','회화와 시험을 함께','시험은 1:1로, 회화는 정규반으로 같이 듣습니다. 두 언어를 함께 배울 때도 좋습니다.','50분 또는 80분'],['보완','특정 영역이 약한 분','청해, 한자, 문법처럼 부족한 부분만 1:1로 채웁니다.','50분 또는 80분'],['집중','시험 날짜가 정해진 분','짧은 기간에 부족한 부분을 메우고 먼저 배워 둡니다.','50분 또는 80분']],
 ko:[['기초','입문자, 자신감이 필요한 분','글자와 발음, 기초 문장부터 1:1로 시작합니다.','50분 또는 80분'],['병행','두 언어를 함께','한국어와 영어처럼 두 언어를 같이 배울 때 좋습니다.','50분 또는 80분'],['보완','특정 영역이 약한 분','발음, 듣기, 문법처럼 부족한 부분만 1:1로 채웁니다.','50분 또는 80분'],['집중','시험 날짜가 정해진 분','짧은 기간에 부족한 부분을 메우고 먼저 배워 둡니다.','50분 또는 80분']]};
 const EX={eng:[['토익',['','550~600','700~750','800+'],['','1~2개월','1~2개월','1~4개월']],['토스·오픽',['','IM1','IM2','IM3~IH'],['','1~2개월','1~2개월','1~2개월']]],jp:[['JLPT',['','N4','N3','N2','N1'],['','4개월','4개월','4개월','6개월']]],cn:[['HSK',['3급','4급','5급','6급'],['3개월','4개월','4~6개월','4~6개월']],['TSC',['','3~4급','5~6급','7~8급'],['','4개월','4개월','4개월']]]};
+/* 2026-12-28 대표 기획: 토익 4단계, 토스·오픽 3단계. 본페이지의 RD보다 이 표를 먼저 쓴다. [단계, 어떤 분, 배우는 것, 예상점수 또는 등급] */
+RD.toeic=[['왕기초','영어 공부가 기초인 분','기초 문법과 어휘, 듣기부터 차근차근 잡습니다.','200~400점'],['초급','처음 수강하는 분이 가장 많은 레벨','기초 문법과 어휘를 다지고 파트별 유형을 익힙니다.','400~550점'],['중급','첫 토익 목표를 달성하는 레벨','파트별 풀이 방법을 익히고 시간 안에 푸는 연습을 합니다.','500~700점'],['실전·고득점','고득점을 위한 수강','실전처럼 시간을 재며 풀고, 고난도 문제와 오답 분석을 더합니다.','700~990점']];
+RD.toss=[['IH·IM3','누구나 최소 1~2개월 노력하면 달성 가능','기출유형을 파악하고 답변 틀을 익혀, 질문에 답하고 정보를 덧붙입니다.','토스 IH, 오픽 IM3'],['AL·IH','1~2개월 집중해서 하면 가능','일관된 답을 이어 가고, 모범 답변을 내 말로 바꿉니다.','토스 AL, 오픽 IH'],['AM·AL','전문가 레벨을 희망한다면 도전','시제와 연결어를 자연스럽게 쓰고, 낯선 상황도 설명하고 해결합니다.','토스 AM, 오픽 AL']];
 /* 과목: [키, 이름, 색, 그 위 글자색, 어두운 바탕에서 쓰는 색] */
 const S=[['toeic','토익','#1b3bff','#fff','#8c9dff'],['toss','토스·오픽','#ffd400','#0c1020','#ffd400'],['eng','영어회화','#8ad4ff','#0c1020','#8ad4ff'],['jp','일본어·JLPT','#ff5a36','#0c1020','#ff7657'],['cn','중국어·HSK','#16b886','#0c1020','#2fd6a2'],['ko','한국어·제2외국어','#ff9ecb','#0c1020','#ff9ecb'],['one','퍼스널 1:1','#c9b8ff','#0c1020','#c9b8ff']];
 /* 레벨별 말하기 예시: [음성 파일 v/이름.mp3, 말, 우리말 뜻, 파형 80칸] AI로 만든 음성이다 */
@@ -73,7 +77,7 @@ const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelecto
 const q0=S.findIndex(s=>s[0]===new URLSearchParams(location.search).get('s'));
 let si=q0<0?4:q0,at=2,pos=2,raf=0;
 const L=()=>RD[S[si][0]],K=()=>S[si][0];
-const det=i=>{const r=L()[i],k=K();return `<p>${r[2]}</p><dl><div><dt>${k==='toeic'||k==='toss'?'목표와 기간':k==='ko'||k==='one'?'수업 시간':'기간'}</dt><dd>${r[3]}</dd></div>${(EX[k]||[]).filter(x=>x[1][i]).map(x=>`<div><dt>마친 뒤 ${x[0]}</dt><dd>${x[1][i]}, ${x[2][i]}</dd></div>`).join('')}</dl>${V[k]?`<div class="sp" data-i="${i}"><button type="button"><i></i><span>이 레벨의 말하기 듣기</span></button><div><q lang="${k==='jp'?'ja':'en'}">${V[k][i][1]}</q><p>${V[k][i][2]}</p></div></div>`:''}`};
+const det=i=>{const r=L()[i],k=K();return `<p>${r[2]}</p><dl><div><dt>${k==='toeic'?'예상점수':k==='toss'?'목표 등급':k==='ko'||k==='one'?'수업 시간':'기간'}</dt><dd>${r[3]}</dd></div>${(EX[k]||[]).filter(x=>x[1][i]).map(x=>`<div><dt>마친 뒤 ${x[0]}</dt><dd>${x[1][i]}, ${x[2][i]}</dd></div>`).join('')}</dl>${V[k]?`<div class="sp" data-i="${i}"><button type="button"><i></i><span>이 레벨의 말하기 듣기</span></button><div><q lang="${k==='jp'?'ja':'en'}">${V[k][i][1]}</q><p>${V[k][i][2]}</p></div></div>`:''}`};
 
 /* 1안 */
 const cv=$('.cv'),sv=$('svg',cv);let W=0,H=0;
@@ -114,10 +118,10 @@ function pick(i,now){if(play>-1&&play!==i)stop();at=i;const r=L()[i];
  $$('.ty li').forEach((l,x)=>{l.classList.toggle('on',x===i);$('button',l).setAttribute('aria-expanded',x===i)});paint();
  cancelAnimationFrame(raf);if(now||RM){pos=i;curve();wave();return}
  const a=pos,t0=performance.now(),f=t=>{const z=Math.min(1,Math.max(0,(t-t0)/600)),e=1-Math.pow(1-z,3);pos=a+(i-a)*e;curve();wave();if(z<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
-function subj(i){if(play>-1)stop();si=i;document.body.classList.toggle('v',!!V[S[i][0]]);const s=S[i],m=L().length;['c','t','b'].forEach((v,j)=>document.documentElement.style.setProperty('--'+v,s[j+2]));
+function subj(i){if(play>-1)stop();si=i;document.body.classList.toggle('v',!!V[S[i][0]]);document.body.classList.toggle('sc',i<2);const s=S[i],m=L().length;['c','t','b'].forEach((v,j)=>document.documentElement.style.setProperty('--'+v,s[j+2]));
  $$('#sb button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i));
  $$('.tk').forEach(t=>{t.innerHTML=L().map(r=>`<button type="button">${r[0]}</button>`).join('')});$('.hit').innerHTML=L().map(()=>'<i></i>').join('');
- $('.ty').innerHTML=L().map((r,x)=>`<li><button type="button"><b style="font-weight:${Math.round(120+780*x/(m-1))}">${r[0]}</b><span>${r[1]}</span></button><div class="bx"><div><div class="d">${det(x)}</div></div></div></li>`).join('');
+ $('.ty').innerHTML=L().map((r,x)=>`<li><button type="button"><b style="font-weight:${Math.round(120+780*x/(m-1))}">${r[0]}</b><span>${K()==='toeic'||K()==='toss'?`<strong>${r[3]}</strong>`:''}${r[1]}</span></button><div class="bx"><div><div class="d">${det(x)}</div></div></div></li>`).join('');
  rings();$$('.tk').forEach(t=>$$('button',t).forEach((b,x)=>b.onclick=()=>pick(x)));$$('.hit i').forEach((b,x)=>b.onclick=()=>pick(x));$$('.lb button').forEach((b,x)=>b.onclick=()=>pick(x));$$('.ty li>button').forEach((b,x)=>b.onclick=()=>pick(x));
  pick(Math.min(at,m-1),1)}
 $('#sb').innerHTML=S.map(s=>`<button type="button" style="--c:${s[2]};--t:${s[3]}">${s[1]}</button>`).join('');$$('#sb button').forEach((b,i)=>b.onclick=()=>subj(i));
