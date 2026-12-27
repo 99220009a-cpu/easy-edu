@@ -59,13 +59,27 @@ def mask(name):
 
 
 def subject(title, text):
-    for s in (title, text[:400]):
-        for k, p in (('jp', r'일본어|jlpt|일어|히라가나|하령|\bn[1-5]\b'), ('cn', r'중국어|HSK|중국인|tsc'),
-                     ('toss', r'토스|토익\s?스피킹|오픽|opic|스피킹 시험'), ('toeic', r'토익|toeic|\brc\b|\blc\b|\d{3}\s?점|립\s?(쌤|샘)|한립|박혜림|김신우|\d{3}\+'),
-                     ('eng', r'회화|영어|스피킹|원어민|패턴|문법')):
-            if re.search(p, s, re.I):
-                return k
+    """새 사이트의 후기 구분: 토익, 토스, 영어회화, 일본어, 오픽, 기타(중국어 포함)."""
+    kinds = {'jp': r'일본어|jlpt|일어|히라가나|하령|\bn[1-5]\b', 'etc': r'중국어|hsk|중국인|tsc|토플|toefl',
+             'toss': r'토스|토익\s?스피킹|스피킹 시험', 'opic': r'오픽|opic',
+             'toeic': r'토익|toeic|\brc\b|\blc\b|\d{3}\s?점|립\s?(쌤|샘)|한립|박혜림|김신우|\d{3}\+',
+             'eng': r'회화|영어|스피킹|원어민|패턴|문법'}
+    for k, p in kinds.items():
+        if re.search(p, title, re.I):
+            return k
+    # 제목에 과목이 없으면 글에서 가장 먼저 나오는 과목으로 본다. '영어'는 토익 후기에도 흔해 마지막에 본다
+    found = [(m.start(), k) for k, p in kinds.items() if k != 'eng' and (m := re.search(p, text[:400], re.I))]
+    if found:
+        return min(found)[1]
+    if re.search(kinds['eng'], text[:400], re.I):
+        return 'eng'
     return 'etc'
+
+
+def hide_name(name, text):
+    """가린 이름(김*수)의 주인이 글 속에 이름을 그대로 쓴 곳도 똑같이 가린다."""
+    m = re.fullmatch(r'([가-힣])\*([가-힣])', name)
+    return re.sub(rf'(?<![가-힣]){m[1]}[가-힣]{m[2]}', name, text) if m else text
 
 
 def parse(f):
@@ -137,9 +151,10 @@ def reviews(raw):
         t = re.sub(r'\n{3,}', '\n\n', t).strip()
         if len(t) < 10 or r['id'] in HIDE_REVIEW:
             continue
+        t, title = hide_name(r['name'], t).replace('李在涓', '李*涓'), hide_name(r['name'], r['title'])
         chunks[r['id'] // 100][r['id']] = t
         flat = re.sub(r'\s+', ' ', re.sub(r'(?m)^\d\s?\..{0,40}$', '', t)).strip() or t
-        rows.append([r['id'], subject(r['title'], t), r['title'], r['name'], r['date'], flat[:90] + '…' * (len(flat) > 90)])
+        rows.append([r['id'], subject(title, t), title, r['name'], flat[:90] + '…' * (len(flat) > 90)])
     dump(OUT / 'review.json', rows)
     (OUT / 'r').mkdir(exist_ok=True)
     for k, v in chunks.items():
@@ -148,7 +163,7 @@ def reviews(raw):
 
 
 def font():
-    files = [OUT / 'index.html', *OUT.glob('*.json'), *OUT.glob('r/*.json')]
+    files = [OUT / 'index.html', OUT.parent / 'direct/index.html', *OUT.glob('*.json'), *OUT.glob('r/*.json')]
     f = TTFont(HERE.parents[1] / 'PretendardVariable.woff2')
     x = subset.Subsetter()
     x.populate(text=''.join(set(''.join(p.read_text() for p in files))))
