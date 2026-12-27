@@ -37,8 +37,8 @@ footer{background:var(--ink);color:#fff;padding:36px var(--g) 40px}footer h2{mar
 <a class="bar" id="bar" href="tel:0312570582">전화 상담 예약하기</a>
 <script>{
 const $=i=>document.getElementById(i),B={songpa:['송파점','02-412-2335'],snu:['서울대점','02-877-0000'],suwon:['수원역점','031-257-0582'],anyang:['안양점','031-465-6969']};
-/* [과목, 강사, 현장수업 지점, 과목 페이지, [[요일, 시간, 반]]] */
-const C=[['토익','최경미 강사','songpa','toeic',[['','','반과 시간은 지점마다 다릅니다']]],
+/* [과목, 강사, 현장수업 지점, 과목 페이지, [[요일, 시간, 반]], 덧붙이는 말] */
+const C=[['토익','최경미 강사','songpa','toeic',[['월~금','10:10~12:00, 12:10~14:00','스파르타 500~600점'],['월~금','10:10~12:00, 12:10~14:00','스파르타 700~800점'],['월수금·화목금','10:10~12:00, 12:10~14:00','단과'],['월수금','14:10~15:00','특별반 (만점대비)'],['월수·화목','18:50~20:50, 19:40~21:30','정규반'],['토','10:00~13:00','정규 토요집중']],'송파점의 토익 수업은 모두 다이렉트로 들을 수 있습니다'],
 ['토익스피킹','최경미 강사','songpa','toss',[['화목','17:10~18:25',''],['토','13:30~15:30','']]],
 ['오픽','신지은 강사','snu','toss',[['월수','18:30~20:00','IM3 목표'],['월수','20:10~21:40','IH 목표'],['토','10:10~13:00','IM3 목표'],['토','13:20~15:50','AL 목표']]],
 ['영어회화 기초 말하기','Ryan 원장','suwon','eng',[['월수','14:00~15:00','스피킹 1'],['월수','15:10~16:10','스피킹 2']]],
@@ -48,7 +48,7 @@ const P=new URLSearchParams(location.search);let k=B[P.get('b')]?P.get('b'):'suw
 const tel=t=>'tel:'+t.replace(/-/g,'');
 function draw(){$('nm').textContent=B[k][0];$('bar').href=tel(B[k][1]);const u='../?b='+k+(s?'&s='+s:'#direct');$('bk').href=$('bk2').href=u;if(s){$('bk').textContent='← 과목 페이지로';$('bk2').textContent='← 과목 페이지로 돌아가기'}
  [...$('q').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
- $('cs').innerHTML=C.map(c=>`<div class="row"><div><h3>${c[0]}</h3><small>${c[1]}</small></div><ul class="tn">${c[4].map(r=>`<li>${r[0]}${r[1]?`<b>${r[1]}</b>`:''}${r[2]}</li>`).join('')}</ul><div class="at"><p><strong>${B[k][0]} ${c[2]===k?'현장수업':'다이렉트'}</strong><br>강사는 ${B[c[2]][0]}에 있습니다</p><a href="../?b=${k}&s=${c[3]}">시간표 보기</a></div></div>`).join('')}
+ $('cs').innerHTML=C.map(c=>`<div class="row"><div><h3>${c[0]}</h3><small>${c[1]}</small></div><ul class="tn">${c[4].map(r=>`<li>${r[0]}${r[1]?`<b>${r[1]}</b>`:''}${r[2]?` <span style="display:inline-block">${r[2]}</span>`:''}</li>`).join('')}</ul><div class="at"><p><strong>${B[k][0]} ${c[2]===k?'현장수업':'다이렉트'}</strong><br>강사는 ${B[c[2]][0]}에 있습니다${c[5]?`<br>${c[5]}`:''}</p><a href="../?b=${k}&s=${c[3]}">시간표 보기</a></div></div>`).join('')}
 $('q').innerHTML=Object.entries(B).map(([i,b])=>`<button type="button" data-k="${i}">${b[0]}</button>`).join('');[...$('q').children].forEach(b=>b.onclick=()=>{k=b.dataset.k;draw()});
 $('tl').innerHTML=Object.values(B).map(b=>`<li>${b[0]}<a class="tn" href="${tel(b[1])}">${b[1]}</a></li>`).join('');draw();
 const A=[...document.querySelectorAll('#tb a')],spy=()=>{const y=$('tb').getBoundingClientRect().bottom+60;let c=0;A.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<=y)c=i});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)c=A.length-1;A.forEach((a,i)=>a.setAttribute('aria-current',i===c))};addEventListener('scroll',spy,{passive:true});spy();
