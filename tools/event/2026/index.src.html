@@ -427,7 +427,7 @@ let roadUp=RM;function branch(){base();const b=B[cur],T={n:b.n,nn:b.n+' 상담 �
  $$('[data-tel]').forEach(e=>{e.href='tel:'+b.tel.replace(/-/g,'');e.textContent=e.dataset.l||(e.dataset.p||'')+b.tel});$$('[data-kk]').forEach(e=>{e.hidden=!b.kk;if(b.kk)e.href=b.kk});$$('[data-map]').forEach(e=>e.href=encodeURI(b.map));
  $('sj').querySelector('[data-s]').textContent=`1월 ${cur==='snu'?4:2}일부터`;$('ph').src=IMG[b.ph];$('ph').alt=b.alt;mark();$$('[data-dir]').forEach(e=>e.href='direct/?b='+cur);
  setV(b.v);cap[1].innerHTML=`${b.st} 강의실로 그대로<small>큰 화면으로 강사와 판서를 봅니다.</small>`;document.title=`이지어학원 ${b.n} · 26년형 홈페이지 시안`;net();teach();road0(roadUp?0:1);bst();$('nl').hidden=cur!=='suwon';$('dl2').textContent=Date.now()<Date.parse('2026-12-30T00:00+09:00')?'1월 등록은 12월 29일(화)까지':'';$('dl1').textContent=cur==='suwon'&&Date.now()<Date.parse('2026-12-30T00:00+09:00')?'1월 등록은 12월 29일(화)까지입니다':'1월반 개강일';}
-function mark(){$$('#brs button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===(ob||cur)));$('ph').hidden=!!ob;document.querySelector('.biz').textContent=ob?'이지어학원 '+BO[ob].n:B[cur].biz}
+function mark(){$$('#brs button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===(ob||cur)));$('ph').hidden=!!ob;$('ph').style.objectPosition=cur==='suwon'?'50% 0':'';document.querySelector('.biz').textContent=ob?'이지어학원 '+BO[ob].n:B[cur].biz}
 function pickB(k){vt(()=>{ob=BO[k]?k:'';if(ob){base(BO[k],'#branch .bs0');mark();bst()}else{cur=k;branch()}});if(!ob)history.replaceState(null,'','?b='+k)}$$('#brs button').forEach(b=>b.onclick=()=>pickB(b.dataset.k));
 
 $('tgb').onclick=()=>{const o=document.body.classList.toggle('not');$('tgb').textContent=o?'기술 이름표 켜기':'기술 이름표 끄기';$('tgb').setAttribute('aria-pressed',!o)};
