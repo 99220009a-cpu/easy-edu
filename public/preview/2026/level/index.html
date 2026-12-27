@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>레벨 표현 네 가지 | 이지어학원 26년형 시안</title>
+<!-- 로드맵 레벨 표현을 고르기 위한 비교 페이지. 레벨 내용은 tools/event/2026/index.src.html의 RD, EX 표에서 온다(level.py로 만든다) -->
+<style>@font-face{font-family:Pretendard;font-weight:45 920;font-display:swap;src:url(l.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#0c1020;--soft:#565d70;--line:#d9dde6;--g:clamp(18px,4vw,64px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+header{padding:20px var(--g) 28px}header a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+h1{font-size:clamp(36px,5vw,72px);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin:28px 0 10px}
+.sb{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px var(--g);background:#fff;border-block:1px solid var(--line)}
+.sb button{flex:none;min-height:46px;padding:0 16px;font-weight:700;box-shadow:inset 0 0 0 1.5px var(--line)}.sb button[aria-pressed=true]{background:var(--c);color:var(--t);box-shadow:none}
+.o{padding:clamp(44px,5vw,76px) var(--g)}.o>h2{font-size:clamp(24px,2.4vw,34px);font-weight:800;letter-spacing:-.035em;line-height:1.25}.o>h2+p{margin-bottom:26px;max-width:36em}
+/* 레벨 설명 */
+.d{display:grid;grid-template-columns:1.3fr 1fr;gap:8px 56px;padding-top:24px}.d p{font-size:clamp(18px,1.5vw,21px);line-height:1.55;max-width:27em}.d dl{display:grid;gap:4px;align-content:start}.d dl div{display:flex;gap:14px}.d dt{flex:none;min-width:6em}.d dd{font-weight:700}
+.nm{font-size:clamp(60px,10vw,148px);font-weight:800;letter-spacing:-.065em;line-height:1;white-space:nowrap}.wh{font-size:clamp(18px,1.7vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.35;margin-top:10px}
+.tk{display:flex}.tk button{flex:1 1 0;min-height:56px;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.03em;white-space:nowrap;font-weight:500}.tk button[aria-pressed=true]{font-weight:850}
+/* 1안 곡선 */
+#o1{background:var(--ink);color:#fff}.cv{position:relative;height:clamp(400px,38vw,560px);touch-action:pan-y}.cv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.cv .tx{position:absolute;left:0;top:0;pointer-events:none}.cv .wh{max-width:13em}
+#o1 .tk{border-top:1px solid #ffffff4d}#o1 .tk button{color:#c3c8d8}#o1 .tk button[aria-pressed=true]{color:var(--b)}
+/* 2안 파형 */
+#o2{background:var(--c);color:var(--t);transition:background .4s,color .4s}.wv{position:relative;height:clamp(200px,24vw,340px);margin-top:18px}.wv canvas{position:absolute;inset:0;width:100%;height:100%}.wv .hit{position:absolute;inset:0;display:flex}.wv .hit i{flex:1 1 0;cursor:pointer}
+#o2 .tk{border-top:1px solid}
+/* 3안 글자 */
+.ty{border-top:2px solid var(--ink)}.ty li{border-bottom:1px solid var(--line)}ul{list-style:none;margin:0;padding:0}.ty button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(6px,.8vw,12px) 0}.ty b{font-size:clamp(44px,6.6vw,100px);letter-spacing:-.06em;line-height:1.14;transition:transform .45s var(--ease)}.ty span{font-size:clamp(15px,1.3vw,19px);line-height:1.35;text-align:right;color:var(--soft);max-width:11em}
+.ty .bx{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--ease),visibility .45s}.ty .bx>div{overflow:hidden}.ty .d{padding:4px 0 26px}.ty li{transition:background .3s;margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.ty li.on{background:var(--c);color:var(--t)}.ty li.on span{color:inherit;font-weight:700}.ty li.on .bx{grid-template-rows:1fr;visibility:visible}
+/* 4안 원 */
+#o4{background:#f1f3f8}.rg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 64px;align-items:end}.rg svg{display:block;width:100%;height:auto;overflow:visible}.rg path{cursor:pointer;transition:fill .4s;stroke:var(--ink);stroke-width:1.5;vector-effect:non-scaling-stroke}.rg .lb{position:relative;height:56px;border-top:3px solid var(--ink)}.rg .lb button{position:absolute;top:0;height:56px;text-align:right;font-size:clamp(15px,1.4vw,20px);letter-spacing:-.03em;font-weight:500;white-space:nowrap}.rg .lb button[aria-pressed=true]{font-weight:850}
+.rg .d{grid-template-columns:1fr;gap:16px;padding-top:18px}.rg .nm{font-size:clamp(56px,7vw,104px)}
+@media(max-width:860px){.d,.rg{grid-template-columns:minmax(0,1fr)}.d{gap:14px}.d dt{min-width:6.4em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현 네 가지</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 네 가지가 함께 바뀝니다.</p></header>
+<div class="sb" id="sb" role="group" aria-label="과목"></div>
+<main>
+<section class="o" id="o1"><h2>1안. 오르는 곡선</h2><p>한 줄의 선이 목표까지 올라갑니다. 지금 레벨까지의 길만 밝게 켜집니다.</p><div class="cv"><svg aria-hidden="true"></svg><div class="tx"><div class="nm"></div><div class="wh"></div></div></div><div class="tk" role="group" aria-label="레벨"></div><div class="d" aria-live="polite"></div></section>
+<section class="o" id="o2"><h2>2안. 말소리 파형</h2><p>레벨이 오를수록 말이 끊기지 않고 길고 풍부해지는 모습입니다.</p><div class="nm"></div><div class="wh"></div><div class="wv"><canvas aria-hidden="true"></canvas><div class="hit"></div></div><div class="tk" role="group" aria-label="레벨"></div><div class="d" aria-live="polite"></div></section>
+<section class="o" id="o3"><h2>3안. 굵어지는 글자</h2><p>그림 없이 글자만 씁니다. 레벨이 오를수록 이름이 굵어지고, 누르면 그 자리에서 펼쳐집니다.</p><ul class="ty"></ul></section>
+<section class="o" id="o4"><h2>4안. 넓어지는 원</h2><p>배운 만큼 말할 수 있는 세계가 넓어집니다. 앞 레벨이 다음 레벨 안에 담깁니다.</p><div class="rg"><div><svg aria-hidden="true"></svg><div class="lb" role="group" aria-label="레벨"></div></div><div aria-live="polite"><div class="nm"></div><div class="wh"></div><div class="d"></div></div></div></section>
+</main>
+<script>
+const RD={toeic:[['초급','처음이거나 500점대 이하','기초 문법과 어휘, 듣기를 잡고 파트별 유형을 익힙니다.','목표 550~600점, 1~2개월'],['중급','600점대','파트별 풀이 방법을 익히고 시간 안에 푸는 연습을 합니다.','목표 700~750점, 1~2개월'],['실전','700~800점대','문제 유형을 파악하고 시간을 재며 실전처럼 풉니다.','목표 800점 이상, 1~4개월'],['고득점','900점 초반','유형 파악에 고난도 문제와 개인별 오답 분석을 더합니다.','목표 930점 이상']],
+toss:[['IM1','시험이 처음인 분','외운 문장으로 질문에 짧게 답합니다. 기출유형을 파악하고 답변 틀을 익힙니다.','학습 50시간부터, 1~2개월',['토익스피킹 정규반','토익스피킹 토요반','오픽 IM3 목표반']],['IM2·3','취업용 등급이 필요한 분','질문에 답하고 기본 정보를 덧붙입니다. 발음과 문장 만들기를 연습합니다.','학습 70시간부터, 1~2개월',['토익스피킹 정규반','토익스피킹 토요반','오픽 IM3 목표반']],['IH','끊기지 않고 답하고 싶은 분','일관된 답을 이어 가고 복잡한 문장도 써 봅니다. 모범 답변을 내 말로 바꿉니다.','학습 100시간부터',['토익스피킹 정규반','토익스피킹 토요반','오픽 IH 목표반']],['AL','높은 등급이 목표인 분','시제와 연결어를 자연스럽게 쓰고, 낯선 상황도 설명하고 해결합니다.','학습 120시간부터',['토익스피킹 정규반','토익스피킹 토요반','오픽 AL 목표반']]],
+eng:[['왕기초','영어를 처음부터','누구나 어려워하고 자주 틀리는 개념을 쉽게 배워 기초를 다집니다.','2~4개월',['영어스피킹 1','영어회화 입문반']],['기초','아는데 말이 안 나오는 분','기본 어순의 문장을 반복해 말하고 듣습니다.','2~4개월',['영어스피킹 1','영어회화 입문반']],['초급','말할 때 문법이 틀리는 분','습관처럼 틀리는 문법을 고치며 일상 회화를 합니다.','2~4개월',['영어스피킹 2','영어회화 초급반']],['초중급','기본 문장은 틀리지 않는 분','대부분의 질문을 이해하고, 더 많이 더 다양하게 말합니다.','2~4개월',['영어스피킹 2','영어회화 초급반']],['중급','원어민 수업을 들어 본 분','내 일상과 정보를 긴 문장으로 설명합니다.','2~4개월',['영어회화 중급반']],['고급','토론하고 싶은 분','넓은 주제로 토론하며 정확하고 유창하게 말합니다.','기간 제한 없음',[]]],
+jp:[['입문','히라가나부터','글자와 발음 등 일본어의 모든 요소와 친해집니다.','2개월',['일본어스피킹 1']],['초급','입문을 마친 분','회화에 가장 중요한 동사 활용을 연습합니다.','2개월',['일본어스피킹 2','JLPT N3 기초반']],['초중급','초급을 마친 분','추측, 가정, 수동, 사역 같은 시험 필수 문법까지 익힙니다.','2개월',['일본어스피킹 2','JLPT N3 기초반']],['중급','원어민 회화를 시작하는 분','배운 문법으로 원어민과 대화하는 연습을 합니다.','4개월',['JLPT N1 기초반']],['중고급','여러 주제로 말하고 싶은 분','다양한 주제와 전문적인 단어로 자유롭게 대화합니다.','4개월',['JLPT N1 기초반']],['고급','원어민처럼 말하고 싶은 분','자료를 읽고 의견을 나누며 회화를 완성합니다.','4~6개월',[]]],
+cn:[['입문','중국어가 처음','발음과 성조부터 잡고 짧은 생활 회화를 합니다.','3개월',['중국어스피킹 1','HSK 준비']],['초급','입문을 마친 분','자주 쓰는 문장 패턴을 반복해 입에 붙입니다.','4개월',['중국어스피킹 2','HSK 준비']],['초중급','초급을 마친 분','패턴을 넓혀 상황별로 길게 말합니다.','4개월',['중국어스피킹 2','HSK 준비']],['중급','대화를 이어 가고 싶은 분','말하기를 중심으로 다양한 주제를 다룹니다.','4~6개월',['HSK 준비']],['중고급','깊이 있게 말하고 싶은 분','중국 문화와 사회 주제로 대화합니다.','4~6개월',[]]],
+one:[['기초','입문자, 자신감이 필요한 분','1:1로 기초를 쌓은 뒤 정규반으로 옮겨 갑니다.','50분 또는 80분'],['병행','회화와 시험을 함께','시험은 1:1로, 회화는 정규반으로 같이 듣습니다. 두 언어를 함께 배울 때도 좋습니다.','50분 또는 80분'],['보완','특정 영역이 약한 분','청해, 한자, 문법처럼 부족한 부분만 1:1로 채웁니다.','50분 또는 80분'],['집중','시험 날짜가 정해진 분','짧은 기간에 부족한 부분을 메우고 먼저 배워 둡니다.','50분 또는 80분']],
+ko:[['기초','입문자, 자신감이 필요한 분','글자와 발음, 기초 문장부터 1:1로 시작합니다.','50분 또는 80분'],['병행','두 언어를 함께','한국어와 영어처럼 두 언어를 같이 배울 때 좋습니다.','50분 또는 80분'],['보완','특정 영역이 약한 분','발음, 듣기, 문법처럼 부족한 부분만 1:1로 채웁니다.','50분 또는 80분'],['집중','시험 날짜가 정해진 분','짧은 기간에 부족한 부분을 메우고 먼저 배워 둡니다.','50분 또는 80분']]};
+const EX={eng:[['토익',['','550~600','700~750','800+'],['','1~2개월','1~2개월','1~4개월']],['토스·오픽',['','IM1','IM2','IM3~IH'],['','1~2개월','1~2개월','1~2개월']]],jp:[['JLPT',['','N4','N3','N2','N1'],['','4개월','4개월','4개월','6개월']]],cn:[['HSK',['3급','4급','5급','6급'],['3개월','4개월','4~6개월','4~6개월']],['TSC',['','3~4급','5~6급','7~8급'],['','4개월','4개월','4개월']]]};
+/* 과목: [키, 이름, 색, 그 위 글자색, 어두운 바탕에서 쓰는 색] */
+const S=[['toeic','토익','#1b3bff','#fff','#8c9dff'],['toss','토스·오픽','#ffd400','#0c1020','#ffd400'],['eng','영어회화','#8ad4ff','#0c1020','#8ad4ff'],['jp','일본어·JLPT','#ff5a36','#0c1020','#ff7657'],['cn','중국어·HSK','#16b886','#0c1020','#2fd6a2'],['ko','한국어·제2외국어','#ff9ecb','#0c1020','#ff9ecb'],['one','퍼스널 1:1','#c9b8ff','#0c1020','#c9b8ff']];
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const q0=S.findIndex(s=>s[0]===new URLSearchParams(location.search).get('s'));
+let si=q0<0?4:q0,at=2,pos=2,raf=0;
+const L=()=>RD[S[si][0]],K=()=>S[si][0];
+const det=i=>{const r=L()[i],k=K();return `<p>${r[2]}</p><dl><div><dt>${k==='toeic'||k==='toss'?'목표와 기간':k==='ko'||k==='one'?'수업 시간':'기간'}</dt><dd>${r[3]}</dd></div>${(EX[k]||[]).filter(x=>x[1][i]).map(x=>`<div><dt>마친 뒤 ${x[0]}</dt><dd>${x[1][i]}, ${x[2][i]}</dd></div>`).join('')}</dl>`};
+
+/* 1안 */
+const cv=$('.cv'),sv=$('svg',cv);let W=0,H=0;
+const cx=u=>W*(u+.5)/L().length,cy=u=>{const t=(u+.5)/L().length;return H-46-(H-46-Math.min(120,H*.2))*Math.pow(t,2.1)};
+const pth=(a,b)=>{let s='';for(let j=0;j<=60;j++){const u=a+(b-a)*j/60;s+=(j?'L':'M')+cx(u).toFixed(1)+' '+cy(u).toFixed(1)}return s};
+function curve(){W=cv.clientWidth;H=cv.clientHeight;const m=L().length,b=S[si][4],x=cx(pos),y=cy(pos);
+ sv.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ sv.innerHTML=`<path d="${pth(pos,m-.5)}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.5"/>${L().map((_,i)=>`<path d="M${cx(i)} ${cy(i)}V${H}" stroke="#fff" stroke-opacity=".16"/><circle cx="${cx(i)}" cy="${cy(i)}" r="4.5" fill="${i<=pos+.01?b:'#0c1020'}" stroke="${i<=pos+.01?b:'#aab0c4'}" stroke-width="1.5"/>`).join('')}<path d="${pth(-.5,pos)}" fill="none" stroke="${b}" stroke-width="4" stroke-linecap="round"/><path d="M${x} ${y}V${H}" stroke="${b}" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="11" fill="${b}"/>`}
+
+/* 2안: 막대의 높이와 쉬는 틈이 레벨마다 달라진다 */
+const cs=$('.wv canvas'),rnd=n=>{const s=Math.sin(n*127.1+3.7)*43758.5453;return s-Math.floor(s)};
+function wave(){const w=cs.clientWidth,h=cs.clientHeight,r=Math.min(2,devicePixelRatio||1);cs.width=w*r;cs.height=h*r;const g=cs.getContext('2d'),m=L().length,st=w<600?4:7,bw=w<600?2:3;g.scale(r,r);g.fillStyle=S[si][3];
+ for(let x=0,n=0;x+bw<=w;x+=st,n++){const u=x/w*m,i=Math.min(m-1,Math.floor(u)),t=m>1?i/(m-1):1,f=u-i;
+  const words=2+Math.round(t*2),p=f*words%1,gap=.5-.42*t,on=p<1-gap;const env=on?Math.sin(Math.PI*p/(1-gap)):0;
+  const amp=(.16+.84*Math.pow(t,1.15))*(.35+.65*rnd(n))*Math.pow(env,.6);
+  const near=Math.max(0,1-Math.abs(u-.5-pos)*1.0),sel=Math.abs(u-.5-pos)<=.5;
+  g.globalAlpha=sel?1:.3;const hh=Math.max(bw,amp*h*.96);g.fillRect(x,(h-hh)/2,bw,hh)}}
+
+/* 4안 */
+function rings(){const m=L().length,s=$('#o4 svg'),R=500;s.setAttribute('viewBox',`0 0 1000 501`);const c=S[si][2];
+ s.innerHTML=L().map((_,i)=>i).reverse().map(i=>{const r=R*(i+1)/m;return `<path data-i="${i}" d="M0 501A${r} ${r} 0 0 1 ${2*r} 501Z"/>`}).join('');
+ $$('path',s).forEach(p=>p.onclick=()=>pick(+p.dataset.i));
+ $('#o4 .lb').innerHTML=L().map((r,i)=>`<button type="button" style="left:${100*i/m}%;width:${100/m}%">${r[0]}</button>`).join('')}
+const paint=()=>{const c=S[si][2];$$('#o4 path').forEach(p=>{const i=+p.dataset.i;p.style.fill=i===at?c:i<at?`color-mix(in srgb,${c} 38%,#fff)`:'#fff'})};
+
+function pick(i,now){at=i;const r=L()[i];
+ ['#o1','#o2','#o4'].forEach(o=>{$(o+' .nm').textContent=r[0];$(o+' .wh').textContent=r[1];$(o+' .d').innerHTML=det(i);$$(o+' :is(.tk,.lb) button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i))});
+ $$('.ty li').forEach((l,x)=>{l.classList.toggle('on',x===i);$('button',l).setAttribute('aria-expanded',x===i)});paint();
+ cancelAnimationFrame(raf);if(now||RM){pos=i;curve();wave();return}
+ const a=pos,t0=performance.now(),f=t=>{const z=Math.min(1,Math.max(0,(t-t0)/600)),e=1-Math.pow(1-z,3);pos=a+(i-a)*e;curve();wave();if(z<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+function subj(i){si=i;const s=S[i],m=L().length;['c','t','b'].forEach((v,j)=>document.documentElement.style.setProperty('--'+v,s[j+2]));
+ $$('#sb button').forEach((b,x)=>b.setAttribute('aria-pressed',x===i));
+ $$('.tk').forEach(t=>{t.innerHTML=L().map(r=>`<button type="button">${r[0]}</button>`).join('')});$('.hit').innerHTML=L().map(()=>'<i></i>').join('');
+ $('.ty').innerHTML=L().map((r,x)=>`<li><button type="button"><b style="font-weight:${Math.round(120+780*x/(m-1))}">${r[0]}</b><span>${r[1]}</span></button><div class="bx"><div><div class="d">${det(x)}</div></div></div></li>`).join('');
+ rings();$$('.tk').forEach(t=>$$('button',t).forEach((b,x)=>b.onclick=()=>pick(x)));$$('.hit i').forEach((b,x)=>b.onclick=()=>pick(x));$$('.lb button').forEach((b,x)=>b.onclick=()=>pick(x));$$('.ty button').forEach((b,x)=>b.onclick=()=>pick(x));
+ pick(Math.min(at,m-1),1)}
+$('#sb').innerHTML=S.map(s=>`<button type="button" style="--c:${s[2]};--t:${s[3]}">${s[1]}</button>`).join('');$$('#sb button').forEach((b,i)=>b.onclick=()=>subj(i));
+cv.onpointerdown=cv.onpointermove=e=>{if(e.type==='pointermove'&&!e.buttons)return;const r=cv.getBoundingClientRect(),i=Math.max(0,Math.min(L().length-1,Math.floor((e.clientX-r.left)/r.width*L().length)));if(i!==at)pick(i)};
+subj(si);{const b=$$('#sb button')[si],s=$('#sb');s.scrollLeft=b.offsetLeft-(s.clientWidth-b.offsetWidth)/2}
+new ResizeObserver(()=>{curve();wave()}).observe(cv);
+</script></body></html>
