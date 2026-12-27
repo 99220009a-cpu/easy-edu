@@ -29,7 +29,5 @@ def cut(src, text, name):
 
 
 cut(os.path.join(here, '../PretendardVariable.woff2'), ''.join(set(page) | set(map(chr, range(32, 127)))), 'l.woff2')
-# 일본어 글꼴 원본은 저장소에 없다. JPFONT로 경로를 주면 j.woff2를 다시 만든다
-if os.environ.get('JPFONT'):
-    cut(os.environ['JPFONT'], ''.join(c for c in set(page) if '\u3000' <= c <= '\u9fff' or c == '…'), 'j.woff2')
+# 말하기 음성과 일본어·중국어 글꼴은 본페이지의 v/ 폴더에 있다
 open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(page)

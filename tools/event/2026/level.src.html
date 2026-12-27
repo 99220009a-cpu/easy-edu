@@ -2,7 +2,6 @@
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>레벨 표현 1안과 3안 | 이지어학원 26년형 시안</title>
 <!-- 로드맵 레벨 표현을 고르기 위한 비교 페이지. 레벨 내용은 tools/event/2026/index.src.html의 RD, EX 표에서 온다(level.py로 만든다) -->
 <style>@font-face{font-family:Pretendard;font-weight:45 920;font-display:swap;src:url(l.woff2) format("woff2")}
-@font-face{font-family:LJ;font-weight:100 900;font-display:swap;src:url(j.woff2) format("woff2")}
 :root{color-scheme:light;--ink:#0c1020;--soft:#565d70;--line:#d9dde6;--g:clamp(18px,4vw,64px);--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
 body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-x:clip}
@@ -40,7 +39,7 @@ body:not(.all) :is(#o2,#o4),.m1 #o3,.m3 #o1{display:none}
 @media(max-width:860px){.bar{display:block}.vw{padding:0 var(--g);border-top:1px solid var(--line)}.vw button{flex:1}.sp{grid-template-columns:minmax(0,1fr)}.sp button{justify-self:start}.d,.rg{grid-template-columns:minmax(0,1fr)}.d{gap:14px}.d dt{min-width:6.4em}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현, 1안과 3안</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 두 안이 함께 바뀝니다.</p><p class="ai">영어회화와 일본어는 "주말에 뭐 했어요?"라는 같은 질문에 레벨마다 어떻게 답하는지 들을 수 있습니다. AI로 만든 예시 음성이며, 실제 수강생의 녹음이 아닙니다.</p></header>
+<header><a href="../?b=suwon#road">← 본페이지로</a><h1>레벨 표현, 1안과 3안</h1><p>과목을 바꾸고 레벨을 눌러 보세요. 두 안이 함께 바뀝니다.</p></header>
 <div class="bar"><div class="sb" id="sb" role="group" aria-label="과목"></div><div class="vw" id="vw" role="group" aria-label="볼 안"><button type="button">둘 다</button><button type="button">1안만</button><button type="button">3안만</button></div></div>
 <main>
 <section class="o" id="o1"><h2>1안. 오르는 곡선</h2><p>한 줄의 선이 목표까지 올라갑니다. 지금 레벨까지의 길만 밝게 켜집니다.</p><div class="cv"><svg aria-hidden="true"></svg><div class="tx"><div class="nm"></div><div class="wh"></div></div></div><div class="tk" role="group" aria-label="레벨"></div><div class="d" aria-live="polite"></div></section>
@@ -52,27 +51,14 @@ body:not(.all) :is(#o2,#o4),.m1 #o3,.m3 #o1{display:none}
 @@DATA@@
 /* 2026-12-28 대표 기획: 토익 4단계, 토스·오픽 3단계. 본페이지의 RD보다 이 표를 먼저 쓴다. [단계, 어떤 분, 배우는 것, 예상점수 또는 등급] */
 RD.toeic=[['왕기초','영어 공부가 기초인 분','기초 문법과 어휘, 듣기부터 차근차근 잡습니다.','200~400점'],['초급','처음 수강하는 분이 가장 많은 레벨','기초 문법과 어휘를 다지고 파트별 유형을 익힙니다.','400~550점'],['중급','첫 토익 목표를 달성하는 레벨','파트별 풀이 방법을 익히고 시간 안에 푸는 연습을 합니다.','500~700점'],['실전·고득점','고득점을 위한 수강','실전처럼 시간을 재며 풀고, 고난도 문제와 오답 분석을 더합니다.','700~990점']];
-RD.toss=[['IH·IM3','누구나 최소 1~2개월 노력하면 달성 가능','기출유형을 파악하고 답변 틀을 익혀, 질문에 답하고 정보를 덧붙입니다.','토스 IH, 오픽 IM3'],['AL·IH','1~2개월 집중해서 하면 가능','일관된 답을 이어 가고, 모범 답변을 내 말로 바꿉니다.','토스 AL, 오픽 IH'],['AM·AL','전문가 레벨을 희망한다면 도전','시제와 연결어를 자연스럽게 쓰고, 낯선 상황도 설명하고 해결합니다.','토스 AM, 오픽 AL']];
+RD.toss=[['IH·IM3','꾸준히 하면 1~2개월에 도전할 수 있는 등급','기출유형을 파악하고 답변 틀을 익혀, 질문에 답하고 정보를 덧붙입니다.','토스 IH, 오픽 IM3'],['AL·IH','1~2개월 집중해서 하면 가능','일관된 답을 이어 가고, 모범 답변을 내 말로 바꿉니다.','토스 AL, 오픽 IH'],['AM·AL','전문가 레벨을 희망한다면 도전','시제와 연결어를 자연스럽게 쓰고, 낯선 상황도 설명하고 해결합니다.','토스 AM, 오픽 AL']];
 /* 과목: [키, 이름, 색, 그 위 글자색, 어두운 바탕에서 쓰는 색] */
-const S=[['toeic','토익','#1b3bff','#fff','#8c9dff'],['toss','토스·오픽','#ffd400','#0c1020','#ffd400'],['eng','영어회화','#8ad4ff','#0c1020','#8ad4ff'],['jp','일본어·JLPT','#ff5a36','#0c1020','#ff7657'],['cn','중국어·HSK','#16b886','#0c1020','#2fd6a2'],['ko','한국어·제2외국어','#ff9ecb','#0c1020','#ff9ecb'],['one','퍼스널 1:1','#c9b8ff','#0c1020','#c9b8ff']];
-/* 레벨별 말하기 예시: [음성 파일 v/이름.mp3, 말, 우리말 뜻, 파형 80칸] AI로 만든 음성이다 */
-const V={eng:[
-["e0", "Weekend… um… I… home. Sleep. Ah, movie! Movie… good.", "주말… 음… 저… 집. 잠. 아, 영화! 영화… 좋아요.", "24505965320002332220000003775431002952000000036000000006722994610000675940046210"],
-["e1", "On Saturday… I met my friend. We… we ate pizza. It was… very good.", "토요일에… 친구를 만났어요. 우리… 피자를 먹었어요. 아주… 맛있었어요.", "46400356466541000014573620432100000003543100000269304304100000007561000046536400"],
-["e2", "Last weekend, I go… ah, I went to Suwon with my friend. We ate chicken, and… we walked around the old fortress. It was fun!", "지난 주말에 친구와 수원에 갔어요. 치킨을 먹고 옛 성곽을 걸었어요. 재미있었어요! (go를 went로 스스로 고칩니다)", "44015165520330433210054165654297424042000002972545314442069838777162200049707620"],
-["e3", "Last weekend, I went to Suwon with a friend. The weather was really nice, so we walked around the old fortress for about two hours. After that, we had fried chicken, because it's famous there.", "지난 주말에 친구와 수원에 갔어요. 날씨가 정말 좋아서 옛 성곽을 두 시간쯤 걸었어요. 그다음에 치킨을 먹었어요. 거기가 유명하거든요.", "93636317540564243100046541385320065673744414231450563000052593373734413530641210"],
-["e4", "A friend of mine had never been to Suwon, so I showed her around the old fortress. We were planning to go home early, but we ended up staying until the lights came on, and honestly, that was the best part.", "수원에 한 번도 안 가 본 친구가 있어서 옛 성곽을 구경시켜 줬어요. 일찍 돌아갈 생각이었는데 결국 불이 켜질 때까지 있었고, 솔직히 그때가 제일 좋았어요.", "38586687642552105674587562411000019265586484425365506644651321032362730543160430"],
-["e5", "You know, I used to think a good weekend meant doing as much as possible. But last Saturday, I just wandered around the old fortress with a friend, with no plan at all, and it made me realize that we tend to treat rest like another task to finish. If you ask me, that's worth questioning.", "예전에는 되도록 많은 일을 해야 좋은 주말이라고 생각했어요. 그런데 지난 토요일에 아무 계획 없이 친구와 옛 성곽을 거닐다 보니, 우리가 쉬는 것마저 끝내야 할 일처럼 대한다는 걸 깨달았어요. 저는 그게 한번 돌아볼 만한 일이라고 생각해요.", "78057463955536562411007555443568655334403746920455853325327135232210059960343320"]],
-jp:[
-["j0", "しゅうまつ… えっと… えいが… えいが、です。おもしろい… です。", "주말… 음… 영화… 영화예요. 재미있어… 요.", "11115677700497520000020022100000588141000000009835101300000000003771797510022000"],
-["j1", "しゅうまつは… 友だちに… 会いました。いっしょに… 映画を見ました。おもしろかったです。", "주말에는… 친구를… 만났어요. 같이… 영화를 봤어요. 재미있었어요.", "00245402575200001544034431001443020000000000040455400495633302000000003746343210"],
-["j2", "週末は、友だちとスウォンに行きました。天気がよかったので、お城のまわりを歩きました。えっと… 夜は、もっときれいだそうです。", "주말에는 친구와 수원에 갔어요. 날씨가 좋아서 성 주변을 걸었어요. 음… 밤에는 더 예쁘다고 해요.", "47628800466052685232120000074745243312365766542502000000001100006996218175942320"],
-["j3", "週末は友だちを案内して、スウォンのお城を歩いてきました。早く帰るつもりだったんですけど、夜の景色がきれいだと聞いたので、暗くなるまで待っていました。", "주말에는 친구를 안내해서 수원의 성을 걷고 왔어요. 일찍 돌아갈 생각이었는데, 야경이 예쁘다고 들어서 어두워질 때까지 기다렸어요.", "27639768468451430097526757442400000391774872743650499323318753475500646644365040"],
-["j4", "久しぶりに休みが取れたので、友だちとスウォンのお城を歩いてきました。昼間もいいんですが、ライトがついたとたんに雰囲気ががらっと変わって、思わず足を止めてしまいました。", "오랜만에 쉴 수 있어서 친구와 수원의 성을 걷고 왔어요. 낮에도 좋지만, 불이 켜지자마자 분위기가 확 바뀌어서 저도 모르게 걸음을 멈췄어요.", "23665556554430244141954265833230000057765454045633224445353535534028943524465130"],
-["j5", "以前は、休みの日こそ予定を詰め込まないともったいないと思っていたんです。でも先週末、何も決めずに古いお城のまわりを歩いてみたら、休むことまで仕事のようにこなしていた自分に気づきまして。本当の休みとは何か、改めて考えさせられました。", "예전에는 쉬는 날일수록 일정을 꽉 채우지 않으면 아깝다고 생각했어요. 그런데 지난 주말에 아무것도 정하지 않고 오래된 성 주변을 걸어 보니, 쉬는 것까지 일처럼 해치우던 제 모습을 알게 됐어요. 진짜 휴식이란 무엇인지 새삼 생각하게 됐습니다.", "68723464777565438966400067695148555967888562059664896545645320077966551256455631"]]};
+const S=[['toeic','토익','#1b3bff','#fff','#8c9dff'],['toss','토스·오픽','#ffd400','#0c1020','#ffd400']];
+/* 말하기 음성은 본페이지(index.src.html의 VO)로 옮겼다 */
+const V={};
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const q0=S.findIndex(s=>s[0]===new URLSearchParams(location.search).get('s'));
-let si=q0<0?4:q0,at=2,pos=2,raf=0;
+const qs=new URLSearchParams(location.search).get('s'),q0=S.findIndex(s=>s[0]===qs);if(['eng','jp','cn'].includes(qs))location.replace('../?b=suwon&s='+qs);
+let si=q0<0?0:q0,at=1,pos=1,raf=0;
 const L=()=>RD[S[si][0]],K=()=>S[si][0];
 const det=i=>{const r=L()[i],k=K();return `<p>${r[2]}</p><dl><div><dt>${k==='toeic'?'예상점수':k==='toss'?'목표 등급':k==='ko'||k==='one'?'수업 시간':'기간'}</dt><dd>${r[3]}</dd></div>${(EX[k]||[]).filter(x=>x[1][i]).map(x=>`<div><dt>마친 뒤 ${x[0]}</dt><dd>${x[1][i]}, ${x[2][i]}</dd></div>`).join('')}</dl>${V[k]?`<div class="sp" data-i="${i}"><button type="button"><i></i><span>이 레벨의 말하기 듣기</span></button><div><q lang="${k==='jp'?'ja':'en'}">${V[k][i][1]}</q><p>${V[k][i][2]}</p></div></div>`:''}`};
 
