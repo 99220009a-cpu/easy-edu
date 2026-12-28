@@ -419,7 +419,7 @@ function road(el,k,at,lo){const s=SUBJ.find(x=>x.k===k),L=RD[k],m=L.length,X=EX[
  bs.forEach((b,i)=>b.onclick=()=>show(i));show(at)}
 let rk='toeic';const rks=$('rk');rks.innerHTML=SUBJ.map(s=>`<button type="button" style="--c:${s.c};--t:${s.t}">${s.n}</button>`).join('');
 const grow=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>$('r0').querySelector('.st')?.classList.remove('lo')));
-function road0(lo){$$('button',rks).forEach((b,i)=>b.setAttribute('aria-pressed',SUBJ[i].k===rk));road($('r0'),rk,0,lo)}
+function road0(lo){$$('button',rks).forEach((b,i)=>b.setAttribute('aria-pressed',SUBJ[i].k===rk));if(window.ROADV&&ROADV(rk))return;road($('r0'),rk,0,lo)}
 $$('button',rks).forEach((b,i)=>b.onclick=()=>{rk=SUBJ[i].k;road0(1);grow()});
 const seen=(e,f)=>new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:.25}).observe(e);
 
@@ -506,13 +506,15 @@ let roadUp=RM;function branch(){base();const b=B[cur],T={n:b.n,nn:b.n+' 상담 �
  $('sj').querySelector('[data-s]').textContent=`1월 ${cur==='snu'?4:2}일부터`;$('ph').src=IMG[b.ph];$('ph').alt=b.alt;mark();$$('[data-dir]').forEach(e=>e.href='direct/?b='+cur);
  setV(b.v);document.title=`이지어학원 ${b.n} · 26년형 홈페이지 시안`;teach();road0(roadUp?0:1);bst();$('nl').hidden=cur!=='suwon';$('dl2').textContent=Date.now()<Date.parse('2026-12-30T00:00+09:00')?'1월 등록은 12월 29일(화)까지':'';$('dl1').textContent=cur==='suwon'&&Date.now()<Date.parse('2026-12-30T00:00+09:00')?'1월 등록은 12월 29일(화)까지입니다':'1월반 개강일';}
 function mark(){$$('#brs button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===(ob||cur)));$('ph').hidden=!!ob;$('ph').style.objectPosition=cur==='suwon'?'50% 0':'';document.querySelector('.biz').textContent=ob?'이지어학원 '+BO[ob].n:B[cur].biz}
-function pickB(k){vt(()=>{ob=BO[k]?k:'';if(ob){base(BO[k],'#branch .bs0');mark();bst()}else{cur=k;branch()}});if(!ob)history.replaceState(null,'','?b='+k)}$$('#brs button').forEach(b=>b.onclick=()=>pickB(b.dataset.k));
+function pickB(k){vt(()=>{ob=BO[k]?k:'';if(ob){base(BO[k],'#branch .bs0');mark();bst()}else{cur=k;branch()}});if(!ob)history.replaceState(null,'','?b='+k+(RQ?'&road='+new URLSearchParams(location.search).get('road'):''))}$$('#brs button').forEach(b=>b.onclick=()=>pickB(b.dataset.k));
 
 $('tgb').onclick=()=>{const o=document.body.classList.toggle('not');$('tgb').textContent=o?'기술 이름표 켜기':'기술 이름표 끄기';$('tgb').setAttribute('aria-pressed',!o)};
 $$('.tg').forEach(d=>d.addEventListener('toggle',()=>d.open&&$$('.tg').forEach(x=>x!==d&&(x.open=false))));
 function onScroll(){if(!hov&&!RM){const m=innerHeight*.45;sb.forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('on',r.top<m&&r.bottom>=m)})}scene();quick()}
 let sy=-1;function loop(t){heroTick(t);flow(t);if(scrollY!==sy){sy=scrollY;onScroll()}requestAnimationFrame(loop)}
 const fit=()=>{build();onScroll()};let iw=0;addEventListener('resize',()=>{if(innerWidth!==iw||matchMedia('(hover:hover)').matches){iw=innerWidth;fit()}else onScroll()});
+/* 로드맵 코너 비교 샘플: 주소에 road가 있을 때만 road/ 폴더의 방식을 불러온다. 정해지면 지운다 */
+const RQ=new URLSearchParams(location.search).has('road');if(RQ){window.RW={$,$$,RM,SUBJ,RD,CT,VO,EX,TR,P1,B,go,openS,hush,au,redraw:()=>road0(0),get cur(){return cur}};const l=document.createElement('link'),j=document.createElement('script');l.rel='stylesheet';l.href='road/v.css';l.onload=()=>document.body.append(j);j.src='road/v.js';document.head.append(l)}
 branch();{const k=new URLSearchParams(location.search).get('s'),i=SUBJ.findIndex(s=>s.k===k);if(i>-1){history.replaceState(null,'','?b='+cur);setTimeout(()=>openS(i),60)}}seen($('r0'),()=>{roadUp=true;grow()});label();fit();Promise.all(['Pretendard','HJ','HC'].map((f,i)=>document.fonts.load(`800 40px ${f}`,['말','言','说'][i]))).then(fit);requestAnimationFrame(loop);
 }
 </script></body></html>
