@@ -126,13 +126,16 @@ body.not .tg{display:none}.tr{display:flex;gap:16px;align-items:center;margin:4p
 .dir .stk{top:52px;height:calc(100svh - 52px)}section{scroll-margin-top:52px}
 @media(max-width:860px){#qn{padding:0}#qn a{flex:1 1 auto;padding:0 5px;font-size:16px}}
 @media(max-height:440px) and (orientation:landscape){.dir .cap small{display:none}}
-/* 색 비교: 주소에 tone=pastel 또는 tone=now가 있으면 아래에 색 바꾸기 버튼이 나온다 */
-#tn{display:none}.tn1 #tn{display:flex;position:fixed;left:50%;translate:-50%;bottom:12px;z-index:26;background:#fff;color:#0c1020;box-shadow:0 0 0 2px #0c1020}#tn button{min-height:44px;padding:0 14px;font-size:16px;font-weight:700}#tn button[aria-pressed=true]{background:#0c1020;color:#fff}@media(max-width:860px){.tn1 #tn{bottom:calc(66px + env(safe-area-inset-bottom))}.tn1 #qn:not(.on)+#tn{top:14px;bottom:auto;left:auto;right:12px;translate:0}}
+/* 색 비교: 주소에 tone=now(기존), pastel(차분), fresh(상큼)가 있으면 아래에 색 바꾸기 버튼이 나온다 */
+#tn{display:none}.tn1 #tn{display:flex;position:fixed;left:50%;translate:-50%;bottom:12px;z-index:26;background:#fff;color:#0c1020;box-shadow:0 0 0 2px #0c1020}#tn button{min-height:46px;padding:0 13px 6px;position:relative;font-size:16px;font-weight:700}#tn button[aria-pressed=true]{background:#0c1020;color:#fff}#tn button::after{content:"";position:absolute;inset:auto 0 0;height:8px;background:linear-gradient(90deg,var(--w) 25%,var(--x) 0 50%,var(--y) 0 75%,var(--v) 0)}@media(max-width:860px){.tn1 #tn{bottom:calc(66px + env(safe-area-inset-bottom))}.tn1 #qn:not(.on)+#tn{top:14px;bottom:auto;left:auto;right:12px;translate:0}}
 .pas{--ink:#262e4a;--soft:#555d75;--line:#dfe3ee;--blue:#cfdcff;--yel:#fff0b8;--red:#ffd3c6;--grn:#c6ebdb;--sky:#c8e9fb;--pnk:#ffdbe9;--vio:#e3daff;--bt:#3b55c4;--bf:var(--ink);--dk:#343f66;--kk:#ffe97d;--fs:var(--bt);--ph:#56628a}
 .pas .cu{background:var(--c);color:var(--ink);--b:var(--ink)!important;--cg:#fff;--cs:var(--ink);--cm:var(--ink)}.pas .ck{border-color:#262e4a40}
 .pas #cd a.on{background:#fff;color:var(--ink)}.pas #cd .on b{color:var(--bt)}
 .pas :is(.br,.dft){background:#ebe7f7;color:var(--ink)}.pas .brs button{background:#fff}.pas .brs button[aria-pressed=true]{background:var(--ink);color:#fff}.pas .biz{color:var(--soft)}.pas .dft>.b{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
 .pas :is(.pi dl div,.bs0 dl div,.cl li){border-color:#262e4a38}.pas .st button.dn{background:color-mix(in srgb,var(--c) 55%,#fff)}
+/* 상큼한 파스텔: .pas 위에 값만 덮어쓴다 */
+.fre{--ink:#14264f;--soft:#4a5878;--line:#d5e4f2;--blue:#b3dcff;--yel:#fff5a0;--red:#ffc0a6;--grn:#a6f0cb;--sky:#a5eff0;--pnk:#ffbfde;--vio:#d5c8ff;--bt:#0b4fc2;--dk:#1f4784;--kk:#ffe63d;--ph:#3f5a86}
+.fre :is(.br,.dft){background:#d8f8e8}.fre .faq{background:#e3f4ff}.fre .nw,.fre .nw .ga em.s{background:#ffeef6}.fre .c1{background:#eef8ff}.fre .st button:not([aria-pressed=true],.dn){background:#e6f3fd}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}.dir{height:auto}.dir .stk{position:relative;top:0}}
 </style></head><body>
 <header class="hero" id="top"><i class="wipe" id="wipe"></i>
@@ -172,7 +175,7 @@ body.not .tg{display:none}.tr{display:flex;gap:16px;align-items:center;margin:4p
 <div class="db"><div class="ps"><section data-p="time"><h3 class="sh">시간표</h3><div><p class="hint">목표를 고르면 반과 시간이 펼쳐집니다.</p><div class="tf" id="tf" role="group" aria-label="시간대"></div><div class="rows" id="rows"></div><p class="note" id="dn"></p></div></section><section data-p="road"><h3 class="sh">로드맵</h3><div class="dr"><div id="r1"></div></div></section><section data-p="tea"><h3 class="sh">강사</h3><div id="p2"></div></section><section data-p="how"><h3 class="sh">수업</h3><div id="p3"></div></section><section data-p="cal"><h3 class="sh">일정·혜택</h3><div id="p4"></div></section></div></div>
 <div class="dft"><div class="bs0"></div><button type="button" class="b bk0">← 본페이지로 돌아가기</button></div>
 <div class="bar in"><a class="b" data-tel data-l="전화 상담 예약하기"></a></div></dialog>
-<nav id="qn" aria-label="빠른 이동"><a href="#subject">시간표</a><a href="#direct">다이렉트</a><a href="#score">후기</a><a href="#teacher">강사</a><a href="#ask">상담</a><a href="#branch">지점</a></nav><div id="tn" role="group" aria-label="색 비교"><button type="button" data-n="now">기존 색</button><button type="button" data-n="pastel">파스텔</button></div>
+<nav id="qn" aria-label="빠른 이동"><a href="#subject">시간표</a><a href="#direct">다이렉트</a><a href="#score">후기</a><a href="#teacher">강사</a><a href="#ask">상담</a><a href="#branch">지점</a></nav><div id="tn" role="group" aria-label="색 비교"><button type="button" data-n="now" style="--w:#1b3bff;--x:#ffd400;--y:#ff5a36;--v:#16b886">기존</button><button type="button" data-n="pastel" style="--w:#cfdcff;--x:#fff0b8;--y:#ffd3c6;--v:#c6ebdb">차분</button><button type="button" data-n="fresh" style="--w:#b3dcff;--x:#fff5a0;--y:#ffc0a6;--v:#a6f0cb">상큼</button></div>
 <div class="bar"><a class="b" href="#ask" style="background:var(--blue);color:var(--bf)">상담 예약</a><a class="b k" data-kk>카카오톡</a><a class="b" data-tel data-l="전화"></a></div>
 <script>
 {
@@ -318,7 +321,7 @@ const SUBJ=[
 const HERO=[{l:'영어시험',f:'Pretendard',w:['점수를','올려요'],sp:1,b:'var(--blue)',c:'var(--bf)',m:'토익, 토익스피킹, 오픽. 지금 점수에서 시작해 필요한 점수까지.'},{l:'영어회화',f:'Pretendard',w:['Say','it'],sp:1,b:'var(--yel)',c:'var(--ink)',m:'한 반에 최대 네 명. 그만큼 더 자주 말합니다.'},{l:'일본어',f:'HJ,Pretendard',w:['言って','みて'],b:'var(--red)',c:'var(--ink)',m:'일본어회화와 JLPT, 히라가나부터 시작합니다.'},{l:'중국어',f:'HC,Pretendard',w:['说说','看'],b:'var(--grn)',c:'var(--ink)',m:'중국어회화와 HSK, 성조부터 차근차근 시작합니다.'},{l:'한국어 외',f:'Pretendard',w:['말해','보세요'],sp:1,b:'var(--pnk)',c:'var(--ink)',m:'한국어와 그 밖의 제2외국어, 1:1로 배웁니다.'}];
 let cur=new URLSearchParams(location.search).get('b');if(!B[cur])cur='suwon';
 /* 색 비교: 정해지면 고른 색만 :root에 남기고 이 부분을 지운다 */
-let tone=new URLSearchParams(location.search).get('tone');const TQ=()=>tone?'&tone='+tone:'',paint=()=>{const e=document.documentElement.classList;e.toggle('tn1',!!tone);e.toggle('pas',tone==='pastel');$$('#tn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===tone))};paint();
+let tone=new URLSearchParams(location.search).get('tone');const TQ=()=>tone?'&tone='+tone:'',paint=()=>{const e=document.documentElement.classList;e.toggle('tn1',!!tone);e.toggle('pas',tone==='pastel'||tone==='fresh');e.toggle('fre',tone==='fresh');$$('#tn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===tone))};paint();
 $$('#tn button').forEach(b=>b.onclick=()=>{tone=b.dataset.n;paint();history.replaceState(history.state,'','?b='+cur+TQ()+location.hash)});
 const vt=f=>{if(RM||!document.startViewTransition){f();return{finished:Promise.resolve()}}const v=document.startViewTransition(f);v.ready.catch(()=>{});return{finished:v.finished.catch(()=>{})}};
 
