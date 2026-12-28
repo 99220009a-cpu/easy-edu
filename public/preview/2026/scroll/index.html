@@ -1,26 +1,3 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>스크롤 방식 비교 | 이지어학원</title>
-<!-- 스크롤 방식을 정하기 위한 비교 페이지. 정해지면 이 폴더와 메인의 way 부분을 정리한다. 글꼴은 ../board/b.woff2를 같이 쓴다 -->
-<style>@font-face{font-family:Pretendard;font-weight:100 900;font-display:swap;src:url(../board/b.woff2) format("woff2")}
-:root{color-scheme:light;--ink:#0c1020;--soft:#565d70;--line:#d9dde6;--blue:#1b3bff;--yel:#ffd400;--g:clamp(18px,4vw,64px)}
-*{box-sizing:border-box;min-width:0}body{margin:0;color:var(--ink);background:#fff;font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
-h1,h2,p,ol,dl,dd{margin:0}ol{list-style:none;padding:0}a{color:inherit}:focus-visible{outline:3px solid currentColor;outline-offset:3px}
-header{background:var(--ink);color:#fff;padding:22px var(--g) 36px}header a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;background:#fff;color:var(--ink);font-weight:700;text-decoration:none}h1{font-size:clamp(36px,5vw,72px);font-weight:850;letter-spacing:-.055em;line-height:1.08;margin-top:26px}header p{margin-top:12px;max-width:36em;font-size:18px}
-main{padding:8px var(--g) 60px}
-li{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:10px 44px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(24px,2.2vw,31px);letter-spacing:-.035em;line-height:1.25}li p{margin-top:6px;max-width:30em}li p+p{color:var(--soft);font-size:16px;margin-top:4px}
-dl{display:grid;gap:10px}dt{font-size:15px;color:var(--soft);line-height:1.4}dd{display:grid;grid-template-columns:1fr 5.4em;gap:12px;align-items:center;font-weight:700;font-variant-numeric:tabular-nums}dd i{display:block;height:14px;background:#e6eaf3;position:relative}dd i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--blue)}.s dd i::before{background:#ff5a36}
-.b{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 24px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}.r{background:var(--yel);margin-inline:calc(var(--g)*-1);padding-inline:var(--g)}.r :is(p+p,dt){color:var(--ink)}.r dd i{background:#fff}
-.n{margin-top:22px;font-size:15px;color:var(--soft)}
-@media(max-width:860px){li{grid-template-columns:minmax(0,1fr);gap:16px}.b{width:100%}}
-</style></head><body>
-<header><a href="../?b=suwon">← 지금 샘플로</a><h1>스크롤 방식 비교</h1><p>같은 수원역점 메인을 방식만 바꿔 열어 볼 수 있습니다. 열어서 맨 아래까지 내려 보고, 오른쪽 아래 "다른 방식 보기"를 누르면 이 화면으로 돌아옵니다.</p></header>
-<main><ol id="l"></ol><p class="n">길이는 휴대폰 화면(가로 390, 세로 800)에서 잰 값입니다. 멈춰 있는 구간은 내려도 화면이 그대로이고 장면만 바뀌는 길이입니다. 공부법 화면은 모든 방식에서 똑같이 저절로 움직입니다.</p></main>
-<script>{
-/* [이름, 어떻게 움직이나, 좋은 점과 아쉬운 점, 전체 길이, 멈춰 있는 구간, 주소 번호, 추천] */
-const L=[['지금 방식','다이렉트 영상 장면을 끝까지 내려야 다음으로 넘어갑니다.','장면은 인상적이지만 급한 분은 답답할 수 있습니다.',16.4,2.3,0],
-['1번. 저절로 움직이기','다이렉트 장면이 화면에 들어오면 12초 동안 스스로 재생됩니다. 내리면 바로 다음으로 갑니다.','가장 짧고 막힘이 없습니다. 빨리 내리면 장면의 끝은 못 볼 수 있습니다.',14.1,0,1],
-['2번. 장면을 절반으로','다이렉트 장면은 그대로 스크롤로 움직이고, 내리는 길이만 절반으로 줄였습니다.','내 손으로 움직이는 느낌이 남습니다. 멈춰 있는 구간도 조금 남습니다.',15.2,1.2,2],
-['3번. 바로가기 메뉴','시간표, 다이렉트, 후기, 강사, 상담, 지점 메뉴가 위에 늘 떠 있습니다. 누르면 바로 갑니다.','원하는 곳으로 가장 빨리 갑니다. 메뉴를 누르지 않으면 길이는 지금과 같습니다.',16.4,2.3,3],
-['1+2+3 함께','다이렉트 장면은 절반, 공부법은 저절로, 바로가기 메뉴는 늘 위에 있습니다.','움직이는 느낌과 빠른 이동을 함께 얻습니다.',15.2,1.2,4,1]];
-document.getElementById('l').innerHTML=L.map(a=>`<li class="${a[6]?'r':''}"><div><h2>${a[0]}</h2><p>${a[1]}</p><p>${a[2]}</p></div><dl><div><dt>맨 위에서 맨 아래까지</dt><dd><i style="--w:${a[3]/16.4*100}%"></i>${a[3]}화면</dd></div><div class="s"><dt>그중 멈춰 있는 구간</dt><dd><i style="--w:${a[4]/16.4*100}%"></i>${a[4]?a[4]+'화면':'없음'}</dd></div></dl><a class="b" href="../?b=suwon${a[5]?'&way='+a[5]:''}">열어 보기</a></li>`).join('')}</script></body></html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="refresh" content="0;url=../?b=suwon"><title>이지어학원 수원역점</title></head>
+<body><p><a href="../?b=suwon">수원역점 메인으로 이동합니다</a></p></body></html>
