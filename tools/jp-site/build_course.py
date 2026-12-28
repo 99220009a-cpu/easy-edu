@@ -33,6 +33,13 @@ def sec(s):
         r['note'] = s[5]
     return r
 
+import importlib, subprocess, re as _re
+sys.path.insert(0, '/home/claude/gs')
+def em(ch):
+    return _re.sub(r'\[([^\]]+)\]', r'<em>\1</em>', ''.join(ch))
+def dur(f):
+    t = round(float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f])))
+    return f'{t // 60}분 {t % 60:02}초'
 levels = []
 # 레벨1
 u1 = []
@@ -46,6 +53,11 @@ for i, (l, g, q) in enumerate(flat(L), 1):
                  practice=[sec(s) for s in m['sec']],
                  cover={'file': f'p/cp/u{i:02}.jpg', 'page': a, 'alt': f"교재 {a}쪽 UNIT {i:02} {m['unit']} 첫 쪽: " + ' · '.join(x[0] for x in m['cp']['pts']) + ' 그림과 예문 ' + m['cp']['ex'][0]},
                  pdf={'file': f'd/unit{i:02}.pdf', 'name': f'UNIT {i:02} 교재', 'desc': f"{m['unit']} · 교재 {a}~{b}쪽 ({b - a + 1}쪽)"})
+        # 2026-12-28: 쇼츠 g01~g08을 교재 기준으로 다시 제작(cfg61~68). 카드도 그 내용(예문 10개)으로.
+        c = importlib.import_module(f'cfg{60 + i}')
+        u['card'] = {'h': c.TITLE, 'd': m['cp']['sub'], 'f': [[v['f'][1], ' '.join(v['f'][0])] for v in c.EXPL.values()],
+                     'ex': [[em(e[2]), e[3]] for e in c.EX], 'tip': ' · '.join(v['tip'] for v in c.EXPL.values())}
+        u['short']['meta'] = f'설명 + 교재 예문 10개 · {dur(f"/home/claude/gL1r/out{60 + i}/final.mp4")}'
     else:
         u.update(title=g['h'], sub=l['t'], goal=g['d'], cp=None, practice=[],
                  pdf={'file': 'm/handout.pdf', 'name': '핵심문법 정리 학습지', 'desc': '문법 24개 정리 · 바로 연습 · 정답과 해설 · 10쪽'})
