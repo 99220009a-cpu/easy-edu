@@ -67,6 +67,8 @@ for i, title, _, d, t, img in load('notice'):
         im.save(OUT / 'i' / f'{i}_{k}.webp', 'WEBP', quality=78)
         pics.append([f'{i}_{k}.webp', *im.size])
     t = re.sub(r'시간표 바로(가기| 보기)?!* ?클릭!*', '', t)
+    if i == 1009:  # 이미지에는 17:20~18:40, 14:10~15:10으로 적혀 있다. 2026-12-29 대표 확인
+        t = '토익스피킹 화목반은 17:10~18:25, 토익 고득점·만점 대비반의 추가수업은 14:10~15:00입니다. 위 그림의 시간과 다르면 이 시간이 맞습니다.\n' + t
     N.append(dict(id=i, title=title, date=d, text=re.sub(r'\n{2,}', '\n', t).strip(), img=pics))
 dump(OUT / 'notice.json', N)
 print('공지', len(N), '제외', no)

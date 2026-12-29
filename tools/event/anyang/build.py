@@ -88,6 +88,7 @@ s = s.replace('@@LOGO@@', re.search(r'<img src="(data:image/png[^"]+)"', LIVE)[1
 i = LIVE.index('const IMG='); img = json.loads(LIVE[i + 10:LIVE.index('\n', i)].rstrip().rstrip(';'))
 for k in ('나수연', '이교희', '이민우', 'suwon', 'songpa', 'snu', 'nclass', 'wroom', 'troom'):
     img.pop(k)
+img |= json.loads((Path(__file__).parent / 'teachers.json').read_text())
 s = s.replace('@@IMGS@@', json.dumps(img, ensure_ascii=False))
 assert '@@' not in s, re.findall(r'@@\w+', s)
 (OUT / 'm').mkdir(parents=True, exist_ok=True)
