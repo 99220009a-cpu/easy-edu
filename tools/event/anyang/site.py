@@ -47,13 +47,12 @@ TEA = {
     '이중석': [0, 'anyang', '전 안양 민병철어학원', '왕기초 토익'],
     'Kate': [2, 'anyang', '기업체 출강, 국제 세미나 통역', '중급 영어회화'],
     '킨조 키요미': [3, 'anyang', '오키나와국제대학 졸업', '중·고급 일본어회화'],
-    '이은영': [3, 'anyang', 'JLPT N1, 나리타공항 근무 경력', '일본어 입문'],
     '하홍금': [4, 'anyang', '삼성전자·삼성SDI 중국어 출강', '고급 중국어회화'],
 }
 sub("},TS=['토익',", ',' + js(TEA)[1:-1] + "},TS=['토익',")
-sub("const L=[...B[cur].t,'최경미','신지은','Ryan 원장','최우연','윤은정'];", "const L=['조영주','이중석','Kate','최우연','킨조 키요미','이은영','하홍금','최경미','신지은','Ryan 원장','윤은정'];")
+sub("const L=[...B[cur].t,'최경미','신지은','Ryan 원장','최우연','윤은정'];", "const L=['조영주','이중석','Kate','최우연','킨조 키요미','하홍금','최경미','신지은','Ryan 원장','윤은정'];")
 sub("n==='최경미'?'토익, 토익스피킹':TS[t[0]]}", "n==='최경미'?'토익·토스':t[3]||TS[t[0]]}")
-sub('#road>h2{padding-right:0}', '@media(min-width:861px){.tea{flex-wrap:wrap;height:auto}.tea button{flex:1 1 15%;height:min(48vh,380px)}.tea button.on{flex-grow:4}.tea .nm{padding:14px}.tea .nm b{font-size:21px}}@media(min-width:861px) and (max-width:1300px){.tea button{flex-basis:22%}}.tea img{height:calc(100% - 74px)}#road>h2{padding-right:0}')
+sub('#road>h2{padding-right:0}', '@media(min-width:861px){.tea{flex-wrap:wrap;height:auto}.tea button{flex:1 1 18%;height:min(48vh,380px)}.tea button.on{flex-grow:4}.tea .nm{padding:14px}.tea .nm b{font-size:21px}}@media(min-width:861px) and (max-width:1300px){.tea .nm{padding:14px 9px}.tea .nm span{font-size:14px;letter-spacing:-.03em}}.tea img{height:calc(100% - 74px)}#road>h2{padding-right:0}')
 
 # ---------- 영어회화: 기존 홈페이지 정규시간표의 STEP 반을 1~4명 소수반에 함께 싣는다(2026-12-29 대표 요청) ----------
 STEP = [('STEP Basic 왕기초', '필수 문법과 회화, 1~4명'), ('STEP 1 초급회화', '짧은 문장 완성, 1~4명'), ('STEP 2 중급회화', '긴 문장으로 대화, 1~4명'), ('중고급회화', '주제 토론, 1~4명')]
@@ -108,11 +107,10 @@ DJ = {
 }
 sub("\nall:{", "\nall:{" + js(DJ)[1:-1] + ',')
 TBJ = {
-    '이은영': ['일본어 입문을 가르칩니다.', ['현 안양이지어학원 입문반', 'JLPT N1', '도쿄 문화복장학원 졸업', '나리타국제공항 근무']],
     '킨조 키요미': ['중·고급 일본어회화를 가르칩니다.', ['오키나와국제대학 국문학과 졸업', '일본 중학교 국어 교원 자격증 1급, 고등학교 2급', '2017년 서일대 비즈니스 일본어 강의']],
 }
 sub('const TB={', 'const TB={' + js(TBJ)[1:-1] + ',')
-sub("jp:['최우연']", "jp:['최우연','이은영','킨조 키요미']")
+sub("jp:['최우연']", "jp:['최우연','킨조 키요미']")
 
 # ---------- 정원 표기: 영어회화와 일본어는 '1~4명'을 빼고 '소수그룹반'으로 쓴다(2026-12-29 대표 요청). 중국어는 그대로 ----------
 sub("'영어회화',c:'var(--sky)',t:'var(--ink)',d:'1~4명 소수반, 왕기초부터 중고급까지'", "'영어회화',c:'var(--sky)',t:'var(--ink)',d:'소수그룹반, 왕기초부터 중고급까지'")
