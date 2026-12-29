@@ -44,13 +44,13 @@ sub(x, x + "['a','12:00~13:50','900+ 대비반','700~800점대','월수금 또�
 # ---------- 강사 소개: 기존 홈페이지의 안양점 강사(2026-12-29 대표 요청). 사진은 teachers.json ----------
 # 이름: [과목 번호, 지점, 소개 한 줄, 과목 표시]. 지금 수업하는지 확인되기 전이라 과목별 시간표의 강사 칸에는 넣지 않는다.
 TEA = {
-    '이중석': [0, 'anyang', '전 안양 민병철어학원', '왕기초 토익'],
+    '이민우': [0, 'anyang', '전 안양 민병철어학원', '왕기초 토익'],
     'Kate': [2, 'anyang', '기업체 출강, 국제 세미나 통역', '중급 영어회화'],
     '킨조 키요미': [3, 'anyang', '오키나와국제대학 졸업', '중·고급 일본어회화'],
     '하홍금': [4, 'anyang', '삼성전자·삼성SDI 중국어 출강', '고급 중국어회화'],
 }
 sub("},TS=['토익',", ',' + js(TEA)[1:-1] + "},TS=['토익',")
-sub("const L=[...B[cur].t,'최경미','신지은','Ryan 원장','최우연','윤은정'];", "const L=['조영주','이중석','Kate','최우연','킨조 키요미','하홍금','최경미','신지은','Ryan 원장','윤은정'];")
+sub("const L=[...B[cur].t,'최경미','신지은','Ryan 원장','최우연','윤은정'];", "const L=['조영주','이민우','Kate','최우연','킨조 키요미','하홍금','최경미','신지은','Ryan 원장','윤은정'];")
 sub("n==='최경미'?'토익, 토익스피킹':TS[t[0]]}", "n==='최경미'?'토익·토스':t[3]||TS[t[0]]}")
 sub('#road>h2{padding-right:0}', '@media(min-width:861px){.tea{flex-wrap:wrap;height:auto}.tea button{flex:1 1 18%;height:min(48vh,380px)}.tea button.on{flex-grow:4}.tea .nm{padding:14px}.tea .nm b{font-size:21px}}@media(min-width:861px) and (max-width:1300px){.tea .nm{padding:14px 9px}.tea .nm span{font-size:14px;letter-spacing:-.03em}}.tea img{height:calc(100% - 74px)}#road>h2{padding-right:0}')
 
