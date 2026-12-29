@@ -10,6 +10,8 @@
     { "pattern": "m.sb-easy.co.kr", "custom_domain": true }
   ],
   "assets": {
-    "directory": "../../../public/preview/sanbon"
+    "directory": "../../../public/preview/sanbon",
+    // 예전 홈페이지의 옛 주소로 들어온 사람은 404.html이 첫 화면으로 보낸다
+    "not_found_handling": "404-page"
   }
 }

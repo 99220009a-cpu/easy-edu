@@ -50,6 +50,9 @@ sub('상담 전화, 매일', '금정점 상담 전화, 매일')
 sub('<a class="b k" href="https://pf.kakao.com/_exlxdKT">카카오톡으로 묻기</a>', '<a class="b" href="../#ask">상담 예약하기</a>')
 sub("t=p.get('t')==='review'?'review':'notice'", "t='review'")
 if not any(r[1] == 'opic' for r in rows): sub(",opic:'오픽'", '')
+R = '<meta name="robots" content="noindex,nofollow">'
+assert b.count(R) == 1
+b = b.replace(R, '<link rel="canonical" href="https://sb-easy.co.kr/board/">')
 (OUT / 'index.html').write_text(b)
 f = TTFont(ROOT / 'tools/event/PretendardVariable.woff2'); x = subset.Subsetter()
 x.populate(text=''.join(set(''.join(p.read_text() for p in [OUT / 'index.html', *OUT.glob('*.json'), *OUT.glob('r/*.json')]))))

@@ -207,5 +207,7 @@ assert '@@' not in s, re.findall(r'@@\w+', s)
 for v in ('songpa/toeic-high.mp4', 'songpa-speaking/toss.mp4', 'snu-talk/jp.mp4', 'snu-speaking/opic.mp4'):
     shutil.copy(ROOT / 'public/event' / v, OUT / 'm')
 shutil.copytree(ROOT / 'public/preview/2026/v', OUT / 'v', dirs_exist_ok=True)
+# 2026-12-29 sb-easy.co.kr에 정식 연결: 검색 노출을 풀고 대표 주소를 적는다
+sub('<meta name="robots" content="noindex">', '<link rel="canonical" href="https://sb-easy.co.kr/">')
 (OUT / 'index.html').write_text(s)
 subprocess.run([sys.executable, ROOT / 'tools/event/fontsub.py', OUT / 'index.html'], check=True)
