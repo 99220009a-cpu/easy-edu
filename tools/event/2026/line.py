@@ -1,4 +1,6 @@
-"""노선도(public/preview/2026/line/): "어디까지 가세요?" 수원역에서 출발하는 외국어 노선도로 고르고, 승차권으로 문의하는 첫 화면.
+"""수원역에서 출발하는 노선도 디자인의 첫 화면 두 가지를 만든다.
+- 노선도(public/preview/2026/line/, line.src.html): 과목을 고르고 수준을 골라 승차권으로 문의한다.
+- 과목+시간(public/preview/2026/time/, time.src.html): 과목과 시간이 만나는 곳을 눌러 승차권으로 문의한다.
 과목, 시간표, 레벨, 후기, 사진은 메인에서 가져온다. 메인이 바뀌면 다시 실행한다(node 필요): python3 tools/event/2026/line.py"""
 import json, re, subprocess, sys
 from pathlib import Path
@@ -22,12 +24,13 @@ process.stdout.write(JSON.stringify({L:O,RV:get('RV')}));
 '''
 DATA = subprocess.run(['node', '-e', PICK, str(H / 'index.src.html')], check=True, capture_output=True, text=True).stdout
 
-PAGE = (H / 'line.src.html').read_text(encoding='utf-8')
 T = {k: IMG[k] for k in ('나수연', '이교희', '최경미', '신지은', '최우연', '윤은정')}
-for k, v in {'LOGO': LOGO, 'PH': IMG['suwon'], 'DATA': DATA, 'TP': json.dumps(T, ensure_ascii=False)}.items():
-    assert f'@@{k}@@' in PAGE, k
-    PAGE = PAGE.replace(f'@@{k}@@', v)
-out = R / 'public/preview/2026/line/index.html'
-out.parent.mkdir(exist_ok=True)
-out.write_text(PAGE, encoding='utf-8')
-subprocess.run([sys.executable, R / 'tools/event/fontsub.py', out], check=True)
+for name in ('line', 'time'):
+    page = (H / f'{name}.src.html').read_text(encoding='utf-8')
+    for k, v in {'LOGO': LOGO, 'PH': IMG['suwon'], 'DATA': DATA, 'TP': json.dumps(T, ensure_ascii=False)}.items():
+        assert f'@@{k}@@' in page, k
+        page = page.replace(f'@@{k}@@', v)
+    out = R / 'public/preview/2026' / name / 'index.html'
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(page, encoding='utf-8')
+    subprocess.run([sys.executable, R / 'tools/event/fontsub.py', out], check=True)
