@@ -26,7 +26,11 @@ article h1{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.04em;line-height:1.
 <div id="fb"><div class="f" id="f" role="group" aria-label="후기 과목"></div><div class="q"><input id="q" type="search" placeholder="예: 직장인, 900점" aria-label="후기에서 찾기" enterkeyhint="search"><output id="c"></output></div></div>
 <ul class="l" id="l"></ul><button type="button" class="more" id="m">더 보기</button><p class="n" id="n">수강생이 서울대이지어학원 홈페이지에 남긴 후기입니다. 그때의 강사와 반 이름은 지금과 다를 수 있고, 점수는 개인마다 다릅니다.</p></section>
 <article id="v" hidden></article></main>
-<footer><div>상담 전화, 매일 오전 9시~밤 9시<b class="tn"><a href="tel:028770000">02-877-0000</a></b></div></footer>
+<footer><div>상담 전화, 매일 오전 9시~밤 9시<b class="tn"><a href="tel:028770000">02-877-0000</a></b><p style="white-space:pre-line;font-size:14px;line-height:1.7;margin-top:18px">이지교육 | 서울대입구역 이지어학원
+서울시 관악구 관악로 165 홍빌딩 5층 (1층 롯데리아, 구 피자헛)
+Tel. 02-877-0000
+대표 천관욱 | 사업자번호 211-07-78714
+학원설립·운영등록증 제3609호 | 개인정보담당자 김효선</p></div></footer>
 <script>
 const $=i=>document.getElementById(i),K={'':'전체',toeic:'토익',toss:'토스',eng:'영어회화',jp:'일본어',opic:'오픽',etc:'중국어·기타'},D={},esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let t,s,q='',n=20,top_=0;
@@ -37,7 +41,7 @@ async function list(){const A=await get(t+'.json');let R=t==='notice'?A:A.filter
  $('l').innerHTML=R.slice(0,n).map(r=>t==='notice'?`<li><a href="${url(t,'',r.id)}"><b>${esc(r.title)}</b><span class="tn">${r.date}</span></a></li>`:`<li><a href="${url(t,s,r[0])}"><b>${esc(r[2])}</b><p>${esc(r[4])}</p><span>${esc(r[3])}</span></a></li>`).join('')||'<li><p style="padding:24px 0">찾는 후기가 없습니다. 다른 말로 찾아보세요.</p></li>';
  $('m').hidden=R.length<=n}
 async function view(id){let h;if(t==='notice'){const r=(await get('notice.json')).find(r=>r.id===id);if(!r)throw 0;h=`<h1>${esc(r.title)}</h1><span class="tn">${r.date}</span>${r.img.map(i=>`<img src="i/${i[0]}" width="${i[1]}" height="${i[2]}" alt="${esc(r.title)} 안내 이미지">`).join('')}<p>${esc(r.text)}</p>`}
- else{const[A,T]=await Promise.all([get('review.json'),get('r/'+Math.floor(id/100)+'.json')]),r=A.find(r=>r[0]===id);if(!r)throw 0;h=`<h1>${esc(r[2])}</h1><span>${esc(r[3])}</span><p>${esc(T[id])}</p>`}
+ else{const[A,T]=await Promise.all([get('review.json'),get('r/'+Math.floor(id/100)+'.json')]),r=A.find(r=>r[0]===id);if(!r)throw 0;h=`<h1>${esc(r[2])}</h1><span>${esc(r[3])}</span><p>${esc(T[id]).replace(/https:\/\/blog\.naver\.com\/[\w/]+/,'<a href="$&" target="_blank" rel="noopener">$&</a>')}</p>`}
  $('v').innerHTML=h+`<div class="pn"><button type="button" class="b o" id="bk">${t==='notice'?'공지사항':'수강후기'} 목록</button><a class="b k" href="tel:028770000">전화로 묻기</a></div>`;
  $('bk').onclick=()=>history.state?.in?history.back():nav(url(t,s))}
 async function show(y){const p=new URLSearchParams(location.search),id=+p.get('id');t=p.get('t')==='review'?'review':'notice';s=K[p.get('s')]?p.get('s'):'';
