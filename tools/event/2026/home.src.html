@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<!-- 구글 애널리틱스 조회수 집계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WYCLNMKR4Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WYCLNMKR4Q');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>수원역 앞 외국어학원, 이지어학원 수원역점</title>
+<!-- 수원역점 홈페이지 전체 개편안. tools/event/2026/line.py 가 home.src.html, plan.css, plan.js 로 만든다 -->
+<style>@@CSS@@
+.top{position:sticky;top:0;z-index:6;background:#fff}.top .w{display:flex;align-items:center;gap:8px;height:56px;font-weight:750;letter-spacing:-.04em}.top img{width:34px;height:34px;border-radius:50%}.top nav{margin-left:auto;display:flex}.top nav a{min-height:48px;display:flex;align-items:center;padding-inline:9px;font-weight:600;font-size:16px;text-decoration:none}.top nav a:last-child{padding-right:0}.top .m2{display:none}
+/* 1 첫 화면 */
+.op{min-height:calc(100svh - 56px - 36px - var(--bar));display:flex;flex-direction:column}.op .ph{flex:1 1 220px;min-height:190px;position:relative;overflow:hidden}.op .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}.op .tx{padding-block:18px 16px}h1{font-size:clamp(39px,11.6vw,56px);font-weight:850;letter-spacing:-.07em;line-height:1.08}.op p{margin-top:9px;letter-spacing:-.03em;line-height:1.45}
+.qs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:14px}.qs button{min-height:46px;background:var(--k);text-align:center;font-weight:700;font-size:15px;letter-spacing:-.05em}
+.s{padding-block:60px}.s h2{font-size:clamp(31px,8.6vw,54px);font-weight:850;letter-spacing:-.065em;line-height:1.12}.ld{margin-top:10px;letter-spacing:-.025em;max-width:34em}
+/* 2 시간표 */
+.tt{padding-bottom:48px}.tt .pk{margin-top:18px;scroll-margin-top:8px}.tt .pg{height:clamp(420px,calc(100svh - 56px - var(--bar) - 16px),560px);margin-top:10px}.pn{font-size:15px;min-height:44px;display:flex;align-items:center;letter-spacing:-.03em}.pn button{min-height:44px;font-weight:600}
+/* 3 한 문제 */
+.qz{background:var(--yel)}.qz .sn{font-size:clamp(24px,6.7vw,40px);font-weight:700;letter-spacing:-.035em;line-height:1.36;margin-top:20px}.qz .sn u{text-decoration:none;display:inline-block;min-width:4.6em;border-bottom:3px solid var(--ink);text-align:center;line-height:1.2}.op4{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:22px}.op4 button{min-height:58px;background:#fff;padding:0 14px;font-size:18px;font-weight:650;letter-spacing:-.02em}.op4 button:disabled{cursor:default}.op4 .y{background:var(--ink);color:#fff}.op4 .n{text-decoration:line-through;opacity:.65}.ex{margin-top:16px;min-height:112px}.ex b{font-size:20px;letter-spacing:-.04em}
+/* 4 말하기 */
+.sp{background:var(--ink);color:#fff}.sp :focus-visible{outline-color:var(--yel)}.lt{display:flex;gap:6px;margin-top:20px}.lt button{min-height:46px;padding-inline:16px;font-weight:700;box-shadow:inset 0 0 0 2px #ffffff66}.lt button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:none}
+.pw2{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center;margin-top:20px}.pw2 button{width:60px;height:60px;border-radius:50%;background:var(--yel);display:grid;place-items:center}.pw2 svg.ic{width:22px;fill:var(--ink)}.wv{height:64px;width:100%;display:block}.wv rect{fill:#ffffff52}.wv rect.p{fill:var(--yel)}
+.rg{margin-top:12px}.rg input{width:100%;height:44px;margin:0;accent-color:var(--yel);background:none;cursor:pointer}.rg p{display:flex;justify-content:space-between;font-weight:700;letter-spacing:-.03em}.say{margin-top:14px;min-height:11.5em}.say q{quotes:none;display:block;font-size:clamp(23px,6.2vw,38px);font-weight:700;line-height:1.36;letter-spacing:-.03em}.say p{margin-top:12px;color:#dbe8ff;letter-spacing:-.02em}
+/* 5 점수 */
+.sc{margin-top:22px}.sc li{padding:13px 0;border-top:1px solid var(--line)}.sc .l{position:relative;height:42px;margin-inline:4px 14px}.sc .l::before{content:"";position:absolute;inset:32px 0 auto;height:2px;background:var(--line)}.sc .l i{position:absolute;top:28px;height:10px;background:var(--ink)}.sc .l b{position:absolute;top:0;font-size:20px;font-weight:800;letter-spacing:-.04em;transform:translateX(-50%);font-variant-numeric:tabular-nums;white-space:nowrap}.sc .l b:first-of-type{font-weight:500}.sc p{letter-spacing:-.02em;margin-top:6px}.sc small{font-size:15px;color:var(--soft)}
+/* 6 수업 */
+.cl{background:#eef5fc}.cg{display:grid;gap:26px;margin-top:22px}.cg img,.cg video{width:100%;height:auto;background:var(--ink)}.cg h3,.fb h3{font-size:21px;font-weight:800;letter-spacing:-.045em;margin-top:11px;line-height:1.3}.cg p{letter-spacing:-.02em;margin-top:3px}
+/* 7 카톡 */
+.fb{overflow:hidden}.fs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(20px,calc(50vw - 540px)) 6px;scroll-padding-inline:20px}.fs li{flex:0 0 250px;scroll-snap-align:start}.fs img{width:250px;height:340px;object-fit:cover;object-position:0 100%;background:#abc1d1}.fs h3{font-size:18px}
+/* 8 선생님 */
+.te{margin-top:22px;display:grid;gap:12px}.te li{display:grid;grid-template-columns:116px 1fr;background:var(--k);min-height:142px}.te img{width:116px;height:100%;min-height:142px;object-fit:cover;object-position:50% 10%}.te div{padding:13px 14px;display:flex;flex-direction:column;align-items:flex-start}.te h3{font-size:21px;font-weight:800;letter-spacing:-.045em;line-height:1.25}.te h3 span{font-size:15px;font-weight:600;margin-left:6px}.te p{font-size:15px;line-height:1.45;letter-spacing:-.025em;margin-top:4px}.te button{margin-top:auto;min-height:40px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+/* 9 등록 */
+.en{background:var(--grn)}.st5{margin-top:20px;counter-reset:n}.st5 li{counter-increment:n;display:grid;grid-template-columns:42px 1fr;padding:13px 0;border-top:1px solid #14264f66}.st5 li::before{content:counter(n);font-size:30px;font-weight:850;line-height:1.1}.st5 b{font-size:19px;letter-spacing:-.04em;display:block;line-height:1.35}.od{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;margin-top:20px;text-align:center}.od div{padding:12px 2px}.od dt{font-size:15px}.od dd{font-weight:800;font-size:18px;letter-spacing:-.05em}.en details{margin-top:18px}.en details ul{padding-bottom:12px}
+/* 11 오시는 길 */
+.lo{background:var(--ink);color:#fff}.lo .w{display:grid;gap:22px}.lo img{width:100%;height:auto}.lo dl div{display:grid;grid-template-columns:4.4em 1fr;padding:11px 0;border-top:1px solid #ffffff4d}.lo dd{font-weight:650}.lo .go{margin-top:16px}
+.end{padding-block:34px calc(var(--bar) + 26px)}
+@media(max-width:359px){.top nav a{padding-inline:6px;font-size:15px}}
+@media(max-width:899px) and (max-height:640px){.op .ph{min-height:120px;flex-basis:120px}.op .tx{padding-block:10px 10px}h1{font-size:35px}.op p{font-size:15px;margin-top:5px}.qs{margin-top:9px}.qs button{min-height:42px}}
+@media(min-width:900px){.top .w{height:72px}.top nav a{padding-inline:16px}.top .m2{display:flex}html{scroll-padding-top:86px}
+.op{display:grid;grid-template-columns:1fr 1.05fr;min-height:min(720px,calc(100svh - 72px - 36px - var(--bar)))}.op .ph{order:2;min-height:560px}.op .tx{align-self:center;padding-left:max(20px,calc(50vw - 540px));padding-right:48px;margin:0;max-width:none}h1{font-size:clamp(60px,6.3vw,92px)}.op p{font-size:20px;margin-top:20px}.qs{gap:8px;margin-top:28px}.qs button{min-height:56px;font-size:17px}
+.s{padding-block:104px}.tt .w{display:grid;grid-template-columns:.62fr 1fr;grid-template-rows:auto auto auto 1fr;column-gap:56px}.tt .pg{grid-area:1/2/5/3;height:680px;margin:0}.tt .pn{align-self:start}.tt .pk button{min-height:54px;font-size:17px}
+.qz .w{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}.qz h2,.qz .ld{grid-column:1}.qz .sn,.qz .op4,.qz .ex{grid-column:2}.qz .sn{grid-row:1/3;margin:0}.say{min-height:11em}.pw2{grid-template-columns:84px 1fr;gap:24px}.pw2 button{width:84px;height:84px}.wv{height:96px}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}.cg{grid-template-columns:1.25fr 1fr;gap:40px}.cg li:nth-child(2){padding-top:90px}.cg li:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr;column-gap:40px}.cg li:nth-child(3) video{grid-row:1/3}.te{grid-template-columns:repeat(3,1fr);gap:16px}.te li{grid-template-columns:1fr}.te img{width:100%;height:280px;object-position:50% 14%}.te div{min-height:178px}
+.en .w{display:grid;grid-template-columns:.8fr 1fr;gap:0 64px;align-items:start}.en h2{grid-column:1}.st5{grid-area:1/2/4/3;margin:0}.fq .w{display:grid;grid-template-columns:.8fr 1fr;gap:64px}.lo .w{grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}.lo h2{margin-bottom:10px}}
+</style></head><body>
+<div class="nw" id="nw" role="region" aria-label="개강, 할인, 마감 소식"><a class="on" href="/event/suwon/"><b>안내</b><span>1월 수강생을 모집합니다</span></a></div>
+<header class="top" id="top"><div class="w"><img src="@@LOGO@@" alt="" width="34" height="34"><span>이지어학원</span><nav aria-label="바로 가기"><a href="#time">시간표</a><a class="m2" href="#talk">말하기</a><a href="#teacher">선생님</a><a class="m2" href="#enroll">등록 방법</a><a href="#place">오시는 길</a></nav></div></header>
+<main>
+<section class="op"><div class="ph"><img src="@@IMG:nclass@@" alt="칠판 앞 강사와 자리를 채운 수강생들, 나수연 강사의 토익 수업" width="800" height="599"></div><div class="w tx"><h1>수원역 앞<br>외국어학원</h1><p>1993년부터 토익과 말하기 시험, 영어·일본어·중국어 회화를 가르칩니다.</p><div class="qs" id="qs" role="group" aria-label="과목 시간표 보기"></div></div></section>
+
+<section class="s tt" id="time"><div class="w"><h2>다닐 수 있는 칸을 누르세요</h2><p class="ld">과목을 바꾸면 한 주 시간표가 바뀝니다.</p><div class="pk" id="pk" role="group" aria-label="과목"></div><div class="pg" id="pg"></div><div class="pn" id="pn"></div></div></section>
+
+<section class="s qz" id="quiz"><div class="w"><h2>토익, 한 문제만 풀어 보세요</h2><p class="ld">Part 5 형식으로 만든 연습 문제입니다.</p><p class="sn" lang="en">The new office is <u id="bl">&nbsp;</u> located near Suwon Station.</p><div class="op4" id="o4" role="group" aria-label="빈칸에 들어갈 말"></div><div class="ex" id="ex" aria-live="polite"></div></div></section>
+
+<section class="s sp" id="talk"><div class="w"><h2>배울수록 말이 길어집니다</h2><p class="ld">"주말에 뭐 했어요?"에 단계마다 이렇게 답합니다. 눈금을 옮겨 들어 보세요.</p><div class="lt" id="lt" role="group" aria-label="언어"></div><div class="pw2"><button type="button" id="pl" aria-label="듣기"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg></button><svg class="wv" id="wv" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true"></svg></div><div class="rg"><input type="range" id="rg" min="0" max="5" step="1" value="0" aria-label="말하기 단계"><p><span id="rn"></span><span id="rt"></span></p></div><div class="say"><q id="sq"></q><p id="sk"></p></div><p style="font-size:14px;color:#dbe8ff">AI로 만든 예시 음성이며, 실제 수강생의 녹음이 아닙니다.</p></div></section>
+
+<section class="s" id="score"><div class="w"><h2>후기에 남은 점수</h2><p class="ld">수강생이 직접 적은 시작 점수와 끝 점수입니다.</p><ul class="sc" id="sc"></ul><p class="nt">수강후기를 줄였습니다. 점수는 개인마다 다릅니다.</p><a class="go" style="margin-top:18px" href="../board/?t=review">후기 1,988개 모두 보기</a></div></section>
+
+<section class="s cl" id="class"><div class="w"><h2>교실은 이렇습니다</h2><ul class="cg"><li><img src="@@IMG:wroom@@" alt="책상과 화면이 있는 밝은 토익 강의실" width="900" height="492" loading="lazy"><h3>토익 강의실</h3><p>수원역점에서 토익 수업을 하는 강의실입니다.</p></li><li><img src="@@IMG:troom@@" alt="파란 의자와 화면이 있는 소규모 강의실" width="900" height="489" loading="lazy"><h3>1~4명 회화 강의실</h3><p>네 명까지만 받아 말할 차례가 자주 옵니다.</p></li><li><video controls playsinline preload="none" poster="../direct/v2.webp" width="960" height="540" src="/event/songpa/toeic-high.mp4" aria-label="최경미 강사의 토익 고득점반 다이렉트 수업 영상"></video><h3>다른 지점 강사도 실시간으로</h3><p>다이렉트 수업은 녹화 인강이 아닙니다. 수원역점 강의실 화면으로 함께 듣고, 마이크로 바로 질문합니다.</p></li></ul></div></section>
+
+<section class="s fb" id="care"><div class="w"><h2>수업이 끝난 뒤에도 답합니다</h2><p class="ld">일본어 과제와 질문을 카카오톡으로 주고받은 화면입니다.</p></div><ul class="fs" tabindex="0" aria-label="카카오톡 피드백 화면"><li><img src="@@IMG:k1@@" alt="복습 노트 사진에 강사가 다시 볼 단어를 적어 준 대화" loading="lazy"><h3>노트를 보고 다시 볼 단어를 짚어 줍니다</h3></li><li><img src="@@IMG:k2@@" alt="문법 질문에 강사가 설명한 대화" loading="lazy"><h3>헷갈리는 문법을 설명합니다</h3></li><li><img src="@@IMG:k3@@" alt="뉘앙스 질문에 강사가 답한 대화" loading="lazy"><h3>뉘앙스 차이까지 답합니다</h3></li><li><img src="@@IMG:jpage@@" style="object-position:0 0" alt="회차별 핵심문법이 있는 일본어 학생 페이지" loading="lazy"><h3>핵심문법은 학생 페이지에서 다시 봅니다</h3></li></ul></section>
+
+<section class="s" id="teacher" style="padding-top:0"><div class="w"><h2>가르치는 선생님</h2><ul class="te" id="te"></ul></div></section>
+
+<section class="s en" id="enroll"><div class="w"><h2>등록은 다섯 단계입니다</h2><ol class="st5"><li><div><b>전화나 방문으로 상담</b>누구나 들러 수강료를 안내받을 수 있습니다.</div></li><li><div><b>원장·실장과 1:1 상담</b>목표에 맞는 과목과 강사를 추천합니다.</div></li><li><div><b>레벨 테스트</b>지금 실력에 맞는 단계를 정합니다.</div></li><li><div><b>등록, 수강증 발급</b>강의실과 편의시설을 안내합니다.</div></li><li><div><b>수업 시작</b>개강일에 강의실로 오시면 됩니다.</div></li></ol><dl class="od"><div><dt>매일반</dt><dd>1월 4일</dd></div><div><dt>월수반</dt><dd>1월 4일</dd></div><div><dt>화목반</dt><dd>1월 5일</dd></div><div><dt>토요반</dt><dd>1월 2일</dd></div></dl><details><summary>수강료 환불 규정</summary><p>수강 기간이 1개월 이내일 때</p><ul><li>수업 시작 전: 전액 환불</li><li>1/3 수업기간이 지나기 전: 2/3 환불</li><li>1/2 수업기간이 지나기 전: 1/2 환불</li><li>1/2 수업기간이 지난 뒤: 환불 없음</li></ul><p>수강 기간이 1개월을 넘을 때</p><ul><li>수업 시작 전: 전액 환불</li><li>수업 시작 뒤: 그달은 위 기준으로 계산하고, 남은 달은 전액 환불</li></ul></details></div></section>
+
+<section class="s fq" id="faq"><div class="w"><h2 style="margin-bottom:16px">처음이면 많이 묻습니다</h2><div>
+<details><summary>내 수준에 맞는 반은 어떻게 고르나요?</summary><p>상담과 레벨 테스트로 지금 실력과 목표에 맞는 반을 추천해 드립니다.</p></details>
+<details><summary>맞는 시간에 반이 없으면요?</summary><p>시간표의 빈칸을 눌러 1:1 수업을 물어보세요. 모든 과목을 원하는 시간에 50분 또는 80분씩 배웁니다.</p></details>
+<details><summary>할인이나 등록 혜택이 있나요?</summary><p>과목과 기간에 따라 다릅니다. 대학생 할인, 동시 등록, 장기 등록, 재등록 혜택을 상담 때 확인해 드립니다.</p></details>
+<details><summary>쉬는 날은 언제인가요?</summary><p>설 연휴에 쉬는 수업은 월수반 2월 12일(금), 화목반 2월 26일(금)에 보강하고, 토요반은 2월 6일에 쉽니다.</p></details></div></div></section>
+
+<section class="s lo" id="place"><div class="w"><img src="@@IMG:suwon@@" alt="스타벅스 옆 수원역 이지어학원 입구의 밝은 간판" width="984" height="736" loading="lazy"><div><h2>스타벅스 왼쪽 입구, 2층</h2><dl style="margin-top:16px"><div><dt>찾는 법</dt><dd>수원역 8번 출구로 나와 80m</dd></div><div><dt>주소</dt><dd>수원시 팔달구 매산로 11, MG서수원빌딩 2층</dd></div><div><dt>주차</dt><dd>지하주차장 있음</dd></div><div><dt>전화상담</dt><dd>매일 오전 9시~밤 9시, 031-257-0582</dd></div></dl><a class="go" data-map href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%EC%97%AD%20%EC%9D%B4%EC%A7%80%EC%96%B4%ED%95%99%EC%9B%90" target="_blank" rel="noopener">네이버 지도에서 보기</a></div></div></section>
+</main>
+<footer class="end"><div class="w"><p><a href="../board/?t=notice">공지사항</a> &nbsp; <a href="../?b=suwon#branch">다른 지점</a></p><p class="nt">수원역 이지어학원, 학원등록 제7963호, 사업자번호 753-92-00792, 개인정보 담당 대표 한신</p></div></footer>
+@@BAR@@
+<script>{
+@@JS@@
+const goTime=k=>{choose(k);$(innerWidth<900?'pk':'time').scrollIntoView({behavior:RM?'auto':'smooth'})};
+$('qs').innerHTML=L.map(s=>`<button type="button" data-k="${s.k}" style="--k:${s.c}">${SN[s.k]||s.n}</button>`).join('')+'<button type="button" data-k="?" style="--k:#e6ecf4">아직 모름</button>';
+$('qs').onclick=e=>{const b=e.target.closest('button');if(b)b.dataset.k==='?'?to({t:'?'}):goTime(b.dataset.k)};
+
+/* ---------- 한 문제 ---------- */
+{const W=['convenience','convenient','conveniently','convene'];$('o4').innerHTML=W.map(w=>`<button type="button" lang="en">${w}</button>`).join('');
+$('ex').innerHTML='<p>빈칸에 들어갈 말을 고르면 풀이가 나옵니다.</p>';
+$('o4').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ok=b.textContent===W[2];[...$('o4').children].forEach(x=>{x.disabled=true;if(x.textContent===W[2])x.className='y';else if(x===b)x.className='n'});$('bl').textContent=W[2];$('ex').innerHTML=`<b>${ok?'맞았습니다':'정답은 conveniently입니다'}</b><p>빈칸은 바로 뒤의 located를 꾸미는 자리입니다. 동사 형태를 꾸미는 말은 부사이고, -ly로 끝나는 conveniently가 부사입니다.</p><button type="button" class="go" style="margin-top:12px;width:100%">토익 시간표 보기</button>`;$('ex').querySelector('button').onclick=()=>goTime('toeic');ev('quiz',ok?'right':'wrong')}}
+
+/* ---------- 말하기 ---------- */
+{const A={eng:'영어',jp:'일본어',cn:'중국어'},LG={eng:'en',jp:'ja',cn:'zh'};let k='eng',i=0,au=null,raf=0;
+const bars=()=>$('wv').querySelectorAll('rect'),ic=p=>{$('pl').querySelector('path').setAttribute('d',p?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1.5v13l11-6.5z');$('pl').setAttribute('aria-label',p?'멈추기':'듣기')};
+const stop=()=>{cancelAnimationFrame(raf);if(au){au.pause();au=null}ic(0);bars().forEach(b=>b.classList.remove('p'))};
+const show=()=>{stop();const V=by(k).lv.filter(v=>v.v),v=V[i];$('rg').max=V.length-1;$('rg').value=i;$('rg').setAttribute('aria-valuetext',v.n);$('rn').textContent=v.n;$('rt').textContent=`${i+1} / ${V.length}단계`;$('sq').lang=LG[k];$('sq').textContent=v.v[1];$('sk').textContent=v.v[2];$('wv').innerHTML=[...v.v[3]].map((n,x)=>{const h=3+n*6.4;return`<rect x="${x*4}" y="${32-h/2}" width="2.4" height="${h}"/>`}).join('');[...$('lt').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+$('lt').innerHTML=Object.entries(A).map(([q,n])=>`<button type="button" data-k="${q}">${n}</button>`).join('');$('lt').onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;i=0;show()}};
+$('rg').oninput=()=>{i=+$('rg').value;show()};
+$('pl').onclick=()=>{if(au)return stop();const a=au=new Audio(`../v/${by(k).lv.filter(v=>v.v)[i].v[0]}.mp3`),B=bars();ic(1);a.onended=stop;a.onerror=stop;a.play().catch(stop);const t=()=>{if(au!==a)return;const p=a.duration?a.currentTime/a.duration*80:0;B.forEach((b,x)=>b.classList.toggle('p',x<p));raf=requestAnimationFrame(t)};t();ev('listen',k+i)};show()}
+
+/* ---------- 점수 ---------- */
+$('sc').innerHTML=[7664,7880,7829,8009].map(q=>RV.find(r=>r[0]===q)).map(r=>{const X=v=>(v-500)/4.9,a=r[2]?X(r[2]):0;return`<li><div class="l">${r[2]?`<b style="left:${a}%">${r[2]}</b><i style="left:${a}%;width:${X(r[3])-a}%"></i>`:`<b hidden></b><i style="left:calc(${X(r[3])}% - 5px);width:10px"></i>`}<b style="left:${X(r[3])}%">${r[2]?'':'첫 시험 '}${r[3]}</b></div><p>${r[5]}</p><small>${r[4]}</small></li>`}).join('');
+
+/* ---------- 선생님 ---------- */
+$('te').innerHTML=[['나수연','토익','toeic','시험에 나오는 것만 골라, 어려운 문법 용어 없이 가르칩니다.'],['이교희','토익','toeic','초급·중급단과반을 맡아 기초부터 유형별 풀이까지 이어 갑니다.'],['최경미','토익, 토익스피킹','toeic','빈출 어휘와 핵심을 간결하게 정리하고, 쉬운 표현으로 끝까지 답하는 연습을 합니다.'],['신지은','오픽','toss','답변 구성부터 실전 응용까지, 내 답변을 한 사람씩 고칩니다.'],['최우연','일본어','jp','왜 그렇게 쓰는지 이해하는 문법을 가르칩니다.'],['윤은정','중국어','cn','발음과 성조의 리듬부터 잡고, 생활 문장을 입에 붙입니다.']].map(t=>`<li style="--k:${by(t[2]).c}"><img src="${TP[t[0]]}" alt="" width="116" height="142" loading="lazy"><div><h3>${t[0]}<span>${t[1]}</span></h3><p>${t[3]}</p><button type="button" data-k="${t[2]}">${by(t[2]).n} 시간표</button></div></li>`).join('');
+$('te').onclick=e=>{const b=e.target.closest('button');if(b)goTime(b.dataset.k)};
+}</script></body></html>
