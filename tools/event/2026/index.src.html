@@ -6,7 +6,34 @@
 <!-- 지점 정보, 시간표, 문구는 아래 script의 B(지점), SUBJ(과목), HERO(첫 화면 말) 표에서 고친다. 글자를 바꾸면 tools/event/fontsub.py 실행 -->
 <style>@font-face{font-family:Pretendard;font-weight:45 920;font-display:swap;src:url(data:font/woff2;base64,@@PRE@@) format("woff2")}
 @font-face{font-family:HJ;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,@@JP@@) format("woff2")}
-@font-face{font-family:HC;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,@@SC@@) format("woff2")}</style>
+@font-face{font-family:HC;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,@@SC@@) format("woff2")}
+/* 기술 9 지금 레벨에서 목표까지(#r0). 과목 창(#r1)은 road()가 그린다 */
+#road{--out:cubic-bezier(.23,1,.32,1)}
+/* 높이 줄이기: 제목과 기술 안내를 한 줄에 */
+#road{position:relative;padding-block:clamp(26px,4vw,60px) 26px}#road>h2{font-size:clamp(21px,6.6vw,52px);line-height:44px;padding-right:84px;white-space:nowrap}#road>.tg{position:absolute;right:var(--g);top:clamp(26px,4vw,60px);margin:0}#road>.tg div{left:auto;right:0}
+/* 과목 고르기: 세 줄 대신 한 줄 */
+#road #rk{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:12px calc(var(--g)*-1) 12px;padding:2px var(--g)}#rk::-webkit-scrollbar{display:none}#rk button{flex:none;transition:transform .16s var(--out)}
+#r0 button:not(.r1p){transition:transform .16s var(--out)}:is(#rk,#r0) button:not(.r1p):active{transform:scale(.97)}
+/* 함께 쓰는 것: 반 단추, 듣기 단추, 예시 문장, 시험 */
+.rvc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.rvc button{min-height:46px;padding:0 14px;font-size:16px;font-weight:700;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink)}.rvc p{font-size:16px}
+.rvp{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 18px 0 15px;font-weight:700;background:var(--ink);color:#fff;overflow:hidden;text-align:left}.rvp i{flex:none;width:12px;height:14px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.rvp.on i{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}.rvp u{position:absolute;inset:auto 0 0;height:4px;background:var(--c);transform:scaleX(0);transform-origin:0 50%}
+.rvq q{display:block;quotes:none;font-size:18px;font-weight:650;line-height:1.5}.rvq q[lang=ja]{font-family:LJ,Pretendard,sans-serif;word-break:normal;line-break:strict}.rvq q[lang=zh]{font-family:LC,Pretendard,sans-serif;word-break:normal}.rvq p{font-size:16px;line-height:1.5;margin-top:4px}
+.rve{font-size:16px;line-height:1.5}.rvn{font-size:15px;line-height:1.5;color:var(--soft);margin-top:14px}
+/* 지금과 목표 잇기 */
+.r1{background:var(--c);margin-inline:calc(var(--g)*-1);padding:clamp(14px,2vw,28px) var(--g) 14px}
+.r1h{font-size:clamp(26px,8vw,68px);font-weight:300;letter-spacing:-.06em;line-height:1.1;white-space:nowrap}.r1h b{font-weight:850}.r1s{font-size:16px;line-height:1.4;margin-top:4px;min-height:1.4em}
+.r1g{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer}.r1c{position:relative;height:168px}.r1c svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.r1c circle{fill:var(--c);stroke:var(--ink);stroke-width:1.5}.r1c circle.on{fill:var(--ink)}
+.r1p{position:absolute;left:-28px;top:-17px;width:56px;height:34px;display:grid;place-items:center;font-size:16px;font-weight:800;cursor:grab;touch-action:pan-y;will-change:transform}.r1p::before{content:"";position:absolute;inset:-6px -5px}.r1p.a{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}.r1p.z{background:var(--ink);color:#fff}.r1p.dr{cursor:grabbing}
+.r1k{display:grid;grid-template-columns:repeat(var(--m),minmax(0,1fr));border-top:1px solid #14264f55;padding-top:7px;text-align:center;font-size:15px;line-height:1.3;letter-spacing:-.03em}.r1k span{white-space:nowrap}.r1k small{display:block;font-size:14px;font-variant-numeric:tabular-nums}.r1k .on{font-weight:800}
+.r1v{margin-top:12px}.r1v>div:first-child{display:flex;flex-wrap:wrap;gap:8px}.r1v .rvp{min-height:46px}.r1v .rvq{margin-top:10px;max-width:44em}.r1v q{font-size:17px;line-height:1.45}
+/* 과정은 몇 개든 옆으로 한 줄이라 높이가 늘지 않는다 */
+.r1l{display:flex;gap:8px;margin:10px calc(var(--g)*-1) 0;padding:0 var(--g);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding:0 var(--g);scrollbar-width:none}.r1l::-webkit-scrollbar{display:none}
+.r1l li{flex:0 0 78vw;scroll-snap-align:start;display:flex;flex-direction:column;padding:14px 16px 16px;background:color-mix(in srgb,var(--c) 36%,#fff);transition:opacity .24s var(--out),transform .24s var(--out);transition-delay:calc(var(--d,0)*40ms)}.r1l li:only-child{flex:1}@starting-style{.r1l li{opacity:0;transform:translateX(16px)}}
+.r1l li>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}.r1l h3{font-size:clamp(21px,1.7vw,26px);letter-spacing:-.04em;line-height:1.25;white-space:nowrap}.r1l h3+span{font-size:15px;white-space:nowrap}.r1l p{line-height:1.45}.r1l .rvc{margin-top:auto;padding-top:12px}
+.r1o{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.r1o button{min-height:58px;font-size:18px;font-weight:600;background:#ffffff8c}.r1o button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:800}.r1o+div{padding-top:22px}.r1o+div h3{font-size:clamp(28px,4vw,56px);letter-spacing:-.05em;line-height:1.15}
+@media(min-width:861px){.r1c{height:220px;margin-top:-44px}.r1l{gap:12px;scroll-snap-type:none}.r1l li{flex:1 0 316px;max-width:560px}}
+@media(prefers-reduced-motion:reduce){.r1l li{transition:opacity .15s!important;transition-delay:0s!important;transform:none!important}}
+</style>
 <style>
 @font-face{font-family:LJ;font-weight:100 900;font-display:swap;src:url(v/j.woff2) format("woff2")}@font-face{font-family:LC;font-weight:100 900;font-display:swap;src:url(v/c.woff2) format("woff2")}
 /* 말소리 레벨 (영어회화, 일본어, 중국어) */
@@ -144,7 +171,7 @@ body.not .tg{display:none}.tr{display:flex;gap:16px;align-items:center;margin:4p
 <section class="sec" id="subject"><details class="tg"><summary>기술 2</summary><div><b>화면이 이어지며 열리는 전환</b>과목 이름이 그대로 커지면서 시간표 화면이 됩니다. 앱처럼 끊기지 않습니다.<em>휴대폰: 최신 크롬, 사파리에서 됩니다. 오래된 휴대폰에서는 효과 없이 바로 열립니다.</em></div></details><h2>무엇을 배우세요?</h2><div class="sj" id="sj"></div></section>
 <section class="sec nw" id="news" aria-label="공지사항과 수강후기"><div class="nl" id="nl"><h3>공지사항</h3><p class="dl2" id="dl2"></p><ul></ul><a class="al" href="board/?t=notice">공지사항 모두 보기</a></div>
 <div class="rv"><h3>수강후기</h3><div class="tf" id="rf" role="group" aria-label="후기 과목"></div><ul id="rl"></ul><button class="more" type="button" id="rm"></button><p class="mo"><a class="b" href="board/?t=review">후기 1,988개 모두 보기</a></p><p class="note">수강생이 수원역 이지어학원 홈페이지에 남긴 후기를 줄였습니다. 후기를 쓴 때의 강사와 반 이름은 지금과 다를 수 있고, 점수는 개인마다 다릅니다.</p></div></section>
-<section class="sec" id="road"><details class="tg"><summary>기술 9</summary><div><b>귀로 듣는 레벨</b>영어회화, 일본어, 중국어는 같은 질문에 레벨마다 어떻게 답하는지 들려줍니다. 다른 과목은 계단을 누르면 그 레벨의 설명과 반이 나옵니다. 토익과 토스·오픽은 목표까지 오르는 곡선에 보통 수업하는 기간을 함께 보여 줍니다.<em>휴대폰: 모두 됩니다.</em></div></details><h2>지금 레벨에서<br>목표까지</h2><div class="tf gf" id="rk" role="group" aria-label="로드맵 과목"></div><div id="r0"></div></section>
+<section class="sec" id="road"><details class="tg"><summary>기술 9</summary><div><b>지금과 목표 잇기</b>지금 레벨과 목표를 손가락으로 끌면 그 사이에 듣는 과정과 반이 나옵니다. 영어회화, 일본어, 중국어는 두 레벨의 말하기를 들어 보고 비교할 수 있습니다.<em>휴대폰: 모두 됩니다.</em></div></details><h2>지금 레벨에서 목표까지</h2><div class="tf gf" style="position:relative" id="rk" role="group" aria-label="로드맵 과목"></div><div id="r0"></div></section>
 <section class="dir" id="direct" aria-label="다이렉트 수업"><div class="stk"><img class="room" id="room" src="@@ROOM@@" width="1200" height="675" alt="대형 화면과 카메라가 있는 다이렉트 강의실"><video class="vid" id="vid" muted loop playsinline preload="metadata"></video><div class="mp" id="mp" aria-hidden="true"><svg></svg></div>
 <details class="tg"><summary>기술 3</summary><div><b>영상 하나가 모든 지점으로</b>내려 읽으면 수업 영상이 강의실 TV로 들어가고, 이어서 모든 지점의 화면에 같은 장면이 켜집니다. 과목을 누르면 강사가 있는 지점이 바뀝니다.<em>휴대폰: 모두 됩니다.</em></div></details><button class="snd" id="snd" type="button">소리 켜기</button><div class="vs" id="vs" role="group" aria-label="수업 영상 고르기"></div>
 <div class="cap" id="cap"><p class="on"></p><p></p><p>묻고, 바로 답을 듣습니다<small>녹화 인강이 아닙니다. 강의실 마이크로 강사에게 질문합니다.</small></p><p class="last">모든 지점이 <br>이어집니다<small id="cw"></small><a class="b" data-dir href="direct/">다이렉트 수업 자세히 보기</a></p></div></div></section>
@@ -419,7 +446,7 @@ function road(el,k,at,lo){const s=SUBJ.find(x=>x.k===k),L=RD[k],m=L.length,X=EX[
  bs.forEach((b,i)=>b.onclick=()=>show(i));show(at)}
 let rk='toeic';const rks=$('rk');rks.innerHTML=SUBJ.map(s=>`<button type="button" style="--c:${s.c};--t:${s.t}">${s.n}</button>`).join('');
 const grow=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>$('r0').querySelector('.st')?.classList.remove('lo')));
-function road0(lo){$$('button',rks).forEach((b,i)=>b.setAttribute('aria-pressed',SUBJ[i].k===rk));if(window.ROADV&&ROADV(rk))return;road($('r0'),rk,0,lo)}
+function road0(lo){$$('button',rks).forEach((b,i)=>b.setAttribute('aria-pressed',SUBJ[i].k===rk));ROAD(rk)}
 $$('button',rks).forEach((b,i)=>b.onclick=()=>{rk=SUBJ[i].k;road0(1);grow()});
 const seen=(e,f)=>new IntersectionObserver((x,o)=>{if(x[0].isIntersecting){o.disconnect();f()}},{threshold:.25}).observe(e);
 
@@ -506,15 +533,67 @@ let roadUp=RM;function branch(){base();const b=B[cur],T={n:b.n,nn:b.n+' 상담 �
  $('sj').querySelector('[data-s]').textContent=`1월 ${cur==='snu'?4:2}일부터`;$('ph').src=IMG[b.ph];$('ph').alt=b.alt;mark();$$('[data-dir]').forEach(e=>e.href='direct/?b='+cur);
  setV(b.v);document.title=`이지어학원 ${b.n} · 26년형 홈페이지 시안`;teach();road0(roadUp?0:1);bst();$('nl').hidden=cur!=='suwon';$('dl2').textContent=Date.now()<Date.parse('2026-12-30T00:00+09:00')?'1월 등록은 12월 29일(화)까지':'';$('dl1').textContent=cur==='suwon'&&Date.now()<Date.parse('2026-12-30T00:00+09:00')?'1월 등록은 12월 29일(화)까지입니다':'1월반 개강일';}
 function mark(){$$('#brs button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.k===(ob||cur)));$('ph').hidden=!!ob;$('ph').style.objectPosition=cur==='suwon'?'50% 0':'';document.querySelector('.biz').textContent=ob?'이지어학원 '+BO[ob].n:B[cur].biz}
-function pickB(k){vt(()=>{ob=BO[k]?k:'';if(ob){base(BO[k],'#branch .bs0');mark();bst()}else{cur=k;branch()}});if(!ob)history.replaceState(null,'','?b='+k+(RQ?'&road='+new URLSearchParams(location.search).get('road'):''))}$$('#brs button').forEach(b=>b.onclick=()=>pickB(b.dataset.k));
+function pickB(k){vt(()=>{ob=BO[k]?k:'';if(ob){base(BO[k],'#branch .bs0');mark();bst()}else{cur=k;branch()}});if(!ob)history.replaceState(null,'','?b='+k)}$$('#brs button').forEach(b=>b.onclick=()=>pickB(b.dataset.k));
 
 $('tgb').onclick=()=>{const o=document.body.classList.toggle('not');$('tgb').textContent=o?'기술 이름표 켜기':'기술 이름표 끄기';$('tgb').setAttribute('aria-pressed',!o)};
 $$('.tg').forEach(d=>d.addEventListener('toggle',()=>d.open&&$$('.tg').forEach(x=>x!==d&&(x.open=false))));
 function onScroll(){if(!hov&&!RM){const m=innerHeight*.45;sb.forEach(b=>{const r=b.getBoundingClientRect();b.classList.toggle('on',r.top<m&&r.bottom>=m)})}scene();quick()}
 let sy=-1;function loop(t){heroTick(t);flow(t);if(scrollY!==sy){sy=scrollY;onScroll()}requestAnimationFrame(loop)}
 const fit=()=>{build();onScroll()};let iw=0;addEventListener('resize',()=>{if(innerWidth!==iw||matchMedia('(hover:hover)').matches){iw=innerWidth;fit()}else onScroll()});
-/* 로드맵 코너 비교 샘플: 주소에 road가 있을 때만 road/ 폴더의 방식을 불러온다. 정해지면 지운다 */
-const RQ=new URLSearchParams(location.search).has('road');if(RQ){window.RW={$,$$,RM,SUBJ,RD,CT,VO,EX,TR,P1,B,go,openS,hush,au,redraw:()=>road0(0),get cur(){return cur}};const l=document.createElement('link'),j=document.createElement('script');l.rel='stylesheet';l.href='road/v.css';l.onload=()=>document.body.append(j);j.src='road/v.js';document.head.append(l)}
+/* 기술 9 지금 레벨에서 목표까지: 지금과 목표를 끌어서 잇는다 */
+const ROAD=(()=>{const box=$('r0');const cl=(x,a,b)=>Math.min(b,Math.max(a,x)),LG={e:'en',j:'ja',c:'zh'};let k='toeic',s,L,m,stop=()=>{};
+/* 한 레벨의 내용 */
+const per=i=>CT[k]?(CT[k][i]?`보통 ${CT[k][i]} 수업`:''):L[i][3];
+const goal=i=>CT[k]?L[i][3]:'';
+const exam=i=>{const x=(EX[k]||[]).filter(e=>e[1][i]).map(e=>`${e[0]} ${e[1][i]} (${e[2][i]})`);return x.length?`<p class="rve">마친 뒤 준비할 시험: ${x.join(', ')}</p>`:''};
+const cls=i=>{if(P1(k))return'';const R=k==='toeic'?B[cur].toeic.map(r=>r[2]):s.r.filter(r=>!r[7]||r[7]===cur).map(r=>r[2]),C=(k==='toeic'?TR[cur][i]:L[i][4]||[]).filter(n=>R.includes(n));
+ return`<div class="rvc">${C.length?C.map(n=>`<button type="button" data-c="${i}">${n}</button>`).join(''):'<p>1:1로 배우거나, 상담에서 맞는 반을 안내해 드립니다.</p>'}</div>`};
+const btn=(i,t)=>VO[k]?`<button type="button" class="rvp" data-v="${i}"><i></i><span>${t}</span><u></u></button>`:'';
+const say=i=>`<q lang="${LG[VO[k][0][0][0]]}">${VO[k][i][1]}</q><p>${VO[k][i][2]}</p>`;
+const note=()=>VO[k]?'<p class="rvn">모두 "주말에 뭐 했어요?"라는 같은 질문에 대한 답입니다. AI로 만든 예시 음성이며, 실제 수강생의 녹음이 아닙니다.</p>':'';
+/* 듣기: 단추 아래 선이 재생한 만큼 찬다 */
+function play(b){if(au._el===b)return hush();hush();au.src=`v/${VO[k][+b.dataset.v][0]}.mp3`;au._el=b;const u=b.querySelector('u');
+ b._w=()=>{const on=au._el===b;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);u.style.transform=`scaleX(${on?au.currentTime/(au.duration||99):0})`};
+ const tick=()=>{b._w();if(au._el===b)requestAnimationFrame(tick)};b._w();au.play().then(tick).catch(()=>{if(au._el===b)hush()})}
+box.addEventListener('click',e=>{const p=e.target.closest('.rvp'),c=e.target.closest('[data-c]');
+ if(p)play(p);
+ else if(c){const i=+c.dataset.c,n=c.textContent;openS(SUBJ.indexOf(s)).finished.then(()=>go(n,k==='toeic'?i:undefined))}});
+
+/* '지금'과 '목표'를 손가락으로 끈다. 놓으면 가까운 레벨에 붙고, 붙는 중에도 다시 잡을 수 있다 */
+const mem={};
+function v1(){if(P1(k)){box.innerHTML=`<div class="r1"><div class="r1o" role="group" aria-label="${s.n} 배우는 방법">${L.map(r=>`<button type="button">${r[0]}</button>`).join('')}</div><div aria-live="polite"></div></div>`;const bs=$$('.r1o button',box),d=box.querySelector('[aria-live]'),show=i=>{bs.forEach((b,x)=>b.setAttribute('aria-pressed',x===i));d.innerHTML=`<h3>${L[i][1]}</h3><p style="margin-top:8px;max-width:32em">${L[i][2]}</p><p style="margin-top:12px"><b>${L[i][3]}</b></p>`};bs.forEach((b,i)=>b.onclick=()=>show(i));show(0);return}
+ const M=mem[k]=mem[k]||(k==='toeic'?[1,2]:[0,1]);
+ box.innerHTML=`<div class="r1"><p class="r1h" aria-live="polite"></p><p class="r1s"></p><div class="r1g"><div class="r1c"><svg aria-hidden="true"><path fill="none" stroke="var(--ink)" stroke-opacity=".45" stroke-width="1.5"/><path fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round"/>${L.map(()=>'<circle r="5.5"/>').join('')}</svg><button type="button" class="r1p a" role="slider" aria-label="지금 레벨">지금</button><button type="button" class="r1p z" role="slider" aria-label="목표 레벨">목표</button></div><div class="r1k" style="--m:${m}" aria-hidden="true">${L.map((r,i)=>`<span>${r[0]}${goal(i)?`<small>${goal(i).replace(', ','<br>')}</small>`:''}</span>`).join('')}</div></div>${VO[k]?`<div class="r1v"><div>${btn(M[0],'')}${btn(M[1],'')}</div><div class="rvq"></div></div>`:''}</div><ol class="r1l" tabindex="0" aria-label="듣는 과정"></ol>${note()}`;
+ const g=box.querySelector('.r1g'),c=box.querySelector('.r1c'),[p0,p1]=c.querySelectorAll('path'),cs=[...c.querySelectorAll('circle')],ks=[...box.querySelector('.r1k').children],ol=box.querySelector('ol'),hd=box.querySelector('.r1h'),sb=box.querySelector('.r1s'),vb=$$('.rvp',box),q=box.querySelector('.rvq');
+ const A={e:c.querySelector('.a'),u:M[0],v:0,t:M[0],y:25},Z={e:c.querySelector('.z'),u:M[1],v:0,t:M[1],y:-25};let W=0,H=0,raf=0,last=0,damp=30,sel=1,ra=-1,rz=-1,intro=false,alive=true;
+ const X=u=>W*(u+.5)/m,Y=u=>44+(1-Math.pow(cl((u+.5)/m,0,1),1.9))*(H-88),P=(a,z)=>{let d='';for(let j=0;j<=40;j++){const u=a+(z-a)*j/40;d+=(j?'L':'M')+X(u).toFixed(1)+' '+Y(u).toFixed(1)}return d};
+ const draw=()=>{p1.setAttribute('d',P(A.u,Math.max(A.u,Z.u)));for(const h of[A,Z])h.e.style.transform=`translate(${cl(X(h.u),29,W-29).toFixed(1)}px,${(Y(h.u)+h.y).toFixed(1)}px)`;head()};
+ const fit=()=>{W=c.clientWidth;H=c.clientHeight;if(!W)return;p0.setAttribute('d',P(-.5,m-.5));cs.forEach((o,i)=>{o.setAttribute('cx',X(i));o.setAttribute('cy',Y(i))});draw()};
+ /* 끄는 동안에는 제목만 바뀌고, 놓으면 아래 과정 목록이 바뀐다 */
+ const head=()=>{const a=intro?A.t:cl(Math.round(A.u),0,m-1),z=intro?Z.t:Math.max(a,cl(Math.round(Z.u),0,m-1));if(a===ra&&z===rz)return;ra=a;rz=z;hd.innerHTML=a===z?`<b>${L[z][0]}</b> 과정 하나`:`<b>${L[a][0]}</b>에서 <b>${L[z][0]}</b>까지`;
+  const o=L.map((_,i)=>per(i)).slice(a,z+1);sb.textContent=(a===z?'':`과정 ${z-a+1}개를 차례로. `)+(o[0]&&o.every(x=>x===o[0])?(a===z?'':'과정마다 ')+o[0]:'');
+  [...cs].forEach((e,i)=>e.classList.toggle('on',i>=a&&i<=z));ks.forEach((e,i)=>e.classList.toggle('on',i===a||i===z))};
+ const commit=()=>{const a=A.t,z=Z.t;M[0]=a;M[1]=z;[[A,0,z],[Z,a,m-1]].forEach(([h,lo,hi])=>{h.e.setAttribute('aria-valuemin',lo+1);h.e.setAttribute('aria-valuemax',hi+1);h.e.setAttribute('aria-valuenow',h.t+1);h.e.setAttribute('aria-valuetext',L[h.t][0])});
+  const old=new Map([...ol.children].map(e=>[+e.dataset.i,e]));let d=0;for(const[i,e]of old)if(i<a||i>z)e.remove();
+  ol.scrollLeft=0;for(let i=a;i<=z;i++)if(!old.has(i)){const e=document.createElement('li');e.dataset.i=i;e.style.setProperty('--d',d++);e.innerHTML=`<div><h3>${L[i][0]} 과정</h3><span>${per(i)}</span></div><p>${L[i][2]}</p>${exam(i)}${cls(i)}`;ol.insertBefore(e,[...ol.children].find(x=>+x.dataset.i>i)||null)}
+  if(vb.length){if(vb.some(b=>b===au._el&&+b.dataset.v!==[a,z][vb.indexOf(b)]))hush();vb.forEach((b,x)=>{b.dataset.v=[a,z][x];b.querySelector('span').textContent=`${['지금','목표'][x]} ${L[[a,z][x]][0]}`;b.hidden=!x&&a===z});q.innerHTML=say([a,z][sel])}};
+ const step=t=>{if(!alive)return;const dt=Math.min(.032,(t-last)/1000||.016);last=t;let mv=false;for(const h of[A,Z]){if(h.d){mv=true;continue}for(let n=0;n<4;n++){h.v+=(260*(h.t-h.u)-damp*h.v)*dt/4;h.u+=h.v*dt/4}if(Math.abs(h.t-h.u)<.002&&Math.abs(h.v)<.01){h.u=h.t;h.v=0}else mv=true}draw();raf=mv?requestAnimationFrame(step):0;if(!mv)intro=false};
+ const run=()=>{if(RM){for(const h of[A,Z])if(!h.d){h.u=h.t;h.v=0}draw()}else if(!raf){last=performance.now();raf=requestAnimationFrame(step)}};
+ const at=e=>(e.clientX-c.getBoundingClientRect().left)/W*m-.5;let D=null;
+ g.onpointerdown=e=>{if(e.button||D)return;intro=false;const u=at(e),hit=e.target.closest('.r1p'),h=hit?(hit===A.e?A:Z):u<=A.u?A:u>=Z.u?Z:Math.abs(u-A.u)<Math.abs(u-Z.u)?A:Z;D={h,hit,id:e.pointerId,x:e.clientX,o:h.u-u,mv:false,lu:h.u,lt:e.timeStamp,v:0}};
+ g.onpointermove=e=>{if(!D||e.pointerId!==D.id)return;const h=D.h;if(!D.mv){if(Math.abs(e.clientX-D.x)<6)return;D.mv=true;D.o=h.u-at(e);D.lu=h.u;D.lt=e.timeStamp;h.d=true;h.e.classList.add('dr');g.setPointerCapture(e.pointerId)}
+  const lo=h===A?0:A.t,hi=h===A?Z.t:m-1,r=at(e)+D.o;h.u=r<lo?lo+(r-lo)*.2:r>hi?hi+(r-hi)*.2:r;const dt=(e.timeStamp-D.lt)/1000;if(dt>.004){D.v=.6*D.v+.4*(h.u-D.lu)/dt;D.lu=h.u;D.lt=e.timeStamp}draw()};
+ const end=e=>{if(!D||e.pointerId!==D.id)return;const{h,mv,hit}=D,v=e.timeStamp-D.lt>80?0:D.v,lo=h===A?0:A.t,hi=h===A?Z.t:m-1;D=null;h.d=false;h.e.classList.remove('dr');
+  if(mv){damp=24;h.v=cl(v,-12,12);h.t=cl(Math.round(h.u+(e.type==='pointerup'?v*.1:0)),lo,hi)}else if(e.type==='pointerup'&&!hit){damp=32;h.t=cl(Math.round(at(e)),lo,hi)}else return;
+  sel=h===A&&A.t!==Z.t?0:1;commit();run()};
+ g.onpointerup=end;g.onpointercancel=end;
+ for(const h of[A,Z])h.e.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key],lo=h===A?0:A.t,hi=h===A?Z.t:m-1,n=e.key==='Home'?lo:e.key==='End'?hi:d?cl(h.t+d,lo,hi):null;if(n===null)return;e.preventDefault();h.t=h.u=n;h.v=0;sel=h===A&&A.t!==Z.t?0:1;commit();draw()};
+ vb.forEach((b,x)=>b.addEventListener('click',()=>{sel=x;q.innerHTML=say([A.t,Z.t][x])}));
+ const ro=new ResizeObserver(fit);ro.observe(c);fit();commit();
+ /* 처음 보일 때 한 번, 지금에서 목표까지 길이 이어진다 */
+ let io;if(!RM&&!v1.seen){intro=true;Z.u=A.u;draw();io=new IntersectionObserver(x=>{if(x[0].isIntersecting){io.disconnect();v1.seen=1;damp=32;run()}},{threshold:.5});io.observe(c)}
+ stop=()=>{alive=false;ro.disconnect();io?.disconnect()}}
+return kk=>{stop();stop=()=>{};hush();k=kk;s=SUBJ.find(x=>x.k===k);L=RD[k];m=L.length;const r=$('rk'),on=r.querySelector('[aria-pressed=true]');if(on)r.scrollTo({left:on.offsetLeft-(r.clientWidth-on.offsetWidth)/2,behavior:RM?'auto':'smooth'});box.style.setProperty('--c',s.c);box.style.setProperty('--t',s.t);v1()}})();
 branch();{const k=new URLSearchParams(location.search).get('s'),i=SUBJ.findIndex(s=>s.k===k);if(i>-1){history.replaceState(null,'','?b='+cur);setTimeout(()=>openS(i),60)}}seen($('r0'),()=>{roadUp=true;grow()});label();fit();Promise.all(['Pretendard','HJ','HC'].map((f,i)=>document.fonts.load(`800 40px ${f}`,['말','言','说'][i]))).then(fit);requestAnimationFrame(loop);
 }
 </script></body></html>
