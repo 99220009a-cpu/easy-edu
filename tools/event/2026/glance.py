@@ -1,7 +1,8 @@
-"""한눈에 보기 샘플: 26년형 메인(public/preview/2026/index.html)의 첫 화면만 과목별 시간표와 메뉴 모음으로 바꿔 glance/(한눈에 보기)와 mix/(큰 글자를 작게 줄여 위에 둔 섞은 안)를 만든다.
+"""한눈에 보기 샘플: 26년형 메인(public/preview/2026/index.html)의 첫 화면만 과목별 시간표와 메뉴 모음으로 바꿔 glance/(한눈에 보기)와 mix/(큰 글자를 작게 줄여 위에 둔 섞은 안), tabs/(과목별, 모양은 glance_tabs.py)를 만든다.
 메인은 고치지 않는다. 메인이 바뀌면 다시 실행한다: python3 tools/event/2026/glance.py (글꼴까지 저절로 갱신)"""
 import re, subprocess, sys
 from pathlib import Path
+import glance_tabs as T
 
 R = Path(__file__).resolve().parents[3]
 SRC = (R / 'public/preview/2026/index.html').read_text(encoding='utf-8')
@@ -60,9 +61,14 @@ $$('.gt [data-i]').forEach(b=>b.onclick=()=>{const z=b.dataset.z;openS(+b.datase
 fetch('../board/notice.json').then(r=>r.json()).then(A=>$('gn').innerHTML=A.slice(0,2).map(a=>`<a href="../board/?t=notice&id=${a.id}"><span>${a.title}</span><time>${a.date.replace(/^\\d+\\.0?(\\d+)\\.0?(\\d+)$/,'$1월 $2일')}</time></a>`).join('')).catch(()=>{})}
 '''
 
-def make(mix):
+TABLE = '''<div class="gt"><table aria-label="과목과 시간대로 고르기"><thead><tr><th scope="col">시작 시간</th><th scope="col">오전</th><th scope="col">오후</th><th scope="col">저녁</th><th scope="col">토요일</th></tr></thead><tbody id="gtb"></tbody></table><div class="g1b" id="g1b"></div></div>'''
+
+
+def make(kind):
     global s
     s = SRC
+    mix, tabs = kind == 'mix', kind == 'tabs'
+    body = T.BODY if tabs else TABLE
     # 첫 화면 바꾸기. 큰 글자용 요소는 메인의 스크립트가 찾으므로 숨겨서 남긴다
     a, b = s.index('<header class="hero" id="top">'), s.index('</header>') + len('</header>')
     old = s[a:b]
@@ -70,11 +76,11 @@ def make(mix):
     big = '<i class="wipe" id="wipe"></i><p class="word" id="word" role="img" aria-label="점수를 올려요"></p><h1 data-b="h"></h1>' if mix else ''
     rest = '' if mix else '<i id="wipe"></i><p id="word"></p>'
     new = f'''<header class="gh" id="top">{top}{big}<a class="gs" href="#dl1"><b>1월 개강</b>토요반 2일, 월수반 4일, 화목반 5일</a>
-<div class="gt"><table aria-label="과목과 시간대로 고르기"><thead><tr><th scope="col">시작 시간</th><th scope="col">오전</th><th scope="col">오후</th><th scope="col">저녁</th><th scope="col">토요일</th></tr></thead><tbody id="gtb"></tbody></table><div class="g1b" id="g1b"></div></div>
+{body}
 <nav class="gm" aria-label="전체 메뉴">{menu}</nav><div class="gn" id="gn"></div>
 <div hidden>{rest}<span id="hm"></span><div id="lgs"></div><button id="tgb"></button></div></header>'''
     s = s[:a] + new + s[b:]
-    one('</head><body>', CSS + (MIX if mix else '') + '</head><body class="not">')
+    one('</head><body>', CSS + (MIX if mix else T.CSS if tabs else '') + '</head><body class="not">')
     one('<div class="nl fee">', '<div class="nl fee" id="fee0">')
     s = s.replace('href="#fee"', 'href="#fee0"')
     one('<div class="pl">', '<div class="pl" id="pl">')
@@ -83,16 +89,16 @@ def make(mix):
         one('function heroTick(t){', 'function heroTick(t){return;')
 
     i = s.index('branch();{const k=new URLSearchParams')
-    s = s[:i] + JS.lstrip() + s[i:]
+    s = s[:i] + (T.JS + JS[JS.index("fetch('../board"):] if tabs else JS).lstrip() + s[i:]
 
     # 한 단계 아래 폴더라서 주소 앞에 ../ 를 붙인다
     s = re.sub(r'''(["'(])((?:v|board|direct)/(?=[a-z?"'$]))''', r'\1../\2', s)
     s = s.replace('au.src=`v/', 'au.src=`../v/')
-    out = R / 'public/preview/2026' / ('mix' if mix else 'glance') / 'index.html'
+    out = R / 'public/preview/2026' / kind / 'index.html'
     out.parent.mkdir(exist_ok=True)
     out.write_text(s, encoding='utf-8')
     subprocess.run([sys.executable, R / 'tools/event/fontsub.py', out], check=True)
 
 
-make(False)
-make(True)
+for k in ('glance', 'mix', 'tabs'):
+    make(k)
