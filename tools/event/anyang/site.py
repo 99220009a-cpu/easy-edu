@@ -45,18 +45,15 @@ sub(x, x + "['a','12:00~13:50','900+ 대비반','700~800점대','월수금 또�
 # 이름: [과목 번호, 지점, 소개 한 줄, 과목 표시]. 지금 수업하는지 확인되기 전이라 과목별 시간표의 강사 칸에는 넣지 않는다.
 TEA = {
     '이중석': [0, 'anyang', '전 안양 민병철어학원', '왕기초 토익'],
-    'Jenny': [2, 'anyang', '전 안양 민병철어학원', '초급 영어회화'],
-    'Hazle': [2, 'anyang', '전 DYB 최선어학원 전임', '기초 영어회화'],
     'Kate': [2, 'anyang', '기업체 출강, 국제 세미나 통역', '중급 영어회화'],
-    'Yuri': [2, 'anyang', '호주 시드니대학교 석사', '중급 영어회화'],
     '킨조 키요미': [3, 'anyang', '오키나와국제대학 졸업', '중·고급 일본어회화'],
     '이은영': [3, 'anyang', 'JLPT N1, 나리타공항 근무 경력', '일본어 입문'],
     '하홍금': [4, 'anyang', '삼성전자·삼성SDI 중국어 출강', '고급 중국어회화'],
 }
 sub("},TS=['토익',", ',' + js(TEA)[1:-1] + "},TS=['토익',")
-sub("const L=[...B[cur].t,'최경미','신지은','Ryan 원장','최우연','윤은정'];", "const L=['조영주','이중석','Jenny','Hazle','Kate','Yuri','최우연','킨조 키요미','이은영','하홍금','최경미','신지은','Ryan 원장','윤은정'];")
+sub("const L=[...B[cur].t,'최경미','신지은','Ryan 원장','최우연','윤은정'];", "const L=['조영주','이중석','Kate','최우연','킨조 키요미','이은영','하홍금','최경미','신지은','Ryan 원장','윤은정'];")
 sub("n==='최경미'?'토익, 토익스피킹':TS[t[0]]}", "n==='최경미'?'토익·토스':t[3]||TS[t[0]]}")
-sub('#road>h2{padding-right:0}', '@media(min-width:861px){.tea{flex-wrap:wrap;height:auto}.tea button{flex:1 1 13%;height:min(48vh,380px)}.tea button.on{flex-grow:4}.tea .nm{padding:14px}.tea .nm b{font-size:21px}}@media(min-width:861px) and (max-width:1300px){.tea button{flex-basis:18%}}.tea img{height:calc(100% - 74px)}#road>h2{padding-right:0}')
+sub('#road>h2{padding-right:0}', '@media(min-width:861px){.tea{flex-wrap:wrap;height:auto}.tea button{flex:1 1 15%;height:min(48vh,380px)}.tea button.on{flex-grow:4}.tea .nm{padding:14px}.tea .nm b{font-size:21px}}@media(min-width:861px) and (max-width:1300px){.tea button{flex-basis:22%}}.tea img{height:calc(100% - 74px)}#road>h2{padding-right:0}')
 
 # ---------- 영어회화: 기존 홈페이지 정규시간표의 STEP 반을 1~4명 소수반에 함께 싣는다(2026-12-29 대표 요청) ----------
 STEP = [('STEP Basic 왕기초', '필수 문법과 회화, 1~4명'), ('STEP 1 초급회화', '짧은 문장 완성, 1~4명'), ('STEP 2 중급회화', '긴 문장으로 대화, 1~4명'), ('중고급회화', '주제 토론, 1~4명')]
@@ -81,13 +78,10 @@ DE = {
 }
 sub("\nall:{'토익스피킹 정규반'", "\nall:{" + js(DE)[1:-1] + ",'토익스피킹 정규반'")
 TBE = {
-    'Hazle': ['기초 영어회화를 가르칩니다.', ['현 안양이지어학원 강사', '전 안양 민병철어학원 강사', '2012~2017년 DYB 최선어학원 분당·평촌 중·고등부 전임']],
-    'Jenny': ['초급 영어회화를 가르칩니다.', ['현 안양이지어학원 강사', '전 안양 민병철어학원 강사', 'SJK English School 토익·토플 강의', '프뢰벨 교육원 영어교재 제작, 교사 교육']],
     'Kate': ['중급 영어회화를 가르칩니다.', ['현 안양이지어학원 강사', '전 안양 민병철어학원 강사', 'Shafston International College', '기업체 출강, 임원 수업', '성형외과 의사협회 국제 세미나 통역']],
-    'Yuri': ['중급 영어회화를 가르칩니다.', ['시드니대학교 디자인과학 석사', '전 카타르항공 승무원', '전 수원시청 외국 공무원 통역', '전 대림대학교 방학 영어 강의']],
 }
 sub('const TB={', 'const TB={' + js(TBE)[1:-1] + ',')
-sub("eng:['Ryan 원장']", "eng:['Hazle','Jenny','Kate','Yuri','Ryan 원장']")
+sub("eng:['Ryan 원장']", "eng:['Kate','Ryan 원장']")
 
 # ---------- 일본어: 같은 방법으로 기존 정규시간표의 회화 4단계와 JLPT N3·N2 대비반을 싣는다(2026-12-29 대표 요청) ----------
 J = ['일본어회화 1단계 입문', '일본어회화 2단계 초급', '일본어회화 3단계 초중급', '일본어회화 4단계 중급']
