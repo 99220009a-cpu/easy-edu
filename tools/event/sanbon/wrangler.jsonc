@@ -3,6 +3,12 @@
   // Cloudflare의 easy-edu Worker와는 별개. 저장소 루트의 wrangler.jsonc와 상관없다.
   "name": "sb-easy",
   "compatibility_date": "2026-12-01",
+  // 산본 도메인 세 개를 이 Worker에 연결한다.
+  "routes": [
+    { "pattern": "sb-easy.co.kr", "custom_domain": true },
+    { "pattern": "www.sb-easy.co.kr", "custom_domain": true },
+    { "pattern": "m.sb-easy.co.kr", "custom_domain": true }
+  ],
   "assets": {
     "directory": "../../../public/preview/sanbon"
   }
