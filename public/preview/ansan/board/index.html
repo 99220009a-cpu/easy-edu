@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<!-- 구글 애널리틱스 조회수 집계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WYCLNMKR4Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WYCLNMKR4Q');</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>공지사항·수강후기 | 안산이지어학원</title>
+<!-- 자료는 같은 폴더의 notice.json(공지), review.json(후기 목록), r/(후기 본문). tools/event/ansan/board.py가 만든다 -->
+<style>@font-face{font-family:Pretendard;font-weight:100 900;font-display:swap;src:url(b.woff2) format("woff2")}
+:root{color-scheme:light;--ink:#14264f;--soft:#4a5878;--line:#d5e4f2;--blue:#b3dcff;--bt:#0b4fc2;--g:clamp(18px,4vw,64px)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html{-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;background:#fff;color:var(--ink);font:400 17px/1.6 Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,p,ul{margin:0}ul{list-style:none;padding:0}a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}:focus-visible{outline:3px solid var(--bt);outline-offset:2px}.tn{font-variant-numeric:tabular-nums}
+.dh{position:sticky;top:0;z-index:2;background:var(--blue);color:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:12px var(--g);font-weight:700}.dh a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;background:var(--ink);color:var(--blue);text-decoration:none}.dh a:focus-visible{outline-color:var(--ink)}
+main{flex:1;width:100%;max-width:1000px;margin:0 auto;padding:26px var(--g) 64px}
+.tabs{display:flex;gap:26px;border-bottom:3px solid var(--ink)}.tabs button{font-size:clamp(24px,3.4vw,38px);font-weight:500;letter-spacing:-.04em;line-height:1.2;min-height:60px;color:var(--soft)}.tabs button[aria-selected=true]{font-weight:850;color:var(--ink)}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}.f button{min-height:44px;padding:0 14px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}.f button[aria-pressed=true]{background:var(--ink);color:#fff}
+.q{display:flex;align-items:center;gap:12px;margin-top:10px}.q input{flex:1;max-width:360px;min-height:48px;border:1px solid var(--ink);padding:0 14px;border-radius:0;background:#fff}.q output{color:var(--soft);white-space:nowrap}
+.l a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}.l b{display:block;font-weight:700;line-height:1.4}.l span{display:block;font-size:15px;color:var(--soft)}.l p{line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+@media(hover:hover){.l a:hover b{color:var(--bt)}}
+.more{width:100%;min-height:54px;font-weight:700;border-bottom:1px solid var(--ink)}
+article h1{font-size:clamp(26px,3.6vw,42px);letter-spacing:-.04em;line-height:1.22;text-wrap:balance}article>span{display:block;color:var(--soft);margin:8px 0 20px;padding-bottom:16px;border-bottom:3px solid var(--ink)}article p{white-space:pre-line;max-width:38em}article img{display:block;width:100%;max-width:640px;height:auto;margin-bottom:20px}
+.pn{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}.b{display:inline-flex;align-items:center;min-height:52px;padding:0 20px;font-weight:700;text-decoration:none;background:var(--ink);color:#fff}.b.o{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.b.k{background:#ffe63d;color:#191600}
+.n{font-size:15px;color:var(--soft);margin-top:22px}footer{background:#d8f8e8;color:var(--ink);padding:30px var(--g) calc(34px + env(safe-area-inset-bottom))}footer div{max-width:1000px;margin:auto}footer b{display:block;font-size:34px;font-weight:850;letter-spacing:-.04em;line-height:1.3}footer b a{text-decoration:none}
+</style></head><body>
+<div class="dh"><a href="../#news">← 본페이지로</a><span>안산점</span></div>
+<main><section id="list"><div class="tabs" role="tablist"><button type="button" role="tab" data-t="notice">공지사항</button><button type="button" role="tab" data-t="review">수강후기</button></div>
+<div id="fb"><div class="f" id="f" role="group" aria-label="후기 과목"></div><div class="q"><input id="q" type="search" placeholder="예: 직장인, 900점" aria-label="후기에서 찾기" enterkeyhint="search"><output id="c"></output></div></div>
+<ul class="l" id="l"></ul><button type="button" class="more" id="m">더 보기</button><p class="n" id="n">수강생이 안산이지어학원 홈페이지에 남긴 후기입니다. 그때의 강사와 반 이름은 지금과 다를 수 있고, 점수는 개인마다 다릅니다.</p></section>
+<article id="v" hidden></article></main>
+<footer><div>상담 전화, 매일 오전 9시~밤 9시<b class="tn"><a href="tel:0314390550">031-439-0550</a></b><p style="white-space:pre-line;font-size:14px;line-height:1.7;margin-top:18px">안산이지어학원
+경기도 안산시 단원구 고잔2길 41 신양프라자 6층 (안산 메가박스 건물)
+Tel. 031-439-0550 | 기업체 출강 070-7721-0550
+대표자 김창로 | 사업자등록번호 804-92-00673
+학원설립·운영등록증 제4420호 | 개인정보담당자 김창로</p></div></footer>
+<script>
+const $=i=>document.getElementById(i),K={'':'전체',toeic:'토익',toss:'토스',eng:'영어회화',jp:'일본어',opic:'오픽',etc:'중국어·기타'},D={},esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let t,s,q='',n=20,top_=0;
+const get=u=>D[u]||(D[u]=fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete D[u];throw e}));
+const url=(a,b,c)=>'?t='+a+(b?'&s='+b:'')+(c?'&id='+c:'');
+async function list(){const A=await get(t+'.json');let R=t==='notice'?A:A.filter(r=>(!s||r[1]===s)&&(!q||(r[2]+r[4]).toLowerCase().includes(q)));
+ $('fb').hidden=$('n').hidden=t==='notice';$('c').textContent=R.length.toLocaleString()+'개';
+ $('l').innerHTML=R.slice(0,n).map(r=>t==='notice'?`<li><a href="${url(t,'',r.id)}"><b>${esc(r.title)}</b><span class="tn">${r.date}</span></a></li>`:`<li><a href="${url(t,s,r[0])}"><b>${esc(r[2])}</b><p>${esc(r[4])}</p><span>${esc(r[3])}</span></a></li>`).join('')||'<li><p style="padding:24px 0">찾는 후기가 없습니다. 다른 말로 찾아보세요.</p></li>';
+ $('m').hidden=R.length<=n}
+async function view(id){let h;if(t==='notice'){const r=(await get('notice.json')).find(r=>r.id===id);if(!r)throw 0;h=`<h1>${esc(r.title)}</h1><span class="tn">${r.date}</span>${r.img.map(i=>`<img src="i/${i[0]}" width="${i[1]}" height="${i[2]}" alt="${esc(r.title)} 안내 이미지">`).join('')}<p>${esc(r.text)}</p>`}
+ else{const[A,T]=await Promise.all([get('review.json'),get('r/'+Math.floor(id/100)+'.json')]),r=A.find(r=>r[0]===id);if(!r)throw 0;h=`<h1>${esc(r[2])}</h1><span>${esc(r[3])}</span><p>${esc(T[id]).replace(/https:\/\/blog\.naver\.com\/[\w/]+/,'<a href="$&" target="_blank" rel="noopener">$&</a>')}</p>`}
+ $('v').innerHTML=h+`<div class="pn"><button type="button" class="b o" id="bk">${t==='notice'?'공지사항':'수강후기'} 목록</button><a class="b k" href="https://pf.kakao.com/_yTRFC">카카오톡으로 묻기</a></div>`;
+ $('bk').onclick=()=>history.state?.in?history.back():nav(url(t,s))}
+async function show(y){const p=new URLSearchParams(location.search),id=+p.get('id');t=p.get('t')==='review'?'review':'notice';s=K[p.get('s')]?p.get('s'):'';
+ document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.querySelectorAll('#f button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s));
+ try{if(id)await view(id);else await list()}catch(e){$('v').innerHTML='<p>글을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.</p>'}
+ $('list').hidden=!!id;$('v').hidden=!id;scrollTo(0,y||0)}
+function nav(u){if(!$('list').hidden)top_=scrollY;history.pushState({in:1},'',u);show()}
+$('f').innerHTML=Object.entries(K).map(([k,v])=>`<button type="button" data-s="${k}">${v}</button>`).join('');
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{n=20;history.replaceState(null,'',url(b.dataset.t));show()});
+document.querySelectorAll('#f button').forEach(b=>b.onclick=()=>{n=20;history.replaceState(null,'',url('review',b.dataset.s));show(scrollY)});
+$('q').oninput=()=>{q=$('q').value.trim().toLowerCase();n=20;list()};$('m').onclick=()=>{n+=20;list()};
+$('l').onclick=e=>{const a=e.target.closest('a');if(a&&!e.metaKey&&!e.ctrlKey){e.preventDefault();nav(a.getAttribute('href'))}};
+history.scrollRestoration='manual';addEventListener('popstate',()=>show(new URLSearchParams(location.search).get('id')?0:top_));show();
+</script></body></html>
