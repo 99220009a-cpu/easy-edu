@@ -909,7 +909,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const WH = /^([a-z]+,\s*)?(what|where|when|why|how|who|which)\b/i;
+const WH = /^([a-z ]+,\s*)?((?:and|so|but)\s+)?(what|where|when|why|how|who|which)\b/i;
 const sentences = t => (String(t).match(/[^.!?]+[.!?]+/g) || [t]).map(s => s.trim());
 const arrows = t => sentences(t).map(s => { const k = s.lastIndexOf(' '), head = k < 0 ? '' : s.slice(0, k + 1), last = s.slice(k + 1);
   return esc(head) + `<span class="nw">${esc(last)}<span class="ar" aria-hidden="true">${s.endsWith('?') && !WH.test(s) ? '↗' : '↘'}</span></span>`; }).join(' ');
