@@ -1,8 +1,9 @@
-"""수원역점 비교용 화면 네 가지를 만든다.
+"""수원역점 비교용 화면 다섯 가지를 만든다.
 - 노선도(public/preview/2026/line/, line.src.html): 과목을 고르고 수준을 골라 승차권으로 문의한다.
 - 과목+시간(public/preview/2026/time/, time.src.html): 과목과 시간이 만나는 곳을 눌러 승차권으로 문의한다.
 - 주간 시간표(public/preview/2026/plan/, plan.src.html): 요일과 시간이 있는 한 주 시간표에서 칸을 눌러 문의한다.
 - 전체 개편안(public/preview/2026/home/, home.src.html): 수원역점 홈페이지 전체. 시간표는 plan.css, plan.js를 함께 쓴다.
+- 돌려서 고르기(public/preview/2026/spin/, spin.src.html): 과목과 시간을 바퀴처럼 돌려 문장을 맞춘다. 사진을 쓰지 않는다.
 과목, 시간표, 레벨, 후기, 사진은 메인에서 가져온다. 메인이 바뀌면 다시 실행한다(node 필요): python3 tools/event/2026/line.py"""
 import json, re, subprocess, sys
 from pathlib import Path
@@ -30,7 +31,7 @@ T = {k: IMG[k] for k in ('나수연', '이교희', '최경미', '신지은', '�
 BAR = '''<nav class="bar" aria-label="바로 문의"><div class="bd"><a class="k" data-kk href="https://pf.kakao.com/_exlxdKT/chat" target="_blank" rel="noopener"><span>카카오톡으로 묻기</span><small id="bh">질문은 저절로 복사됩니다</small></a><a data-tel href="tel:0312570582">전화하기<small id="th"></small></a><a class="m" data-map href="https://map.naver.com/p/search/%EC%88%98%EC%9B%90%EC%97%AD%20%EC%9D%B4%EC%A7%80%EC%96%B4%ED%95%99%EC%9B%90" target="_blank" rel="noopener">길찾기</a></div></nav>
 <dialog class="tk" id="tk" aria-labelledby="tn"></dialog>'''
 PLAN = {'CSS': (H / 'plan.css').read_text(encoding='utf-8'), 'JS': (H / 'plan.js').read_text(encoding='utf-8'), 'BAR': BAR}
-for name in ('line', 'time', 'plan', 'home'):
+for name in ('line', 'time', 'plan', 'home', 'spin'):
     page = (H / f'{name}.src.html').read_text(encoding='utf-8')
     if name in ('plan', 'home'):
         for k, v in PLAN.items():
