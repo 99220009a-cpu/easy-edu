@@ -92,6 +92,7 @@ h1,h2,p{margin:0}
 #call{position:fixed;inset:0;background:var(--night);color:#fff}
 #call .in{position:relative;height:100%;max-width:480px;margin:0 auto;overflow:hidden}
 #call img,#call video{position:absolute;inset:0 0 auto;width:100%;height:84%;object-fit:cover;object-position:50% 0}
+#lips{opacity:0;transition:opacity .16s}#lips.on{opacity:1}
 .shade{position:absolute;inset:0;background:linear-gradient(to bottom,#2b1822d9,#2b18229e 9%,#2b182200 20%,#2b182200 42%,var(--night) 78%)}
 .bar{position:absolute;top:16px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.5}
 .who b{font-size:20px}
@@ -119,7 +120,7 @@ h1,h2,p{margin:0}
 .keys svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <section id="call" hidden aria-label="Emma와 대화 중"><div class="in">
-  <img id="still" alt=""><video id="loop" muted loop playsinline aria-hidden="true" hidden></video><div class="shade"></div>
+  <img id="still" alt=""><video id="loop" muted loop playsinline aria-hidden="true" hidden></video><video id="lips" muted loop playsinline aria-hidden="true" hidden></video><div class="shade"></div>
   <div class="bar"><div class="who"><b>Emma</b><span class="ai">AI 강사</span><br><span id="what"></span></div><div class="r"><span id="time" role="timer">남은 시간 10:00</span><br><span id="nth"></span></div></div>
   <div class="say"><div id="state" role="status"><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span><span id="stateText"></span></div><p id="me" hidden></p><div id="cap" aria-live="polite"></div></div>
   <div class="keys">
@@ -184,7 +185,7 @@ const TALK=[
 const $=i=>document.getElementById(i),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const card=n=>`../talk/${n>1?n+'/':''}w/card.jpg`,all=location.hash==='#preview';
 const open=(l,i)=>all||i<2||Date.now()>=Date.parse(l.o+'T08:00:00+09:00');
-let n=1,conv=null,tick=0,startAt=0,lesson=0,fixes=[],lastMe='',warned=false,ending=false,run=0,wake=null,muted=false,sub=true;
+let n=1,conv=null,tick=0,startAt=0,lesson=0,fixes=[],lastMe='',warned=false,ending=false,run=0,wake=null,muted=false,sub=true,talking=false;
 
 // 회원 확인: 구글 시트에 붙은 스크립트가 이름과 전화번호를 확인한다
 let who=null,member=null,call='';
@@ -284,7 +285,7 @@ async function begin(k){
       agentId:AGENT,connectionType:'webrtc',
       dynamicVariables:{lesson_dialogue:k?TALK[k-1]:'(none)',chosen_lesson:k?String(k):'free talk',greeting:HI+(k?L[k-1].s:'틀려도 괜찮으니까 편하게 말해 주세요. So, how was your day today?')},
       onMessage:m=>{if(my===run)heard(m)},
-      onModeChange:({mode})=>{if(my===run&&!ending)state(muted?'마이크가 꺼져 있어요.':mode==='speaking'?'Emma가 말하고 있어요.':'듣고 있어요. 모르면 한국어로 말해도 돼요.',mode==='speaking')},
+      onModeChange:({mode})=>{if(my===run)talking=mode==='speaking';if(my===run&&!ending)state(muted?'마이크가 꺼져 있어요.':mode==='speaking'?'Emma가 말하고 있어요.':'듣고 있어요. 모르면 한국어로 말해도 돼요.',mode==='speaking')},
       onError:e=>console.warn('live',e),
       onDisconnect:d=>{if(my===run)finish(d?.reason==='error')}
     });
@@ -325,13 +326,28 @@ function finish(broken,closing){
 }
 
 // 듣고 있는 모습 반복. 이 서버는 영상을 나눠 보내지 못해서 통째로 받아 재생한다
-let url='';
-async function film(k){
-  $('still').src=card(k);const my=run;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  try{const b=await(await fetch(`v/${k}.mp4`)).blob();if(my!==run)return;url=URL.createObjectURL(b);const v=$('loop');v.src=url;await v.play();v.hidden=false}catch{}
+let urls=[],lip=0;
+async function clip(id,f,my){
+  try{const b=await(await fetch('v/'+f+'.mp4')).blob();if(my!==run)return;const u=URL.createObjectURL(b),v=$(id);urls.push(u);v.src=u;await v.play();if(my===run)v.hidden=false}catch{}
 }
-function stopFilm(){const v=$('loop');v.pause();v.hidden=true;v.removeAttribute('src');v.load();if(url)URL.revokeObjectURL(url);url=''}
+function film(k){
+  $('still').src=card(k);
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const my=run;clip('loop',k,my);clip('lips',k+'t',my);
+  // 말할 때만 말하는 영상을 보인다. 소리 크기를 읽을 수 있으면 문장 사이에 쉴 때는 멈춘다
+  let loud=0,heardAny=false;
+  lip=setInterval(()=>{
+    let v=0;try{v=conv?.getOutputVolume?.()||0}catch{}
+    if(v>.02){loud=Date.now();heardAny=true}
+    const v2=$('lips'),on=talking&&(!heardAny||Date.now()-loud<320);
+    if(on!==v2.classList.contains('on')){v2.classList.toggle('on',on);if(on)v2.play().catch(()=>{});else setTimeout(()=>{if(!v2.classList.contains('on'))v2.pause()},200)}
+  },80);
+}
+function stopFilm(){
+  clearInterval(lip);talking=false;$('lips').classList.remove('on');
+  for(const id of['loop','lips']){const v=$(id);v.pause();v.hidden=true;v.removeAttribute('src');v.load()}
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+}
 
 $('review').onclick=()=>begin(n);$('free').onclick=()=>begin(0);
 $('refill').onclick=()=>{save([]);home()};
