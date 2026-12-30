@@ -60,7 +60,7 @@ h1,h2,p{margin:0}
 </style>
 <main id="login" class="screen">
   <div class="top"><img src="../logo-round.png" alt="이지어학원 로고"><h1>라이브 프리토킹</h1></div>
-  <div class="hero"><img src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 천천히 말해도 기다려요.</div></div>
+  <div class="hero"><img src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 모르면 한국어로 말해도 돼요.</div></div>
   <form id="lf">
     <h2>회원 로그인</h2>
     <label>이름<input id="ln" name="name" autocomplete="name" required></label>
@@ -73,7 +73,7 @@ h1,h2,p{margin:0}
 <main id="start" class="screen" hidden>
   <div class="top"><img src="../logo-round.png" alt="이지어학원 로고"><h1>라이브 프리토킹</h1><div class="week" data-week></div></div>
   <div class="me"><span id="hello"></span><button type="button" id="out">로그아웃</button></div>
-  <div class="hero"><img id="face" src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 천천히 말해도 기다려요.</div></div>
+  <div class="hero"><img id="face" src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 모르면 한국어로 말해도 돼요.</div></div>
   <div id="can">
     <div class="ask"><h2>무엇을 말해 볼까요?</h2><span>월요일마다 2회차씩 열려요</span></div>
     <div id="cards"></div>
@@ -284,7 +284,7 @@ async function begin(k){
       agentId:AGENT,connectionType:'webrtc',
       dynamicVariables:{lesson_dialogue:k?TALK[k-1]:'(none)',chosen_lesson:k?String(k):'free talk',greeting:HI+(k?L[k-1].s:'틀려도 괜찮으니까 편하게 말해 주세요. So, how was your day today?')},
       onMessage:m=>{if(my===run)heard(m)},
-      onModeChange:({mode})=>{if(my===run&&!ending)state(muted?'마이크가 꺼져 있어요.':mode==='speaking'?'Emma가 말하고 있어요.':'듣고 있어요. 천천히 말해도 돼요.',mode==='speaking')},
+      onModeChange:({mode})=>{if(my===run&&!ending)state(muted?'마이크가 꺼져 있어요.':mode==='speaking'?'Emma가 말하고 있어요.':'듣고 있어요. 모르면 한국어로 말해도 돼요.',mode==='speaking')},
       onError:e=>console.warn('live',e),
       onDisconnect:d=>{if(my===run)finish(d?.reason==='error')}
     });
@@ -337,7 +337,7 @@ $('review').onclick=()=>begin(n);$('free').onclick=()=>begin(0);
 $('refill').onclick=()=>{save([]);home()};
 $('back').onclick=()=>{home();show('start')};
 $('stop').onclick=()=>finish();
-$('mute').onclick=()=>{muted=!muted;conv?.setMicMuted(muted);$('mute').setAttribute('aria-pressed',muted);$('mute').querySelector('b').textContent=muted?'마이크 켜기':'마이크 끄기';state(muted?'마이크가 꺼져 있어요.':'듣고 있어요. 천천히 말해도 돼요.')};
+$('mute').onclick=()=>{muted=!muted;conv?.setMicMuted(muted);$('mute').setAttribute('aria-pressed',muted);$('mute').querySelector('b').textContent=muted?'마이크 켜기':'마이크 끄기';state(muted?'마이크가 꺼져 있어요.':'듣고 있어요. 모르면 한국어로 말해도 돼요.')};
 $('sub').onclick=()=>{sub=!sub;$('cap').hidden=!sub;$('me').hidden=!sub||!lastMe;$('sub').querySelector('b').textContent=sub?'자막 끄기':'자막 켜기'};
 $('hint').onclick=()=>{conv?.sendUserMessage('힌트 주세요.')};
 addEventListener('pagehide',()=>finish(false,true));
