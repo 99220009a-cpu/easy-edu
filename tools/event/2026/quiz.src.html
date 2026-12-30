@@ -1,0 +1,83 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">
+<!-- 구글 애널리틱스 조회수 집계 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WYCLNMKR4Q"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WYCLNMKR4Q');</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>세 문제면 내 반이 나옵니다, 이지어학원 수원역점</title>
+<!-- 소식 글자: 잔여자리 등록가능 까지 시 할인 마감 개강. 세 문제. 사진을 쓰지 않는다. tools/event/2026/line.py 가 quiz.src.html 로 만든다 -->
+<style>@@CSS@@
+.f{background:var(--c);transition:background .3s;min-height:calc(100svh - var(--bar));padding-bottom:20px}
+.tb{display:grid;grid-template-columns:repeat(5,auto);background:var(--ink)}.tb button{height:46px;text-align:center;color:#fff;font-weight:700;font-size:15px;letter-spacing:-.05em;white-space:nowrap}.tb [aria-pressed=true]{background:var(--c);color:var(--ink);font-weight:850}
+h1{font-size:19px;font-weight:750;letter-spacing:-.045em;padding-top:14px;display:flex;justify-content:space-between;align-items:center}
+.st{display:flex;gap:5px}.st i{width:22px;height:22px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font:800 13px/1 Pretendard}.st i.y{background:var(--ink);color:#fff}.st i.x{background:#fff}.st i.c{box-shadow:inset 0 0 0 4px var(--ink)}
+/* 문장에 답을 끼워 넣는다 */
+.qs{font-size:clamp(33px,10vw,42px);font-weight:800;letter-spacing:-.045em;line-height:1.24;margin-top:20px;min-height:3.72em;display:grid;align-content:center;word-break:normal;text-wrap:balance}.qs[lang=ja],.qs[lang=zh]{letter-spacing:0;font-family:Pretendard,"Noto Sans CJK JP","Hiragino Sans",sans-serif;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}.qs[lang=zh]{font-family:Pretendard,"Noto Sans CJK SC","PingFang SC",sans-serif}
+.bl{display:inline-block;min-width:2.1em;height:1.12em;line-height:1.12em;padding-inline:.14em;border-bottom:5px solid var(--ink);text-align:center;vertical-align:bottom;white-space:nowrap}.bl.ok{background:var(--ink);color:#fff}.bl.in{animation:dr .4s var(--go)}@keyframes dr{from{transform:translateY(1.6em);opacity:0}}
+.tr{font-size:18px;font-weight:600;letter-spacing:-.04em;margin-top:8px}
+.op{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}.op button{min-height:66px;background:#fff;text-align:center;font-size:clamp(18px,5.4vw,24px);font-weight:750;letter-spacing:-.04em}.op button:active{background:var(--ink);color:#fff}.op[lang=ja] button,.op[lang=zh] button{letter-spacing:0}
+.sk{display:flex;justify-content:space-between;margin-top:6px}.sk button{min-height:46px;font-weight:600;font-size:16px;letter-spacing:-.035em;text-decoration:underline;text-underline-offset:4px}
+.ex{background:#fff;padding:14px 16px;margin-top:16px}.ex b{font-size:20px;letter-spacing:-.045em;display:block}.nx{display:block;width:100%;min-height:56px;background:var(--ink);color:#fff;text-align:center;font-weight:800;font-size:19px;letter-spacing:-.04em;margin-top:8px}
+.rh{font-size:clamp(30px,8.8vw,46px);font-weight:850;letter-spacing:-.065em;line-height:1.14;margin-block:16px 4px}.rh+p{margin-bottom:14px;letter-spacing:-.03em}
+@media(min-height:720px) and (max-width:899px){.qs{margin-top:26px}.op{margin-top:24px}.op button{min-height:88px}}
+@media(max-height:700px){.nw{height:30px}.f .lg{height:40px}.tb button{height:42px}h1{padding-top:9px;font-size:17px}.qs{margin-top:8px;font-size:30px;min-height:2.48em}.op{margin-top:12px}.op button{min-height:56px}.tr{margin-top:4px;font-size:17px}.ex{margin-top:10px;padding-block:10px}}
+@media(min-width:900px){.tb{padding-inline:max(0px,calc(50vw - 540px))}.tb button{font-size:19px;height:60px}h1{font-size:24px;padding-top:28px}.qs{font-size:78px;min-height:2.6em}.tr{font-size:24px}.op button{min-height:96px;font-size:34px}.nx{max-width:340px}}
+.mq{height:88px;font-size:15px}.mq p{-webkit-line-clamp:3}:root{--bar:calc(150px + env(safe-area-inset-bottom))}
+</style></head><body>
+<main class="f" id="top">
+<div class="nw" id="nw" role="region" aria-label="개강, 할인, 마감 소식"><a class="on" href="/event/suwon/"><b>안내</b><span>1월 수강생을 모집합니다</span></a></div>
+<div class="w lg"><img src="@@LOGO@@" alt="" width="30" height="30"><span>이지어학원 수원역점</span><a href="../?b=suwon">전체 홈페이지</a></div>
+<div class="tb" id="tb" role="group" aria-label="과목"></div>
+<div class="w" id="q"></div>
+</main>
+@@END@@<script>{
+@@JS@@
+/* ---------- 세 문제 ----------
+ Q[과목] = [화면 이름, 언어, 문제 셋, 맞힌 수(0~3)마다 권할 반 이름]
+ 문제 = [문장(_ 가 빈칸), 뜻, 보기 셋, 정답 번호, 풀이] */
+const Q={
+toeic:['토익','en',[['The store _ at nine every morning.','그 가게는 매일 아침 아홉 시에 엽니다.',['open','opens','opening'],1,'가게가 하나이고 매일 하는 일이라 동사에 s를 붙입니다.'],
+ ['Please send the report _ Friday.','금요일까지 보고서를 보내 주세요.',['until','during','by'],2,'기한 안에 한 번 끝내는 일은 by, 그때까지 계속하는 일은 until입니다.'],
+ ['_ the heavy snow, the order arrived on time.','폭설에도 주문품은 제때 도착했습니다.',['Despite','Although','Because'],0,'뒤에 명사만 있으니 Despite입니다. Although 뒤에는 주어와 동사가 옵니다.']],
+ [['왕기초 토요반','초급단과반','스파르타 입문'],['초급단과반','스파르타 입문'],['중급단과반','스파르타 기본'],['실전단과반','문제유형파악반']]],
+toss:['토스·오픽','en',[['I usually _ hiking on weekends.','저는 주말에 보통 등산을 갑니다.',['go','play','make'],0,'밖에 나가서 하는 활동은 go hiking처럼 go를 씁니다.'],
+ ["I've _ yoga for two years.",'저는 2년째 요가를 하고 있습니다.',['do','did','done'],2,'2년 전부터 지금까지 이어진 일은 have done으로 말합니다.'],
+ ['If I _ more time, I would travel.','시간이 더 있다면 여행을 다닐 텐데요.',['have','had','having'],1,'지금 사실과 다른 상상은 If 뒤에 과거형을 씁니다.']],
+ [['오픽 IM3 목표반','토익스피킹 정규반','토익스피킹 토요반'],['오픽 IM3 목표반','토익스피킹 정규반','토익스피킹 토요반'],['오픽 IH 목표반','토익스피킹 정규반','토익스피킹 토요반'],['오픽 AL 목표반','오픽 IH 목표반','토익스피킹 정규반']]],
+eng:['영어회화','en',[['Can I _ an iced coffee?','아이스커피 한 잔 주시겠어요?',['get','go','give'],0,'주문할 때는 Can I get 뒤에 원하는 것을 말하면 됩니다.'],
+ ['What have you been _ to?','그동안 어떻게 지냈어요?',['on','up','in'],1,'오랜만에 만난 사람에게 근황을 물을 때 쓰는 말입니다.'],
+ ["I'm looking _ to the trip.",'여행이 정말 기다려져요.',['up','after','forward'],2,'look forward to는 기대하며 기다린다는 뜻입니다.']],
+ [['영어회화 입문반','영어스피킹 1'],['영어회화 입문반','영어스피킹 1'],['영어회화 초급반','영어스피킹 2'],['영어회화 중급반','영어스피킹 2']]],
+jp:['일본어','ja',[['コーヒー_ください。','커피를 주세요.',['に','を','で'],1,"'커피를'의 '를'은 を(오)라고 씁니다."],
+ ['日本へ_ことがあります。','일본에 가 본 적이 있습니다.',['行った','行く','行って'],0,"'해 본 적이 있다'는 과거형 뒤에 ことがある를 붙입니다."],
+ ['雨が降り_ですね。','비가 올 것 같네요.',['よう','らしい','そう'],2,"하늘을 보고 '곧 그럴 것 같다'고 할 때는 そうです를 붙입니다."]],
+ [['일본어 말하기 1'],['일본어 말하기 1','일본어 말하기 1&2'],['일본어 말하기 2','JLPT N3 시작반'],['JLPT N2 시작반','JLPT N1&N2','일본어 말하기 2']]],
+cn:['중국어','zh',[['我_学生。','저는 학생입니다.',['有','在','是'],2,"'나는 무엇이다'라고 할 때는 是(스)를 씁니다."],
+ ['我去_中国。','저는 중국에 가 본 적이 있습니다.',['过','着','的'],0,"'해 본 적이 있다'는 동사 뒤에 过(궈)를 붙입니다."],
+ ['他汉语说_很好。','그는 중국어를 아주 잘합니다.',['的','得','地'],1,"'말하는 정도가 어떻다'고 할 때는 동사 뒤에 得(더)를 씁니다."]],
+ [['중국어스피킹 1'],['중국어스피킹 1'],['중국어스피킹 2'],['중국어스피킹 2','HSK 준비']]]};
+const K=Object.keys(Q),S={};K.forEach(k=>S[k]={a:[],all:false});let k='toeic',pick=null,wait=false,rows=[];
+const CK='<i><svg viewBox="0 0 14 14" fill="none" stroke="#14264f" stroke-width="2.6" aria-hidden="true"><path d="m2 7.5 3.4 3.4L12 3.5"/></svg></i>';
+$('tb').innerHTML=K.map(x=>`<button type="button" data-k="${x}">${Q[x][0]}</button>`).join('');
+const got=()=>S[k].a.filter(x=>x===1).length,end=()=>S[k].all||S[k].a.length===3&&!wait;
+function msg(){const n=Q[k][0],o=n+pop(n,'을','를'),r=rows[pick],t=S[k].a.length===3?`홈페이지 맛보기 ${n} 문제는 3개 중 ${got()}개를 맞혔습니다. `:'';
+ if(r&&r.d)return t+about(by(k),r.d);if(r)return t+(r.k==='l'?`${o} 배우고 싶은데 레벨 테스트부터 받고 싶습니다.`:`${o} 원하는 시간에 1:1로 배우고 싶습니다. 가능한 시간과 수강료가 궁금합니다.`);
+ return t+`${o} 배우고 싶습니다. 맞는 반과 수강료를 안내받고 싶습니다.`}
+const say=()=>{$('mq').innerHTML='<b>보낼 문장</b> ';$('mq').append(msg());$('bh').textContent='위 문장이 복사됩니다'};
+const dots=n=>`<span class="st" role="img" aria-label="세 문제 중 ${S[k].a.length}개 풀었고 ${got()}개 맞힘">${[0,1,2].map(i=>{const v=S[k].a[i];return`<i class="${v===1?'y':v===0?'x':i===n?'c':''}">${v===1?'O':v===0?'X':''}</i>`}).join('')}</span>`;
+function draw(){const [n,lg,qs,rec]=Q[k],s=S[k];pick=null;rows=[];document.documentElement.style.setProperty('--c',by(k).c);
+ [...$('tb').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ if(end()){const c=got(),D=by(k).dep,done=s.a.length===3;
+  rows=(s.all?D.slice().sort((x,y)=>('oaes'.indexOf(x.z)+5)%5-('oaes'.indexOf(y.z)+5)%5||x.t.localeCompare(y.t)):rec[c].flatMap(m=>D.filter(d=>d.n===m))).map(d=>({d})).concat({k:'l'},{k:'1'});
+  $('q').innerHTML=`<h1><span>${done?`세 문제 중 ${c}개 맞혔어요`:n+' 수업 모두'}</span>${done?dots(-1):''}</h1><h2 class="rh">${s.all?'반을 눌러 물어보세요':['처음부터 차근차근<br>시작해요','기초를 다지는<br>반이 맞아요','한 단계 위에서<br>시작해요','바로 실전으로<br>가도 돼요'][c]}</h2><p>${s.all?'누르면 보낼 문장이 저절로 바뀝니다.':'세 문제로 본 어림입니다. 정확한 반은 레벨 테스트로 정합니다.'}</p><ul class="rs" role="group" aria-label="반 고르기">${rows.map((r,i)=>{const d=r.d;return`<li style="--i:${i}"><button type="button" data-r="${i}" aria-pressed="false">${d?`<time class="${d.z?'':'t'}">${d.z?st(d):'상담'}</time><div><b>${d.n}</b><span>${[d.e,d.z?[d.d,who(d)].filter(Boolean).join(', ')+(d.r?', 다이렉트':''):''].filter(Boolean).join('<br>')}</span></div>`:r.k==='1'?`<time class="t">1:1</time><div><b>원하는 시간에 1:1로</b><span>50분 또는 80분, 요일도 선택</span></div>`:`<time class="t">테스트</time><div><b>레벨 테스트 받기</b><span>지금 실력에 맞는 반을 찾습니다</span></div>`}${CK}</button></li>`}).join('')}</ul><div class="sk"><button type="button" data-re>${done?'다시 풀기':'문제 풀어 보기'}</button>${s.all?'':'<button type="button" data-all>'+n+' 수업 모두 보기</button>'}</div>${rows.some(r=>r.d&&r.d.r)?'<p class="nt">다이렉트는 다른 지점 강사의 수업을 수원역점 강의실 화면으로 실시간으로 듣는 수업입니다.</p>':''}`;
+  $('q').querySelector('.rs').classList.toggle('in',!RM)}
+ else{const i=wait?s.a.length-1:s.a.length,x=qs[i],[a,b]=x[0].split('_');
+  $('q').innerHTML=`<h1><span>세 문제면 내 반이 나옵니다</span>${dots(i)}</h1><p class="qs" lang="${lg}"><span>${a}<span class="bl ${wait?'ok '+(RM?'':'in'):''}">${wait?x[2][x[3]]:'<span aria-label="빈칸"></span>&nbsp;'}</span>${b}</span></p><p class="tr">${x[1]}</p>`+(wait?`<div class="ex" role="status"><b>${s.a[i]?'맞았어요!':`정답은 <span lang="${lg}">${x[2][x[3]]}</span>`}</b>${x[4]}</div><button type="button" class="nx" data-nx>${i<2?'다음 문제':'내 반 보기'}</button>`:`<div class="op" lang="${lg}" role="group" aria-label="보기">${x[2].map((o,j)=>`<button type="button" data-o="${j}">${o}</button>`).join('')}</div><div class="sk"><button type="button" data-o="-1">모르겠어요</button><button type="button" data-all>문제 말고 반부터 보기</button></div>`)}
+ say()}
+$('tb').onclick=e=>{const b=e.target.closest('button');if(b){k=b.dataset.k;wait=false;draw();ask('tab')}};
+$('q').onclick=e=>{const b=e.target.closest('button'),d=b&&b.dataset;if(!b)return;
+ if('o'in d){S[k].a.push(+d.o===Q[k][2][S[k].a.length][3]?1:0);wait=true;draw();$('q').querySelector('.nx').focus({preventScroll:true});ask('answer')}
+ else if('nx'in d){wait=false;draw();scrollTo({top:0})}
+ else if('all'in d){wait=false;S[k].all=true;draw();scrollTo({top:0})}
+ else if('re'in d){S[k]={a:[],all:false};wait=false;draw();scrollTo({top:0})}
+ else if('r'in d){pick=pick===+d.r?null:+d.r;$('q').querySelectorAll('[data-r]').forEach((x,n)=>x.setAttribute('aria-pressed',n===pick));say();ask('class')}};
+draw();
+}</script></body></html>
