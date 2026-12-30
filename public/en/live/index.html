@@ -49,8 +49,30 @@ h1,h2,p{margin:0}
 .go p{font-size:13px;color:var(--soft);text-align:center}
 .bad{background:#fde3ea;color:#8a1c40;border-radius:14px;padding:12px 15px;font-size:15px;font-weight:700}
 </style>
-<main id="start" class="screen">
+<style>
+#login form{padding:26px 20px;display:grid;gap:14px}
+#login h2{font-size:23px;line-height:1.3}
+#login label{display:grid;gap:5px;font-weight:700}
+#login input{font:inherit;font-weight:400;width:100%;min-height:52px;padding:0 15px;border:1.5px solid #c98ba3;border-radius:14px;background:#fff;color:inherit}
+#login form p{font-size:14px;color:var(--soft)}#login form .bad{font-size:15px;color:#8a1c40}
+.me{display:flex;justify-content:space-between;align-items:center;margin:-6px 20px 6px;font-size:14px;color:var(--soft)}
+.me button{border:0;background:none;padding:0 0 0 14px;min-height:36px;color:var(--main);font-weight:700}
+</style>
+<main id="login" class="screen">
+  <div class="top"><img src="../logo-round.png" alt="이지어학원 로고"><h1>라이브 프리토킹</h1></div>
+  <div class="hero"><img src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 천천히 말해도 기다려요.</div></div>
+  <form id="lf">
+    <h2>회원 로그인</h2>
+    <label>이름<input id="ln" name="name" autocomplete="name" required></label>
+    <label>전화번호<input id="lp" name="tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
+    <p id="lerr" class="bad" role="alert" hidden></p>
+    <button class="big" id="lgo">로그인</button>
+    <p>학원에 등록한 이름과 전화번호를 적어 주세요.</p>
+  </form>
+</main>
+<main id="start" class="screen" hidden>
   <div class="top"><img src="../logo-round.png" alt="이지어학원 로고"><h1>라이브 프리토킹</h1><div class="week" data-week></div></div>
+  <div class="me"><span id="hello"></span><button type="button" id="out">로그아웃</button></div>
   <div class="hero"><img id="face" src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 천천히 말해도 기다려요.</div></div>
   <div id="can">
     <div class="ask"><h2>무엇을 말해 볼까요?</h2><span>월요일마다 2회차씩 열려요</span></div>
@@ -136,7 +158,7 @@ dialog h2{font-size:21px;margin-bottom:8px}dialog div{display:grid;gap:8px;margi
 <script src="el.js"></script>
 <script>
 {
-const AGENT='agent_9901mb35qmx4ednrs0kqfffyz85j',MAX=600,FREE_UNDER=120,WEEKLY=2,RESET=8,HI="Hi! I'm Emma, your AI English friend. ";
+const GATE='https://script.google.com/macros/s/AKfycbwr9K1qvb_wz5cczB8uC5QaUZPQkD4s684O4u8lsWK4_68cruKWiP_8y9wIcP3r84Dn/exec',AGENT='agent_9901mb35qmx4ednrs0kqfffyz85j',MAX=600,FREE_UNDER=120,WEEKLY=2,RESET=8,HI="Hi! I'm Emma, your AI English friend. ";
 const say=k=>`'${k}' 영어로 말해 보세요.`;
 const L=[
   {k:'마트',o:'2027-01-04',s:`오늘은 마트 대화를 복습해요. 회원님이 마트에서 저를 우연히 만났어요. ${say('어, 안녕하세요! 여기서 뭐 해요?')}`},
@@ -153,12 +175,25 @@ const card=n=>`../talk/${n>1?n+'/':''}w/card.jpg`,all=location.hash==='#preview'
 const open=(l,i)=>all||i<2||Date.now()>=Date.parse(l.o+'T08:00:00+09:00');
 let n=1,conv=null,tick=0,startAt=0,lesson=0,fixes=[],lastMe='',warned=false,ending=false,run=0,wake=null,muted=false,sub=true;
 
-// 이번 주 횟수: 시험판은 이 기기에서만 세고, 2분 미만은 세지 않는다
+// 회원 확인: 구글 시트에 붙은 스크립트가 이름과 전화번호를 확인한다
+let who=null,member=null,call='';
+const gate=async b=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{return await(await fetch(GATE,{method:'POST',body:JSON.stringify(b),signal:c.signal})).json()}finally{clearTimeout(t)}};
+const keep=v=>{try{v?sessionStorage.setItem('live-who',JSON.stringify(v)):sessionStorage.removeItem('live-who')}catch{}};
+async function login(w,quiet){
+  const b=$('lgo'),e=$('lerr');b.disabled=true;b.textContent='확인하는 중이에요';e.hidden=true;
+  try{const m=await gate({action:'login',...w});if(m.ok){who=w;member=m;keep(w);$('lp').value='';home();show('start')}else{keep();if(!quiet){e.textContent=m.message;e.hidden=false}}}
+  catch{e.textContent='연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';e.hidden=false}
+  b.disabled=false;b.textContent='로그인';
+}
+$('lf').onsubmit=e=>{e.preventDefault();login({name:$('ln').value,phone:$('lp').value})};
+$('out').onclick=()=>{who=member=null;keep();show('login')};
+
+// 이번 주 횟수: 시트에 기록하지 못하는 예전 코드일 때만 이 기기에서 센다. 2분 미만은 세지 않는다
 const weekStart=(t=Date.now())=>{const H=36e5,d=new Date(t+(9-RESET)*H);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-(d.getUTCDay()+6)%7)-(9-RESET)*H};
 let mem=[];
 const load=()=>{try{return JSON.parse(localStorage.getItem('live-use'))||[]}catch{return mem}};
 const save=a=>{mem=a;try{localStorage.setItem('live-use',JSON.stringify(a))}catch{}};
-const used=()=>load().filter(t=>t>=weekStart()).length,left=()=>Math.max(0,WEEKLY-used());
+const left=()=>member?.records?member.left:Math.max(0,WEEKLY-load().filter(t=>t>=weekStart()).length),used=()=>WEEKLY-left();
 const nextWeek=()=>{const d=new Date(weekStart()+7*864e5+9*36e5);return `${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`};
 
 $('cards').innerHTML=L.map((l,i)=>`<button type="button" data-n="${i+1}" ${open(l,i)?'':'disabled'}><img src="${card(i+1)}" alt=""><b>${i+1}회차</b><span>${open(l,i)?l.k:+l.o.slice(5,7)+'/'+ +l.o.slice(8)+' 열림'}</span></button>`).join('');
@@ -170,10 +205,11 @@ function home(){
   document.querySelectorAll('#cards button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
   $('face').src=card(n);$('face').alt=L[n-1].k+'에서 웃고 있는 Emma';
   $('review').textContent=n+'회차 복습하고 대화하기';
-  $('can').hidden=$('review').hidden=$('free').hidden=!c;$('cannot').hidden=$('refill').hidden=!!c;
+  $('can').hidden=$('review').hidden=$('free').hidden=!c;$('cannot').hidden=!!c;$('refill').hidden=!!c||!!member?.records;
+  if(member)$('hello').textContent=member.name+'님 · '+ +member.end.slice(5,7)+'월 '+ +member.end.slice(8)+'일까지';
   $('again').textContent=nextWeek()+' 월요일 오전 8시에 다시 2회가 채워져요.';
 }
-function show(id){for(const x of['start','call','end'])$(x).hidden=x!==id;scrollTo(0,0)}
+function show(id){for(const x of['login','start','call','end'])$(x).hidden=x!==id;scrollTo(0,0)}
 const fail=t=>{$('err').textContent=t;$('err').hidden=!t};
 
 // 마이크 안내
@@ -225,6 +261,13 @@ async function begin(k){
   $('what').textContent=k?`${k}회차 ${L[k-1].k} 복습`:'자유대화';$('nth').textContent=`이번 주 ${WEEKLY}회 중 ${used()+1}회째`;
   $('mute').disabled=$('hint').disabled=true;
   state('Emma를 부르고 있어요.',true);show('call');film(k||n);
+  const back=t=>{if(my!==run)return;run++;stopFilm();home();show('start');fail(t)};
+  if(member.records){
+    let g;try{g=await gate({action:'start',...who,lesson:k?`${k}회차 ${L[k-1].k}`:'자유대화'})}catch{back('회원 확인을 하지 못했어요. 잠시 뒤 다시 시도해 주세요.');return}
+    if(my!==run){if(g.id)gate({action:'finish',id:g.id,seconds:0}).catch(()=>{});return}
+    if(!g.ok){if('left'in g)member.left=g.left;back(g.message);return}
+    call=g.id;
+  }
   try{
     const c=await EL.Conversation.startSession({
       agentId:AGENT,connectionType:'webrtc',
@@ -239,8 +282,7 @@ async function begin(k){
     tick=setInterval(beat,500);
     try{wake=await navigator.wakeLock?.request('screen')}catch{}
   }catch(e){
-    if(my!==run)return;run++;console.warn('live',e);stopFilm();show('start');
-    fail('Emma와 연결하지 못했어요. 인터넷을 확인하고 잠시 뒤 다시 시도해 주세요.');
+    console.warn('live',e);if(my===run)report(0);back('Emma와 연결하지 못했어요. 인터넷을 확인하고 잠시 뒤 다시 시도해 주세요.');
   }
 }
 function beat(){
@@ -249,13 +291,19 @@ function beat(){
   if(s<=60&&!warned){warned=true;$('time').className='last';try{conv.sendContextualUpdate('About one minute is left in this call.')}catch{}}
   if(!s)finish();
 }
-function finish(broken){
+// 대화 시간을 시트에 적는다. 화면을 닫을 때는 sendBeacon으로 보낸다
+function report(seconds,closing){
+  const id=call;call='';if(!id)return;
+  if(closing){navigator.sendBeacon?.(GATE,JSON.stringify({action:'finish',id,seconds}));return}
+  gate({action:'finish',id,seconds}).then(g=>{if(g.ok&&member){member.left=g.left;home()}}).catch(()=>{});
+}
+function finish(broken,closing){
   if(ending||$('call').hidden)return;ending=true;run++;clearInterval(tick);
   const c=conv,sec=startAt?Math.min(MAX,Math.round((Date.now()-startAt)/1000)):0,counted=sec>=FREE_UNDER;
   conv=null;startAt=0;try{Promise.resolve(c?.endSession()).catch(()=>{})}catch{}
-  try{wake?.release()}catch{}wake=null;stopFilm();
+  try{wake?.release()}catch{}wake=null;stopFilm();report(sec,closing);
   if(!sec&&!c){home();show('start');return}
-  if(counted)save([...load().filter(t=>t>=weekStart()),Date.now()]);
+  if(counted&&member?.records)member.left=Math.max(0,member.left-1);else if(counted)save([...load().filter(t=>t>=weekStart()),Date.now()]);
   home();
   $('face2').src=card(lesson||n);$('endTitle').textContent=broken?'연결이 끊겼어요':counted?'잘했어요!':'다음에 또 이야기해요';
   $('endInfo').textContent=`${lesson?lesson+'회차 '+L[lesson-1].k:'자유대화'} · ${sec>=60?Math.floor(sec/60)+'분 ':''}${sec%60}초 대화`;
@@ -281,8 +329,8 @@ $('stop').onclick=()=>finish();
 $('mute').onclick=()=>{muted=!muted;conv?.setMicMuted(muted);$('mute').setAttribute('aria-pressed',muted);$('mute').querySelector('b').textContent=muted?'마이크 켜기':'마이크 끄기';state(muted?'마이크가 꺼져 있어요.':'듣고 있어요. 천천히 말해도 돼요.')};
 $('sub').onclick=()=>{sub=!sub;$('cap').hidden=!sub;$('me').hidden=!sub||!lastMe;$('sub').querySelector('b').textContent=sub?'자막 끄기':'자막 켜기'};
 $('hint').onclick=()=>{conv?.sendUserMessage('힌트 주세요.')};
-addEventListener('pagehide',()=>finish());
-home();
+addEventListener('pagehide',()=>finish(false,true));
+try{const w=JSON.parse(sessionStorage.getItem('live-who'));if(w){$('ln').value=w.name;login(w,true)}}catch{}
 if(kakao)micCard();
 }
 </script>
