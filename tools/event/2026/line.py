@@ -19,7 +19,7 @@ const s=require('fs').readFileSync(process.argv[1],'utf8');
 const get=n=>{const m=s.match(new RegExp('(?:const |,|\\n)'+n+'=(?=[\\[{])')),i=m.index+m[0].length;let d=0,q='',k=i;for(;;k++){const c=s[k];if(q){if(c==='\\')k++;else if(c===q)q='';continue}if(c==="'"||c==='"'||c==='`')q=c;else if('[{'.includes(c))d++;else if(']}'.includes(c)&&!--d)break}return eval('('+s.slice(i,k+1)+')')};
 const B=get('B').suwon,D=get('D'),TR=get('TR').suwon,RD=get('RD'),VO=get('VO'),HOME=get('HOME');
 const O=get('SUBJ').map(x=>{const R=x.k==='toeic'?B.toeic:x.r.filter(r=>!r[7]||r[7]==='suwon'),dep=[];
- R.forEach(r=>r[1].split('\n').forEach(t=>dep.push({z:r[0],t,n:r[2],e:r[3],d:r[4],w:r[5],r:x.k==='toeic'?(r[6]?1:0):(HOME[r[5]]&&HOME[r[5]]!=='suwon'?1:0),g:((D.suwon[r[2]]||D.all[r[2]]||[])[1])||''})));
+ R.forEach(r=>r[1].split('\n').forEach(t=>dep.push({z:r[0],t,n:r[2],e:r[3],d:r[4],w:r[5],r:x.k==='toeic'?(r[6]?1:0):(HOME[r[5]]&&(r[8]||HOME[r[5]])!=='suwon'?1:0),g:((D.suwon[r[2]]||D.all[r[2]]||[])[1])||''})));
  const names=[...new Set(R.map(r=>r[2]))];
  return{k:x.k,n:x.n,c:x.c,l:x.l,lv:RD[x.k].map((v,i)=>({n:v[0],w:v[1],x:v[2],g:v[3],v:(VO[x.k]||[])[i]&&VO[x.k][i],c:x.k==='toeic'?TR[i]:['ko','one'].includes(x.k)?names:v[4]||[]})),dep}});
 process.stdout.write(JSON.stringify({L:O,RV:get('RV')}));

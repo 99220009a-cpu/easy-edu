@@ -60,8 +60,7 @@ cut('toeic:{suwon:{p:[[', '\ntoss:{p:', 'toeic:{' + hw)
 cut('const BE={', '\n', "const BE={toeic:{anyang:[...T25,['8주, 100% 출석','현금 11만 원 환급'],['8주, 80% 이상 수료','현금 6만 원 환급'],['4주, 100% 출석','현금 3만 원 환급']]},toss:{anyang:B8},eng:{all:TK},jp:{all:TK},cn:{all:TK}};")
 sub("let cur=new URLSearchParams(location.search).get('b');if(!B[cur])cur='suwon';", "let cur='anyang';")
 sub("const h=TE[n][1]", "const h=TE[n][1]", 0)
-sub("B[h].st+' 다이렉트'", "BO[h].st+' 다이렉트'")
-sub("', '+B[t[1]].st+' 다이렉트'", "', '+BO[t[1]].st+' 다이렉트'")
+sub("AT(n).map(b=>B[b].st)", "AT(n).map(b=>BO[b].st)")
 sub('B[cur].st,', 'B[cur].st,', s.count('B[cur].st,'))
 
 # ---------- 동작 ----------

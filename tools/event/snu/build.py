@@ -56,8 +56,7 @@ cut('toeic:{suwon:{p:[[', '\ntoss:{p:', 'toeic:{' + hw)
 # 할인: 공개 홍보페이지(/event/snu*)와 같은 내용. 토스·오픽은 전화 확인이라 표가 없다
 cut('const BE={', '\n', "const BE={toeic:{snu:T25},toss:{},eng:{all:TK},jp:{all:TK},cn:{all:TK}};")
 sub("let cur=new URLSearchParams(location.search).get('b');if(!B[cur])cur='suwon';", "let cur='snu';")
-sub("B[h].st+' 다이렉트'", "BO[h].st+' 다이렉트'")
-sub("', '+B[t[1]].st+' 다이렉트'", "', '+BO[t[1]].st+' 다이렉트'")
+sub("AT(n).map(b=>B[b].st)", "AT(n).map(b=>BO[b].st)")
 
 # ---------- 동작 ----------
 sub("'?b='+cur+'&s='+SUBJ[i].k", "'?s='+SUBJ[i].k")
@@ -110,7 +109,6 @@ sub("${N[k]?`<a", "${k!=='snu'?`<a")
 sub('<a href="../?b=${k}&s=${c[3]}">', '<a href="../?s=${c[3]}">')
 sub('src:url(../board/b.woff2) format("woff2")', 'src:url(data:font/woff2;base64,AAAA) format("woff2")')
 sub('<meta charset="utf-8">', '<meta charset="utf-8">' + re.search(r'(?s)(<meta charset="utf-8">)(\n<!-- 구글.*?</script>\n.*?</script>)', (ROOT / 'public/preview/2026/index.html').read_text())[2])
-sub("['토','13:00~15:00','스피킹 1']]]", "['토','13:00~15:00','스피킹 1'],['화목','18:40~20:00','JLPT N3 기초반'],['토','10:30~12:50','JLPT N1 기초반 (N2 준비)']]]")
 sub('<p>전화상담 매일 오전 9시~밤 9시</p>', '<p>전화상담 매일 오전 9시~밤 9시</p><p style="white-space:pre-line;font-size:14px;line-height:1.7;margin-top:14px">' + (ROOT / 'tools/event/snu/biz.txt').read_text().strip() + '</p>')
 (OUT / 'direct/index.html').write_text(s)
 subprocess.run([sys.executable, ROOT / 'tools/event/fontsub.py', OUT / 'direct/index.html'], check=True)

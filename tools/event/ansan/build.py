@@ -102,8 +102,7 @@ TB_ = [['토익 스파르타', '1개월 3만 원, 2개월 20만 원 할인'], ['
 CB_ = [['연간수강권', '6개월 수강료로 1년 수강'], ['3개월 등록', '1개월 무료 추가'], ['4개월 등록', '2개월 무료 추가'], ['6개월 등록', '4개월 무료 추가']]
 sub("const TK=[", "const EB=[" + EARLY + js(TB_ + Z)[1:] + ",SB=[" + EARLY + js(Z)[1:] + ",CB=[" + js(CB_ + Z)[1:] + ";const TK=[")
 sub("let cur=new URLSearchParams(location.search).get('b');if(!B[cur])cur='suwon';", "let cur='ansan';")
-sub("B[h].st+' 다이렉트'", "BO[h].st+' 다이렉트'")
-sub("', '+B[t[1]].st+' 다이렉트'", "', '+BO[t[1]].st+' 다이렉트'")
+sub("AT(n).map(b=>B[b].st)", "AT(n).map(b=>BO[b].st)")
 # 토익 목표에 토플과 패키지를 더한다
 sub("RD.toeic.map((r,i)=>[r[0]+' '+r[3],r[1],TR[cur][i]])", "RD.toeic.map((r,i)=>[r[0]+' '+r[3],r[1],TR[cur][i]]).concat(" + js([['토플', '유학, 편입, 해외 진학으로 토플이 필요한 분', [TF, TT]], ['1:1과 소수로 집중하기', '기초부터, 또는 900점 이상', [PK, C9]]]) + ")")
 sub("[['매일반','1/4~1/26','1/4~2/19'],...(cur==='songpa'?[['월수금반','1/4~1/25','1/4~2/17'],['화목금반','1/5~1/26','1/5~2/19']]:[])]", "[['매일반','1/4~1/27','1/4~2/24'],['월수금반','1/4~1/27','1/4~2/24'],['토요반','','1/9~2/27']]")
@@ -162,7 +161,6 @@ sub("${N[k]?`<a", "${k!=='ansan'?`<a")
 sub('<a href="../?b=${k}&s=${c[3]}">', '<a href="../?s=${c[3]}">')
 sub('src:url(../board/b.woff2) format("woff2")', 'src:url(data:font/woff2;base64,AAAA) format("woff2")')
 sub('<meta charset="utf-8">', '<meta charset="utf-8">' + re.search(r'(?s)(<meta charset="utf-8">)(\n<!-- 구글.*?</script>\n.*?</script>)', (ROOT / 'public/preview/2026/index.html').read_text())[2])
-sub("['토','13:00~15:00','스피킹 1']]]", "['토','13:00~15:00','스피킹 1'],['화목','18:40~20:00','JLPT N3 기초반'],['토','10:30~12:50','JLPT N1 기초반 (N2 준비)']]]")
 sub('<p>전화상담 매일 오전 9시~밤 9시</p>', '<p>전화상담 매일 오전 9시~밤 9시</p><p style="white-space:pre-line;font-size:14px;line-height:1.7;margin-top:14px">' + BIZ + '</p>')
 (OUT / 'direct/index.html').write_text(s)
 subprocess.run([sys.executable, ROOT / 'tools/event/fontsub.py', OUT / 'direct/index.html'], check=True)

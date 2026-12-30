@@ -1,6 +1,6 @@
 /* 주간 시간표로 고르고 묻기: 시간표 안(plan)과 전체 개편안(home)이 함께 쓴다. 필요한 자리: #pk 과목, #pg 시간표, #pn 안내, #tk 창 */
 const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,{L,RV}=@@DATA@@,TP=@@TP@@;
-const DN=[...'월화수목금토'],H0=10,H1=22,by=k=>L.find(x=>x.k===k),solo=k=>k==='ko'||k==='one',SN={jp:'일본어',cn:'중국어',ko:'한국어 외',one:'1:1 수업'};
+const DN=[...'월화수목금토'],H0=9,H1=22,by=k=>L.find(x=>x.k===k),solo=k=>k==='ko'||k==='one',SN={jp:'일본어',cn:'중국어',ko:'한국어 외',one:'1:1 수업'};
 const mm=t=>+t.slice(0,2)*60+ +t.slice(3,5),st=d=>d.t.slice(0,5),who=d=>d.w?(/원장$/.test(d.w)?d.w:d.w+' 강사'):'';
 const days=d=>d.includes('~')?DN.slice(DN.indexOf(d[0]),DN.indexOf(d[2])+1).map(x=>DN.indexOf(x)):DN.map((x,i)=>d.includes(x)?i:-1).filter(i=>i>=0);
 /* 받침에 맞춰 을/를을 붙인다 */
