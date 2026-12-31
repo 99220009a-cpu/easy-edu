@@ -27,7 +27,7 @@ JS = r'''
 /* 같은 반이 하루에 두 번 있으면 한 줄로 묶는다 */
 const list=R=>{const A=[];R.forEach(r=>r.tm.split('\n').forEach(t=>{const e=A.find(x=>x.n===r.n&&x.dy===r.dy&&x.w===r.w);e?e.m.push(t):A.push({...r,m:[t]})}));return A.sort((x,y)=>x.m[0]<y.m[0]?-1:1)};
 const who=W=>W.length?`<p class="tw${W.length>2?' m':''}">${W.slice(0,3).map(n=>`<span>${IMG[n]?`<img src="${IMG[n]}" alt="">`:`<i aria-hidden="true">${n[0]}</i>`}${W.length>2?'':n}</span>`).join('')}${W.length>2?`<span>${W.join(', ')}</span>`:''}</p>`:'';
-const row=r=>P1(SUBJ[a].k)?`<button type="button" class="w1" data-n="${r.n}"><b>${r.n}</b></button>`:`<button type="button" data-n="${r.n}"><time>${z?r.m[0].slice(0,5):'상담'}</time><span><b>${r.n}</b><small>${[r.dy.replace(' 또는 ','·'),r.w,r.m[1]&&r.m[1].slice(0,5)+'도 있음'].filter(Boolean).join(', ')||r.d}</small></span></button>`;
+const row=r=>P1(SUBJ[a].k)?`<button type="button" class="w1" data-n="${r.n}"><b>${r.n}</b></button>`:`<button type="button" data-n="${r.n}"><time>${z?r.m[0].slice(0,5):'상담'}</time><span><b>${r.n}</b><small>${[r.dy.replace(' 또는 ','·'),r.w,r.m[1]&&r.m[1].slice(0,5)+'도 있음',r.nt].filter(Boolean).join(', ')||r.d}</small></span></button>`;
 tl.innerHTML=SUBJ.map((s,i)=>`<button type="button" role="tab" aria-controls="tp" data-i="${i}" style="--c:${s.c}">${s.n.replace('·','·<br>')}</button>`).join('');
 const show=()=>{const s=SUBJ[a],R=rowsOf(s),zs=['o','a','e','s',''].filter(k=>R.some(r=>r.z===k));if(!zs.includes(z))z=zs[0];
  tp.style.setProperty('--c',s.c);$$('button',tl).forEach((b,i)=>{b.setAttribute('aria-selected',i===a);b.tabIndex=i===a?0:-1});
