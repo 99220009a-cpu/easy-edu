@@ -93,7 +93,7 @@ h1,h2,p{margin:0}
 .bar .r{text-align:right}
 #time{display:inline-block;background:#141d33b3;border-radius:9px;padding:2px 9px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 #time.last{background:#ffd9e5;color:#8a1c40}
-.say{position:absolute;left:18px;right:18px;bottom:calc(128px + env(safe-area-inset-bottom));display:grid;gap:9px;max-height:52%;align-content:end}
+.say{position:absolute;left:18px;right:18px;bottom:calc(128px + env(safe-area-inset-bottom));display:grid;gap:9px;max-height:66%;align-content:end}
 #state{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700}
 .lv{display:flex;align-items:center;gap:3px;height:18px}
 .lv i{width:3px;height:16px;border-radius:2px;background:#ffb37a;transform:scaleY(.35)}
@@ -104,6 +104,13 @@ h1,h2,p{margin:0}
 #cap p{line-height:1.36}
 #cap .en{font-size:22px;font-weight:700;line-height:1.7}#cap small{display:block;font-size:15px;font-weight:400;line-height:1.35;color:#ffd9b8}rt{font-size:.5em;font-weight:400}[lang=ja]{word-break:normal;overflow-wrap:anywhere;line-break:strict}
 #cap .ko{background:#fff;color:var(--ink);border-radius:14px;padding:9px 14px;font-size:16px;font-weight:700}
+#task{background:#fff;color:var(--ink);border-radius:16px;padding:10px 13px 11px;display:grid;gap:6px}
+.say:has(#task:not([hidden])) #me{display:none}.say:has(#task:not([hidden])) #cap .en{font-size:18px;line-height:1.55}.say:has(#task:not([hidden])) #cap small{font-size:13px}#state{text-shadow:0 1px 6px #000}
+#task>b{font-size:17px;line-height:1.35}
+#task ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:5px}
+#task li{background:var(--pink);border-radius:8px;padding:2px 7px;font-size:12px;line-height:1.4}#task li span{font-size:14px;font-weight:700;margin-right:4px}
+#task button{border:1.5px solid var(--main);background:#fff;color:var(--main);border-radius:11px;min-height:40px;font-size:15px;font-weight:700}
+#task p{font-size:17px;font-weight:700;line-height:1.65}#task small{display:block;font-size:14px;font-weight:400;line-height:1.35;color:var(--soft)}
 .keys{position:absolute;left:18px;right:18px;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .keys button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:5px;font-size:13px;font-weight:700}
 .keys span{width:58px;height:58px;border-radius:50%;background:#33415f;display:grid;place-items:center}
@@ -116,7 +123,7 @@ h1,h2,p{margin:0}
 <section id="call" hidden aria-label="유이와 대화 중"><div class="in">
   <img id="still" alt=""><video id="loop" muted loop playsinline aria-hidden="true" hidden></video><video id="lips" muted loop playsinline aria-hidden="true" hidden></video><div class="shade"></div>
   <div class="bar"><div class="who"><b>유이</b><span class="ai">AI 일본어 친구</span><br><span id="what"></span></div><div class="r"><span id="time" role="timer">남은 시간 5:00</span><br><span id="nth"></span></div></div>
-  <div class="say"><div id="state" role="status"><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span><span id="stateText"></span></div><p id="me" hidden></p><div id="cap" aria-live="polite"></div></div>
+  <div class="say"><div id="state" role="status"><span class="lv" aria-hidden="true"><i></i><i></i><i></i></span><span id="stateText"></span></div><p id="me" hidden></p><div id="cap" aria-live="polite"></div><div id="task" hidden></div></div>
   <div class="keys">
     <button type="button" id="mute" aria-pressed="false"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><b>마이크 끄기</b></button>
     <button type="button" id="sub"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 11h6M16 11h1M7 15h2M12 15h5"/></svg></span><b>자막 끄기</b></button>
@@ -185,14 +192,22 @@ Part C, answer the question:
 10. ${line(9)} Example answers: はい、休みです。 / いいえ、休みではありません。
 11. ${line(10)} Right answer today: __DAY__です。`;
 // 레벨 2 대화문. q: 유이의 질문, k: 유이가 읽어 주는 한국어, s: 회원이 말할 일본어
+// w: 화면에 보여 주는 단어, a: 회원 대답의 한글 발음
 const DIALOG=[
-  {q:'日本語が上手ですね。いつから習いはじめましたか。',k:'작년 봄부터 배우기 시작했어요.',s:'去年の春から習いはじめました。'},
-  {q:'最近、新しくやりはじめたことはなんですか。',k:'지난주부터 다이어트를 하기 시작했어요.',s:'先週からダイエットをしはじめました。'},
-  {q:'きのう、よく眠れましたか。',k:'아니요, 소설이 재미있어서 밤늦게까지 계속 읽었어요.',s:'いいえ、小説が面白くて、夜中まで読みつづけました。'},
-  {q:'ご飯を食べおわったら、すぐ皿洗いをしますか。',k:'네, 다 먹으면 바로 설거지를 해요.',s:'はい、食べおわったら、すぐ皿洗いをします。'},
-  {q:'もう帰りますか。',k:'네, 오늘 리포트를 다 썼으니까 집에 가요.',s:'はい、きょうのレポートを全部書きおわったから、帰ります。'},
-  {q:'傘、持っていますか。',k:'아니요, 갑자기 비가 내리기 시작했으니까 편의점에서 사요.',s:'いいえ、急に雨が降りだしたから、コンビニで買いましょう。'}
+  {q:'日本語が上手ですね。いつから習いはじめましたか。',k:'작년 봄부터 배우기 시작했어요.',s:'去年の春から習いはじめました。',a:'쿄넨노 하루카라 나라이하지메마시타',w:'去年 쿄넨 작년|春 하루 봄|習いはじめる 나라이하지메루 배우기 시작하다'},
+  {q:'最近、新しくやりはじめたことはなんですか。',k:'지난주부터 다이어트를 하기 시작했어요.',s:'先週からダイエットをしはじめました。',a:'센슈-카라 다이엣토오 시하지메마시타',w:'先週 센슈- 지난주|ダイエット 다이엣토 다이어트|しはじめる 시하지메루 하기 시작하다'},
+  {q:'きのう、よく眠れましたか。',k:'아니요, 소설이 재미있어서 밤늦게까지 계속 읽었어요.',s:'いいえ、小説が面白くて、夜中まで読みつづけました。',a:'이이에, 쇼-세츠가 오모시로쿠테, 요나카마데 요미츠즈케마시타',w:'小説 쇼-세츠 소설|面白くて 오모시로쿠테 재미있어서|夜中まで 요나카마데 밤늦게까지|読みつづける 요미츠즈케루 계속 읽다'},
+  {q:'ご飯を食べおわったら、すぐ皿洗いをしますか。',k:'네, 다 먹으면 바로 설거지를 해요.',s:'はい、食べおわったら、すぐ皿洗いをします。',a:'하이, 타베오왓타라, 스구 사라아라이오 시마스',w:'食べおわる 타베오와루 다 먹다|すぐ 스구 바로|皿洗い 사라아라이 설거지'},
+  {q:'もう帰りますか。',k:'네, 오늘 리포트를 다 썼으니까 집에 가요.',s:'はい、きょうのレポートを全部書きおわったから、帰ります。',a:'하이, 쿄-노 레포-토오 젠부 카키오왓타카라, 카에리마스',w:'レポート 레포-토 리포트|全部 젠부 전부|書きおわる 카키오와루 다 쓰다|帰る 카에루 돌아가다'},
+  {q:'傘、持っていますか。',k:'아니요, 갑자기 비가 내리기 시작했으니까 편의점에서 사요.',s:'いいえ、急に雨が降りだしたから、コンビニで買いましょう。',a:'이이에, 큐-니 아메가 후리다시타카라, 콤비니데 카이마쇼-',w:'急に 큐-니 갑자기|雨 아메 비|降りだす 후리다스 내리기 시작하다|コンビニ 콤비니 편의점|買う 카우 사다'}
 ];
+// 유이의 질문 아래에 붙이는 한글 발음과 뜻
+const READ={
+  '日本語が上手ですね。':'니혼고가 죠-즈데스네 · 일본어 잘하시네요','いつから習いはじめましたか。':'이츠카라 나라이하지메마시타까 · 언제부터 배우기 시작했어요?',
+  '最近、新しくやりはじめたことはなんですか。':'사이킹 아타라시쿠 야리하지메타 코토와 난데스까 · 요즘 새로 시작한 일은 뭐예요?',
+  'きのう、よく眠れましたか。':'키노- 요쿠 네무레마시타까 · 어제 잘 잤어요?','ご飯を食べおわったら、すぐ皿洗いをしますか。':'고항오 타베오왓타라 스구 사라아라이오 시마스까 · 밥을 다 먹으면 바로 설거지해요?',
+  'もう帰りますか。':'모- 카에리마스까 · 벌써 가세요?','傘、持っていますか。':'카사 못테이마스까 · 우산 있어요?'
+};
 // 2부는 부를 때마다 다른 이야기로 시작한다
 const FREE=[
   '日本語の勉強: いつから、どうして習いはじめましたか。 / これからも勉強しつづけたいですか。',
@@ -218,7 +233,7 @@ function start(k){
     return{level:'LEVEL 1',lesson:DRILL.replaceAll('__DAY__',day),greeting:`안녕하세요! 저는 AI 일본어 친구 유이예요. 오늘은 1회차 문장을 같이 연습해요. 먼저 듣고 따라 해 보세요. ${BOOK[0].s} 저는 학생입니다.`}}
   let i;do{i=Math.floor(Math.random()*FREE.length)}while(i===last);last=i;
   const free=[...FREE.slice(i),...FREE.slice(0,i)].map(x=>'- '+x).join('\n');
-  return{level:'LEVEL 2',lesson:TALK.replace('__FREE__',free),greeting:`こんにちは！ユイです。 제가 물어보면, 한국어를 듣고 일본어로 대답해 주세요. ${DIALOG[0].q} ${DIALOG[0].k}`};
+  return{level:'LEVEL 2',lesson:TALK.replace('__FREE__',free),greeting:`こんにちは！ユイです。 제가 일본어로 물어볼게요. 대답은 한국어로 알려 드리니까, 그 말을 일본어로 해 주세요. ${DIALOG[0].q} ${DIALOG[0].k} 일본어로 말해 보세요.`};
 }
 // 자막의 한자 위에 붙이는 읽는 법 (한자와 가나가 섞인 말은 /로 나눈다)
 const RUBY=`日本語|にほんご 上手|じょうず 去年|きょねん 春|はる 習い|なら/い 毎日|まいにち 楽し|たの/し 急に|きゅう/に 雨|あめ 雪|ゆき 降り|ふ/り 傘|かさ 持って|も/って 買い|か/い 午後|ごご 最近|さいきん 新し|あたら/し 先週|せんしゅう 一年前|いちねんまえ 英語|えいご 眠れ|ねむ/れ 小説|しょうせつ 面白|おもしろ 夜中|よなか 読み|よ/み 読んで|よ/んで 長い|なが/い 時間|じかん 見つ|み/つ 見ま|み/ま 見は|み/は 日記|にっき 書き|か/き 帰り|かえ/り 帰る|かえ/る 全部|ぜんぶ 手紙|てがみ ご飯|ご/はん 食べ|た/べ 皿洗い|さらあら/い お皿|お/さら 洗い|あら/い 時、|とき/、 笑い|わら/い 泣き|な/き 赤ちゃん|あか/ちゃん 仕事|しごと お疲れ|お/つか/れ 会い|あ/い 学生|がくせい 会社員|かいしゃいん 会社|かいしゃ 何曜日|なんようび 月曜日|げつようび 火曜日|かようび 水曜日|すいようび 木曜日|もくようび 金曜日|きんようび 土曜日|どようび 日曜日|にちようび 休み|やす/み 今日|きょう 明日|あした 昨日|きのう 私|わたし 朝|あさ 夜|よる 本を|ほん/を 飲み|の/み 話し|はな/し 勉強|べんきょう 映画|えいが 料理|りょうり 運動|うんどう 走り|はし/り 練習|れんしゅう 友達|ともだち 子供|こども 音楽|おんがく 聞き|き/き 作り|つく/り 週末|しゅうまつ 天気|てんき 大変|たいへん 大丈夫|だいじょうぶ 言葉|ことば 宿題|しゅくだい 家で|いえ/で 韓国|かんこく 旅行|りょこう 好き|す/き 少し|すこ/し 一緒|いっしょ 素敵|すてき`.split(' ').map(x=>x.split('|')).sort((a,b)=>b[0].length-a[0].length);
@@ -265,6 +280,7 @@ const key=s=>s.replace(/[\s。、！？.,!?「」'"]/g,'').replace(/私/g,'わ�
 const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
 const rb=(a,b)=>{const r=el('ruby',a);r.append(el('rt',b));return r};
 const book=t=>BOOK.find(b=>key(b.s)===key(t));
+const READS=new Map();setTimeout(()=>{for(const[a,b]of Object.entries(READ))READS.set(key(a),b);for(const d of DIALOG)READS.set(key(d.s),d.a)});
 // 읽는 법이 붙은 일본어 줄. 교재 문장이면 한글 발음도 붙인다
 function jaLine(t,tag='p'){
   const p=el(tag);p.lang='ja';
@@ -278,6 +294,7 @@ function jaLine(t,tag='p'){
       if(kana.length===bits.length)bits.forEach((c,j)=>p.append(/[一-龯]/.test(c)?rb(c,kana[j]):c));else p.append(rb(w[0],w[1]));
       i+=w[0].length;
     }
+    const r=READS.get(key(x));if(r){const s=el('small',r);s.lang='ko';p.append(s)}
   }
   return p;
 }
@@ -287,8 +304,20 @@ function split(t){
   for(const p of t.match(/[^.!?。！？]+[.!?。！？]*\s*/g)||[]){if(!/[\wㄱ-힣ぁ-龯]/.test(p))continue;const ja=/[ぁ-んァ-ヶ一-龯]/.test(p)&&!/[가-힣]/.test(p),z=out[out.length-1];if(z&&z.ja===ja)z.t+=p;else out.push({ja,t:p})}
   return out;
 }
+// 지금 일본어로 말할 문장: 한국어, 단어, 「일본어 보기」
+let now=null;
+function task(d){
+  if(d===now)return;now=d;$('task').hidden=!d;if(!d)return;
+  const b=el('button','일본어 보기');b.type='button';const u=el('ul');b.onclick=()=>{u.remove();b.replaceWith(jaLine(d.s))};
+  for(const w of d.w?d.w.split('|'):[]){const [j,p,...k]=w.split(' '),li=el('li'),s=el('span',j);s.lang='ja';li.append(s,p+' '+k.join(' '));u.append(li)}
+  $('task').replaceChildren(el('b',d.k),...(d.w?[u]:[]),b);
+}
+const has=(t,k)=>t.replace(/\s/g,'').includes(k.replace(/[\s.]/g,''));
 function caption(t){
-  $('cap').replaceChildren(...split(t).map(x=>{const p=x.ja?jaLine(x.t.trim()):el('p',x.t.trim());p.className=x.ja?'en':'ko';if(!x.ja)p.lang='ko';return p}));
+  if(lesson===1){const b=BOOK.slice(4,8).find(b=>has(t,b.k));task(b&&!key(t).includes(key(b.s))?b:null)}
+  else if(part===1){const d=DIALOG.find(d=>has(t,d.k));if(d)task(d)}
+  if(now)for(const x of[now.k,'일본어로 말해 보세요.'])t=t.replace(new RegExp('["“]?'+x.replace(/[.]/g,'[.]?')+'["”]?'),' ');
+  $('cap').replaceChildren(...split(t).filter(x=>!/^(네|はい)[.。!！\s]*$/.test(x.t.trim())).map(x=>{const p=x.ja?jaLine(x.t.trim()):el('p',x.t.trim());p.className=x.ja?'en':'ko';if(!x.ja)p.lang='ko';return p}));
   $('cap').scrollTop=0;
 }
 const saw=t=>{const b=book(t);if(b&&!seen.includes(b))seen.push(b)};
@@ -296,18 +325,17 @@ const saw=t=>{const b=book(t);if(b&&!seen.includes(b))seen.push(b)};
 function collect(t){
   const a=split(t);
   if(lesson===1){for(const x of a)if(x.ja)(x.t.match(/[^。！？!?]+/g)||[]).forEach(saw);return}
-  for(const d of DIALOG)if(part===1&&t.includes(d.k.replace(/[.]$/,''))&&!seen.includes(d))seen.push(d);
-  if(t.replace(/\s/g,'').includes('편하게이야기해볼까요'))second();
+  for(const d of DIALOG)if(part===1&&has(t,d.k)&&!seen.includes(d))seen.push(d);
   const i=a.findIndex((x,j)=>x.ja&&a[j-1]&&!a[j-1].ja&&a[j+1]&&/따라/.test(a[j+1].t));
   if(i<1||!lastMe)return;
   const jp=a[i].t.trim();
   if(key(jp)!==key(lastMe)&&!fixes.some(f=>key(f.jp)===key(jp)))fixes.push({me:lastMe,jp,why:a[i-1].t.trim()});
 }
-function second(){if(part===2)return;part=2;$('what').textContent=PART[1]}
+function second(){if(part===2)return;part=2;task(null);$('what').textContent=PART[1]}
 function heard({message,source,role}){
   if(!message)return;
   if((role||source)==='user'){if(message==='힌트 주세요.')return;lastMe=message;$('me').textContent='나: '+message;$('me').hidden=!sub;if(lesson===1)saw(message)}
-  else{caption(message);collect(message)}
+  else{if(has(message,TURN.slice(3,-1)))second();caption(message);collect(message)}
 }
 
 async function begin(k){
@@ -320,7 +348,7 @@ async function begin(k){
   busy(false);
   lesson=k;fixes=[];seen=[];part=1;half=false;lastMe='';warned=ending=muted=false;sub=true;
   $('mute').setAttribute('aria-pressed',false);$('mute').querySelector('b').textContent='마이크 끄기';$('sub').querySelector('b').textContent='자막 끄기';
-  $('cap').hidden=false;$('cap').replaceChildren();$('me').hidden=true;$('time').className='';$('time').textContent='남은 시간 '+mmss(MAX);
+  $('cap').hidden=false;now=null;$('task').hidden=true;$('cap').replaceChildren();$('me').hidden=true;$('time').className='';$('time').textContent='남은 시간 '+mmss(MAX);
   $('what').textContent=k===2?PART[0]:L[k-1].t;$('nth').textContent='';
   $('mute').disabled=$('hint').disabled=true;
   state('유이를 부르고 있어요.',true);show('call');film();
@@ -329,6 +357,7 @@ async function begin(k){
     const c=await EL.Conversation.startSession({
       agentId:AGENT,connectionType:'webrtc',
       dynamicVariables:start(k),
+      ...(k===2&&{overrides:{tts:{speed:.77}}}),
       onMessage:m=>{if(my===run)heard(m)},
       onModeChange:({mode})=>{if(my===run)talking=mode==='speaking';if(my===run&&!ending)state(muted?'마이크가 꺼져 있어요.':mode==='speaking'?'유이가 말하고 있어요.':'듣고 있어요. 모르면 한국어로 말해도 돼요.',mode==='speaking')},
       onError:e=>console.warn('live',e),
