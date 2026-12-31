@@ -312,4 +312,13 @@ sub('<details class="rf"><summary>수강료 환불 규정</summary>', '<p class=
 sub('<details><summary>개강일과 쉬는 날은 언제인가요?</summary>', '<details><summary>토익스피킹과 오픽 중에 무엇이 맞을까요?</summary><p>토스는 정해진 틀로 정확하게, 오픽은 내 이야기를 유창하게 말하는 시험입니다. 응시료, 시간, 문항을 <a href="about/#compare">비교표</a>로 정리했습니다.</p></details><details><summary>주차할 수 있나요?</summary><p>건물 지하 1~4층에 주차할 수 있습니다. 보통 30분에 1,500원이지만 학원에서 결제하면 30분에 600원입니다. 야외 공영주차장은 할인되지 않습니다.</p></details><details><summary>회사로 와서 수업할 수도 있나요?</summary><p>반월·시화 국가산업단지를 비롯해 안산 지역 기업과 학교로 출강합니다. <a href="about/#company">출강 안내</a>를 보시거나 070-7721-0550으로 문의해 주세요.</p></details><details><summary>개강일과 쉬는 날은 언제인가요?</summary>')
 sub(".textContent=ob?'이지어학원 '+BO[ob].n:B[cur].biz", '.textContent=B[cur].biz')
 sub('.biz{padding:22px 0 110px;', '.biz{white-space:pre-line;line-height:1.7;padding:22px 0 110px;')
+# ---------- 2018년 개원 ----------
+sub('<section class="sec" id="teacher">', '''<section class="sec opn" id="since"><div><h2>2018년, 안산 중앙역 앞에 문을 열었습니다</h2><dl><div><dt>2018년</dt><dd>5월에 안산이지어학원을 열었습니다. 이교희 강사의 토익도 이때 시작해 지금까지 이어집니다.</dd></div><div><dt>2022년</dt><dd>KCIA 한국소비자산업평가에서 안산시 단원구 어학원 부문 1위에 올랐습니다.</dd></div><div><dt>2024년</dt><dd>안산미디어라이브러리 영어특화프로그램 교육을 맡았습니다.</dd></div></dl><a class="b" href="about/#history">학원 연혁 보기</a></div><img src="about/i/sign.webp" loading="lazy" width="1100" height="734" alt="벽에 붙은 안산이지어학원 로고와 이름"></section>
+<section class="sec" id="teacher">''')
+sub('\n/* 점수 */\n', '''
+/* 2018년 개원 */
+.opn{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,80px);align-items:center;background:var(--z6)}.opn img{width:100%;height:auto;display:block}.opn dl{margin:24px 0 26px}.opn dl div{display:grid;grid-template-columns:92px 1fr;padding:14px 0;border-top:1px solid #14264f33}.opn dt{font-weight:800;font-size:19px}.opn dd{margin:0;line-height:1.6}
+@media(max-width:860px){.opn{grid-template-columns:minmax(0,1fr)}.opn img{order:-1}}
+/* 점수 */
+''')
 sub('<h2>가까운 지점을 고르세요</h2>', '<h2>가까운 지점을 고르세요</h2><p class="ac" style="margin:18px 0 6px"><a class="b" href="about/">학원 소개, 연혁, 사진 보기</a></p>')
