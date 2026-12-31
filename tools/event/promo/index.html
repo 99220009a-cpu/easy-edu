@@ -1,0 +1,124 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><style>
+@font-face{font-family:P;src:url(f/PretendardVariable.woff2);font-weight:45 920}
+*{box-sizing:border-box;margin:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#10243a;font-family:P;color:#fff;letter-spacing:-.03em;word-break:keep-all}
+#bg{position:absolute;inset:0;background:radial-gradient(900px 700px at 50% 56%,#1b3d5f 0,#10243a 70%)}
+.abs{position:absolute;left:0;top:0}
+.ln{position:absolute;left:60px;width:960px;overflow:hidden;white-space:nowrap}
+.ln>span{display:inline-block}
+.h{font-weight:800;font-size:104px;line-height:1.22;height:130px}
+.s{font-weight:500;font-size:44px;line-height:1.4;height:64px;color:#c5d3e0;letter-spacing:-.02em}
+.m{color:#66e3c1}
+.box{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden;background:#0a1828}
+.box canvas,.box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.tag{white-space:nowrap;position:absolute;font-size:30px;font-weight:700;border-radius:12px;padding:7px 16px;background:#10243ad9;letter-spacing:-.01em}
+.card{position:absolute;width:225px;height:330px;border-radius:26px;overflow:hidden;background:#e9eff3;color:#152332}
+.card img{width:100%;height:226px;object-fit:cover;object-position:50% 12%;display:block}
+.card b{display:block;font-size:34px;font-weight:800;padding:12px 16px 0;line-height:1.2}.card i{display:block;font-style:normal;font-size:26px;font-weight:600;color:#1059bb;padding:2px 16px}
+.chip{position:absolute;height:74px;line-height:74px;border-radius:18px;background:#fff;color:#152332;font-size:38px;font-weight:700;padding:0 28px;white-space:nowrap}
+.bub{position:absolute;border-radius:34px;padding:22px 32px;font-size:42px;font-weight:600;line-height:1.35;letter-spacing:-.02em}
+.sub{position:absolute;left:60px;width:960px;height:96px;overflow:hidden}
+.sub div{display:flex;align-items:center;justify-content:space-between;height:96px;font-size:72px;font-weight:800;line-height:1}
+.sub small{font-size:32px;font-weight:700;border:3px solid #7f95aa;color:#c5d3e0;border-radius:12px;padding:8px 16px}
+</style></head><body><div id="bg"></div><div id="stage" class="abs"></div>
+<script>
+const D=38.4,B={home:4.8,cls:9.6,tv:14.4,room:18.6,ai:23.4,sub:29.4,end:34.2};
+const bez=(a,b,c,d)=>x=>{if(x<=0)return 0;if(x>=1)return 1;let l=0,h=1,t=x;for(let i=0;i<24;i++){const X=3*a*t*(1-t)**2+3*c*t*t*(1-t)+t**3;X<x?l=t:h=t;t=(l+h)/2}return 3*b*t*(1-t)**2+3*d*t*t*(1-t)+t**3};
+const out=bez(.16,1,.3,1),inn=bez(.6,0,.9,.35),io=bez(.65,0,.35,1),cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const pr=(t,a,b,e=out)=>e(cl((t-a)/(b-a))),mix=(a,b,p)=>a+(b-a)*p;
+const spring=(t,k=170,c=15)=>{if(t<=0)return 0;const w=Math.sqrt(k),z=c/(2*w),d=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t))};
+const S=document.getElementById('stage');
+const mk=(cls,html='',par=S,css='')=>{const e=document.createElement('div');e.className=cls;e.innerHTML=html;e.style.cssText=css;par.append(e);return e};
+// 영상 조각
+const N={opic:150,opic2:150,jp:150,toss:150,high:150,yuiL:120,yuiT:150,emT:150,emL:118,short:150},pics={};
+const img=s=>{const i=new Image();i.src=s;return i};
+const fr=(k,t)=>{const n=N[k],i=((Math.floor(t*30)%n)+n)%n+1,s=`f/${k}/${String(i).padStart(3,'0')}.jpg`;return pics[s]||(pics[s]=img(s))};
+let todo=[];
+const clip=(par,css='')=>{const c=document.createElement('canvas');c.style.cssText=css;par.append(c);c.show=(k,t)=>{const i=fr(k,t);todo.push(i.decode().then(()=>{if(c.width!==i.naturalWidth||c.height!==i.naturalHeight){c.width=i.naturalWidth;c.height=i.naturalHeight}c.getContext('2d').drawImage(i,0,0)}))};return c};
+// 네 귀퉁이로 붙이기
+function quad(w,h,p){const [x0,y0,x1,y1,x2,y2,x3,y3]=p,dx1=x1-x2,dx2=x3-x2,sx=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,sy=y0-y1+y2-y3,q=dx1*dy2-dx2*dy1,g=(sx*dy2-dx2*sy)/q,k=(dx1*sy-sx*dy1)/q;
+ const a=x1-x0+g*x1,b=x3-x0+k*x3,d=y1-y0+g*y1,e=y3-y0+k*y3;return `matrix3d(${a/w},${d/w},0,${g/w},${b/h},${e/h},0,${k/h},0,0,1,0,${x0},${y0},0,1)`}
+const rc=(x,y,w,h)=>[x,y,x+w,y,x+w,y+h,x,y+h];
+// 교실 사진
+const RS=1.75,RX=-440*RS,RY=600;const TVq=[515,108.5,987.5,76,942,451,527,368].map((v,i)=>i%2?RY+v*RS:RX+v*RS);
+const room=mk('abs','<img src="f/room.jpg" style="width:'+1200*RS+'px;display:block">',S,'transform-origin:0 0;-webkit-mask-image:linear-gradient(#0000 0,#000 9%,#000 82%,#0000 100%)');
+// 움직이는 창 하나가 끝까지 이어진다
+const W=mk('box');const wJp=clip(W),wHome=mk('','<img src="f/home1.jpg" style="position:static;height:auto;display:block"><img src="f/home2.jpg" style="position:static;height:auto;display:block">',W,'position:absolute;left:0;top:0;width:100%'),wCls=clip(W),wShort=clip(W),wEm=clip(W),wMint=mk('','',W,'position:absolute;inset:0;background:#66e3c1');
+const KEY=[ // t, 창의 자리, 안쪽 크기, 둥글기
+ [0,rc(60,800,960,540),960,540,30],[B.home-.25,rc(60,800,960,540),960,540,30],[B.home+.6,rc(270,610,540,1130),540,1130,66],[B.cls-.25,rc(270,610,540,1130),540,1130,66],[B.cls+.55,rc(60,640,960,540),960,540,30],[B.tv-.2,rc(60,640,960,540),960,540,30],[B.tv+.85,TVq,960,540,2],[B.room-.25,TVq,960,540,2],[B.room+.6,rc(290,640,500,889),500,889,54],[B.ai-.25,rc(290,640,500,889),500,889,54],[B.ai+.55,rc(60,600,470,588),470,588,34],[B.sub-.25,rc(60,600,470,588),470,588,34],[B.sub+.5,rc(60,430,960,10),960,10,5],[B.end-.1,rc(60,430,960,10),960,10,5],[B.end+.7,rc(190,1052,700,14),700,14,7],[99,rc(190,1052,700,14),700,14,7]];
+function win(t){let i=0;while(t>=KEY[i+1][0])i++;const a=KEY[i],b=KEY[i+1],p=io(cl((t-a[0])/(b[0]-a[0]))),w=mix(a[2],b[2],p),h=mix(a[3],b[3],p);W.style.width=w+'px';W.style.height=h+'px';W.style.borderRadius=mix(a[4],b[4],p)+'px';W.style.transform=quad(w,h,a[1].map((v,j)=>mix(v,b[1][j],p)));
+ const phone=(t>B.home&&t<B.cls)||(t>B.room&&t<B.ai);W.style.boxShadow=phone?'0 0 0 10px #050d17,0 0 0 12px #38526b,0 40px 90px #0009':t>B.tv&&t<B.room||t>B.sub?'none':'0 30px 80px #0007'}
+const op=(e,v)=>{e.style.opacity=v;e.style.visibility=v<=0?'hidden':'visible'};
+const xf=(t,a,d=.45)=>pr(t,a,a+d,io);
+// 글
+const line=(cls,y,html)=>{const e=mk('ln '+cls,`<span>${html}</span>`,S,`top:${y}px`);return e.firstChild};
+const say=(e,t,a,z,d=0)=>{const i=pr(t,a+d,a+d+.75),o=pr(t,z,z+.32,inn);e.style.transform=`translateY(${(1-i)*115-o*115}%)`;e.parentNode.style.visibility=t<a+d||t>z+.33?'hidden':'visible'};
+const T={
+ a1:line('h',250,'보기만 하는 수업이 아닌,'.replace('보기만 하는 수업이 아닌,','<span style="font-size:88px">보기만 하는 수업이 아닌,</span>')),a2:line('h',385,'<span class="m" style="font-size:150px;line-height:1.1">함께하는 수업</span>'),
+ b1:line('h',200,'시작은'),b2:line('h',330,'<span class="m">다이렉트 홈페이지</span>'),b3:line('s',480,'수업 찾기부터 입장까지 한곳에서'),
+ c1:line('h',200,'일타강사와'),c2:line('h',330,'<span class="m">직접 소통</span>합니다'),c3:line('s',480,'WEBEX로 같은 시간에 묻고 답하는 수업'),
+ d1:line('h',200,'<span class="m">Cisco 전문 장비</span>로'),d2:line('h',330,'강의실을 잇습니다'),d3:line('s',480,'지금 이지어학원이 참여하고 있습니다'),
+ e1:line('h',200,'과목별'),e2:line('h',330,'<span class="m">반복학습실</span>'),e3:line('s',480,'배운 내용을 입에 붙을 때까지'),
+ f1:line('h',200,'AI와 일대일로'),f2:line('h',330,'<span class="m">티칭과 프리토킹</span>'),f3:line('s',480,'틀린 말은 고쳐 주고, 대화는 이어 갑니다'),
+ g1:line('h',270,'배우고 싶은 과목 모두')};
+document.querySelectorAll('.ln.h').forEach(e=>{if(/150px/.test(e.innerHTML))e.style.height='180px'});
+// 1 함께 듣는 작은 창
+const strip=['high','opic','toss'].map((k,i)=>{const b=mk('box','',S,'width:306px;height:172px;border-radius:20px');b.k=k;b.c=clip(b);return b});
+const ring=mk('abs','',S,'border:7px solid #66e3c1');
+// 3 강사
+const TE=[['choi.jpg','최경미','토익, 토스'],['shin.png','신지은','오픽'],['woo.png','최우연','일본어, JLPT'],['yun.png','윤은정','중국어']].map(([f,n,s])=>mk('card',`<img src="f/${f}"><b>${n}</b><i>${s}</i>`));
+const spk=mk('tag','신지은 강사, 오픽 수업',S,'left:84px;top:664px;z-index:3');
+const cis=['6개 전 지점','지점마다 3대 이상'].map(x=>mk('chip',x));
+// 4 학습실
+const ph=['st-en.png','st-jp.png'].map(f=>{const b=mk('box',`<img src="f/${f}">`,S,'width:400px;height:832px;border-radius:48px;box-shadow:0 0 0 9px #050d17,0 0 0 11px #38526b');return b});
+S.append(W);
+const phl=['영어회화','문법 쇼츠','일본어회화'].map(x=>mk('chip',x));
+// 5 AI
+const yui=mk('box','',S,'width:470px;height:588px;border-radius:34px;box-shadow:0 30px 80px #0007'),yT=clip(yui);
+const nm=[mk('tag','영어 Emma',S,'left:84px;top:1112px'),mk('tag','일본어 유이',S,'left:574px;top:1112px')];
+const soon=mk('tag','준비 중',S,'left:826px;top:236px;background:#fff;color:#10243a;font-size:38px;padding:10px 22px');
+const aiN=mk('tag','AI로 만든 인물',S,'left:792px;top:624px;font-size:26px');
+const bub=[mk('bub','I <b>go</b> to Suwon yesterday.',S,'left:300px;top:1236px;width:720px;background:#1059bb'),mk('bub','어제 일이니까 <b style="color:#1059bb">went</b>라고 해요.',S,'left:60px;top:1356px;width:720px;background:#fff;color:#152332'),mk('bub','I <b class="m">went</b> to Suwon yesterday.',S,'left:300px;top:1476px;width:720px;background:#1059bb'),mk('bub','What did you do there?',S,'left:60px;top:1596px;width:560px;background:#fff;color:#152332')];
+// 6 과목
+const SU=['영어회화','토익','토익스피킹','오픽','일본어회화','JLPT','중국어','HSK','한국어','논술'].map((x,i)=>{const e=mk('sub',`<div><span>${x}</span>${i>6?'<small>준비 중</small>':''}</div>`,S,`top:${480+i*116}px`);return e.firstChild});
+// 7 끝
+const eq=['수업','반복','AI 대화'].map(x=>mk('chip',x,S,'font-size:66px;height:136px;line-height:136px;border-radius:34px;padding:0 46px;font-weight:800')),plus=[0,1].map(()=>mk('abs m','+',S,'font-size:96px;font-weight:700;line-height:136px'));
+const logo=mk('abs','<img src="/logo.png" style="width:250px;display:block">',S),brand=line('h',880,'<span style="font-size:158px;letter-spacing:-.045em">다이렉트<span class="m">EASY</span></span>');brand.parentNode.style.cssText+=';left:0;width:1080px;text-align:center;height:176px;top:866px';brand.firstChild.style.lineHeight='176px';
+const e1=line('s',1110,'학원과 동일한 소통수업, 다이렉트'),e2=line('s',1200,'이지어학원');for(const e of[e1,e2]){e.parentNode.style.textAlign='center'}e1.parentNode.style.cssText+=';font-size:54px;height:78px;color:#fff;font-weight:700';
+const W3=eq.map(e=>e);
+window.render=async t=>{todo=[];win(t);
+ op(wJp,t<B.home+.5?1:0);if(t<B.home+.6)wJp.show('jp',t);
+ op(wHome,xf(t,B.home,.4)*(t<B.cls+.4?1:0));wHome.style.transform=`translateY(${-(W.offsetWidth/780)*(1300*pr(t,B.home+1.5,B.home+2.5,io)+780*pr(t,B.home+3.2,B.home+4.1,io))}px)`;
+ op(wCls,xf(t,B.cls,.4)*(t<B.room+.4?1:0));if(t>B.cls&&t<B.room+.5)wCls.show(t<B.tv?'opic2':'toss',t<B.tv?t-B.cls:t-B.tv);
+ op(wShort,xf(t,B.room,.4)*(t<B.ai+.4?1:0));if(t>B.room&&t<B.ai+.5)wShort.show('short',t-B.room);
+ op(wEm,xf(t,B.ai,.4));if(t>B.ai&&t<B.sub+.6)wEm.show(t>B.ai+2.1&&t<B.ai+3.4||t>B.ai+4.4?'emT':'emL',t-B.ai);
+ op(wMint,xf(t,B.sub,.3));
+ const X=(e,x,y,s=1,o=1)=>{e.style.transform=`translate(${x}px,${y}px) scale(${s})`;op(e,o)};
+ // 글
+ const st=t+.6;say(T.a1,st,0,B.home+.3);say(T.a2,t,1.2,B.home-.35,0);
+ for(const[p,a,z,n]of[['b',B.home,B.cls],['c',B.cls,B.tv],['d',B.tv,B.room],['e',B.room,B.ai],['f',B.ai,B.sub]])[1,2,3].forEach(i=>say(T[p+i],t,a,z-.35,.02+i*.1));
+ say(T.g1,t,B.sub,B.end-.35,.15);
+ // 1
+ strip.forEach((b,i)=>{const o=1-pr(t,B.home-.35+i*.05,B.home,inn);X(b,60+i*327,1368+(1-o)*60,1,o);if(o>0)b.c.show(b.k,t+i)});
+ {const seq=[0,1,2,3,0],i=Math.min(4,Math.floor(t/.95)),j=Math.max(0,i-1),p=pr(t,i*.95,i*.95+.35,io),R=k=>k?[60+(k-1)*327,1368,306,172,20]:[60,800,960,540,30],a=R(seq[t<.95?0:j]),b=R(seq[i]),q=a.map((v,k)=>mix(v,b[k],p));ring.style.width=q[2]+14+'px';ring.style.height=q[3]+14+'px';ring.style.borderRadius=q[4]+7+'px';X(ring,q[0]-7,q[1]-7,1,t<B.home-.3?1:0)}
+ // 3
+ op(spk,pr(t,B.cls+.7,B.cls+1)*(1-pr(t,B.tv-.45,B.tv-.2)));
+ TE.forEach((e,i)=>{const s=spring(t-(B.cls+.9+i*.22)),o=pr(t,B.tv-.4+i*.04,B.tv-.05+i*.04,inn);X(e,60+i*245,1240+(1-s)*160+o*200,.8+.2*s,cl(s*2)*(1-o))});
+ const rp=pr(t,B.tv-.1,B.tv+.85,io),ro=pr(t,B.room-.3,B.room+.1,io);op(room,rp*(1-ro));{const z=mix(1.35,1,rp)+0*t;room.style.transform=`translate(${RX+(RX*-1*0)+(540-RX)*(1-z)}px,${RY+500*(1-z)}px) scale(${z})`}
+ cis.forEach((e,i)=>{const s=spring(t-(B.tv+1.3+i*.25)),o=pr(t,B.room-.35,B.room-.1,inn);X(e,i?400:60,1700+(1-s)*50,.85+.15*s,cl(s*2)*(1-o))});
+ // 4
+ ph.forEach((e,i)=>{const p=pr(t,B.room+.35+i*.12,B.room+1.15+i*.12),o=pr(t,B.ai-.3,B.ai+.05,inn);X(e,mix(340,i?640:40,p),720+(1-p)*40+Math.sin(t*1.2+i*2)*5,1,(t>B.room+.35?1:0)*(1-o))});
+ phl.forEach((e,i)=>{const s=spring(t-(B.room+1.1+i*.2)),o=pr(t,B.ai-.35,B.ai-.1,inn),w=e.offsetWidth;X(e,[240,540,840][i]-w/2-(i===0?0:0),(i===1?1652:1600)+(1-s)*40,.85+.15*s,cl(s*2)*(1-o))});
+ // 5
+ {const p=pr(t,B.ai+.2,B.ai+.95),o=pr(t,B.sub-.3,B.sub,inn);X(yui,550+(1-p)*560,600+o*90,1,(t>B.ai+.2?1:0)*(1-o));if(t>B.ai&&t<B.sub+.1)yT.show(t<B.ai+1.9?'yuiT':'yuiL',t-B.ai);
+  nm.forEach((e,i)=>op(e,pr(t,B.ai+.9+i*.1,B.ai+1.2+i*.1)*(1-o)));{const s=spring(t-B.ai-.7,220,13);X(soon,0,0,s,cl(s*2)*(1-o))}op(aiN,pr(t,B.ai+.9,B.ai+1.2)*(1-o));
+  bub.forEach((e,i)=>{const s=spring(t-(B.ai+1.1+i*.95),200,17);e.style.transformOrigin=i%2?'0 50%':'100% 50%';X(e,0,(1-s)*40+o*80,.85+.15*s,cl(s*2.5)*(1-o))})}
+ // 6
+ SU.forEach((e,i)=>{const p=pr(t,B.sub+.45+i*.17,B.sub+1.05+i*.17),o=pr(t,B.end-.4+i*.02,B.end-.08+i*.02,inn);e.style.transform=`translateY(${(1-p)*110-o*110}%)`;e.style.opacity=i>6?.72:1;e.parentNode.style.visibility=p<=0||o>=1?'hidden':'visible'});
+ // 7
+ {const p=pr(t,B.end+1,B.end+1.45,io);eq.forEach((e,i)=>{const s=spring(t-(B.end-.05+i*.2)),ws=eq.map(q=>q.offsetWidth),G=70,x=(1080-ws[0]-ws[1]-ws[2]-2*G)/2+ws.slice(0,i).reduce((a,b)=>a+b+G,0),w=ws[i];if(i<2)X(plus[i],mix(x+w+G/2-28,512,p),mix(756,900,p),1-.6*p,pr(t,B.end+.1+i*.2,B.end+.3+i*.2)*(1-p));X(e,mix(x,540-w/2,p),mix(770,900,p)+(1-s)*60,(.8+.2*s)*(1-.55*p),cl(s*2)*(1-pr(t,B.end+1.25,B.end+1.45)))});
+  const l=spring(t-B.end-1.3,150,14);X(logo,415,560+(1-l)*70,1,cl(l*2));
+  say(brand,t,B.end+1.3,99);say(e1,t,B.end+1.75,99);say(e2,t,B.end+1.95,99)}
+ await Promise.all(todo)};
+window.ready=Promise.all([document.fonts.load('800 50px P'),...[...document.images].map(i=>i.decode().catch(()=>{}))]).then(()=>document.fonts.ready);
+</script></body></html>
