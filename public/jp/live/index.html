@@ -227,6 +227,8 @@ const L=[
   {t:'LEVEL 1 · 1회차 문장 연습',d:'듣고 따라 말하기 → 일본어로 바꾸기 → 짧게 대답하기',go:'문장 연습 시작하기'},
   {t:'LEVEL 2 · 1회차 회화',d:'한국어 듣고 일본어로 대답하기 → 그 문장으로 자유롭게 이야기하기',go:'회화 시작하기'}
 ];
+// 레벨마다 다른 모델: 1은 이지모델 3, 2는 이지모델 아바타1
+const pic=k=>k===2?'yui2.jpg':'yui.jpg';
 let last=-1;
 function start(k){
   if(k===1){const day='日月火水木金土'[new Date(Date.now()+9*36e5).getUTCDay()]+'曜日';
@@ -258,7 +260,7 @@ $('cards').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){n=+
 
 function home(){
   document.querySelectorAll('#cards button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
-  $('review').textContent=L[n-1].go;
+  $('face').src=pic(n);$('face').style.objectPosition=n===2?'50% 34%':'';$('review').textContent=L[n-1].go;
   if(member)$('hello').textContent=member.name+'님 · '+ +member.end.slice(5,7)+'월 '+ +member.end.slice(8)+'일까지';
 }
 function show(id){for(const x of['login','start','call','end'])$(x).hidden=x!==id;scrollTo(0,0)}
@@ -351,7 +353,7 @@ async function begin(k){
   $('cap').hidden=false;now=null;$('task').hidden=true;$('cap').replaceChildren();$('me').hidden=true;$('time').className='';$('time').textContent='남은 시간 '+mmss(MAX);
   $('what').textContent=k===2?PART[0]:L[k-1].t;$('nth').textContent='';
   $('mute').disabled=$('hint').disabled=true;
-  state('유이를 부르고 있어요.',true);show('call');film();
+  state('유이를 부르고 있어요.',true);show('call');film(k);
   const back=t=>{if(my!==run)return;run++;stopFilm();home();show('start');fail(t)};
   try{
     const c=await EL.Conversation.startSession({
@@ -384,7 +386,7 @@ function finish(broken){
   conv=null;startAt=0;try{Promise.resolve(c?.endSession()).catch(()=>{})}catch{}
   try{wake?.release()}catch{}wake=null;stopFilm();home();
   if(!sec&&!c){show('start');return}
-  $('face2').src='yui.jpg';$('endTitle').textContent=broken?'연결이 끊겼어요':'수고했어요!';
+  $('face2').src=pic(lesson);$('endTitle').textContent=broken?'연결이 끊겼어요':'수고했어요!';
   $('endInfo').textContent=`${L[lesson-1].t} · ${sec>=60?Math.floor(sec/60)+'분 ':''}${sec%60}초`;
   const one=lesson===1,put=(t,list,f)=>list.length?[el('h2',t),...list.map(f)]:[];
   const art=(jp,ko,me)=>{const a=el('article');if(me)a.append(el('s',me));const b=jaLine(jp,'b');b.querySelectorAll('small').forEach(s=>s.remove());a.append(b,el('p',ko));return a};
@@ -398,10 +400,10 @@ let urls=[],lip=0;
 async function clip(id,f,my){
   try{const q=await fetch('v/'+f+'.mp4');if(!q.ok)return;const b=await q.blob();if(my!==run)return;const u=URL.createObjectURL(b),v=$(id);urls.push(u);v.src=u;await v.play();if(my===run)v.hidden=false}catch{}
 }
-function film(){
-  $('still').src='yui.jpg';
+function film(k){
+  $('still').src=pic(k);
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  const my=run;clip('loop','1',my);clip('lips','1t',my);
+  const my=run;clip('loop',String(k),my);clip('lips',k+'t',my);
   // 말할 때만 말하는 영상을 보인다. 소리 크기를 읽을 수 있으면 문장 사이에 쉴 때는 멈춘다
   let loud=0,heardAny=false;
   lip=setInterval(()=>{
