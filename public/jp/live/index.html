@@ -184,38 +184,46 @@ Part C, answer the question:
 9. ${line(8)} Example answers: はい、学生です。 / いいえ、学生ではありません。会社員です。
 10. ${line(9)} Example answers: はい、休みです。 / いいえ、休みではありません。
 11. ${line(10)} Right answer today: __DAY__です。`;
-const TALK=`LEVEL 2, lesson 1: ます형 + はじめる / つづける / おわる / だす
-Scenes. Each has the lesson's own sentences and questions that fit.
-- 日本語の勉強: 日本語が上手ですね。いつから習いはじめましたか。 → 去年の春から習いはじめました。 / 日本語を習いはじめて、毎日が楽しくなりました。
-- 雨や雪の日: 急に雨が降りだしましたね。傘、持っていますか。 → いいえ。急に雨が降りだしたから、コンビニで買いましょう。 / 午後から雪が降りはじめました。
-- 新しくはじめたこと: 最近、新しくやりはじめたことはなんですか。 → 先週からダイエットをしはじめました。 / 一年前から英語を習いはじめました。
-- 夜: きのう、よく眠れましたか。 → いいえ、小説が面白くて、夜中まで読みつづけました。 / 長い時間テレビを見つづけました。 / 毎日日記を書きつづけました。
-- 仕事のあと: もう帰りますか。 → はい、きょうのレポートを全部書きおわったから、帰ります。 / 手紙を書きおわりました。
-- ご飯のあと: ご飯を食べおわったら、すぐ皿洗いをしますか。 / ご飯を全部食べおわったら、お皿を洗いましょう。
-- 気持ち: どんな時、急に笑いだしたり、泣きだしたりしますか。 / 赤ちゃんが急に泣きだしました。
-Opening scene of this call: __SCENE__`;
-const SCENE=[
-  ['日本語の勉強','こんにちは！ユイです。日本語が上手ですね。いつから習いはじめましたか。'],
-  ['雨や雪の日','こんにちは！ユイです。あ、急に雨が降りだしましたね。傘、持っていますか。'],
-  ['新しくはじめたこと','こんにちは！ユイです。最近、新しくやりはじめたことはなんですか。'],
-  ['仕事のあと','お疲れさまです！ユイです。もう帰りますか。レポートは全部書きおわりましたか。']
+// 레벨 2 대화문. q: 유이의 질문, k: 유이가 읽어 주는 한국어, s: 회원이 말할 일본어
+const DIALOG=[
+  {q:'日本語が上手ですね。いつから習いはじめましたか。',k:'작년 봄부터 배우기 시작했어요.',s:'去年の春から習いはじめました。'},
+  {q:'最近、新しくやりはじめたことはなんですか。',k:'지난주부터 다이어트를 하기 시작했어요.',s:'先週からダイエットをしはじめました。'},
+  {q:'きのう、よく眠れましたか。',k:'아니요, 소설이 재미있어서 밤늦게까지 계속 읽었어요.',s:'いいえ、小説が面白くて、夜中まで読みつづけました。'},
+  {q:'ご飯を食べおわったら、すぐ皿洗いをしますか。',k:'네, 다 먹으면 바로 설거지를 해요.',s:'はい、食べおわったら、すぐ皿洗いをします。'},
+  {q:'もう帰りますか。',k:'네, 오늘 리포트를 다 썼으니까 집에 가요.',s:'はい、きょうのレポートを全部書きおわったから、帰ります。'},
+  {q:'傘、持っていますか。',k:'아니요, 갑자기 비가 내리기 시작했으니까 편의점에서 사요.',s:'いいえ、急に雨が降りだしたから、コンビニで買いましょう。'}
 ];
+// 2부는 부를 때마다 다른 이야기로 시작한다
+const FREE=[
+  '日本語の勉強: いつから、どうして習いはじめましたか。 / これからも勉強しつづけたいですか。',
+  '新しくはじめたこと: 최근 시작한 운동, 취미, 공부. / どうしてはじめましたか。毎日しつづけていますか。',
+  '夜にすること: 夜中まで見つづけたドラマや、読みつづけた本はありますか。',
+  '仕事や家のこと: きょう、もう全部しおわったことはなんですか。 / しおわったら、なにをしますか。',
+  '急に起きたこと: 急に雨が降りだした時、どうしますか。 / どんな時、急に笑いだしますか。'
+];
+const PART=['LEVEL 2 · 1부 듣고 일본어로 대답','LEVEL 2 · 2부 자유롭게 말하기'],HALF=165;
+const TURN='이제 편하게 이야기해 볼까요?';
+const TALK=`LEVEL 2, lesson 1: ます형 + はじめる / つづける / おわる / だす
+Part 1 dialogue (your greeting has already spoken number 1, both the question and the Korean line):
+${DIALOG.map((d,i)=>`${i+1}. You ask: ${d.q}\n   Korean line you read: ${d.k}\n   Learner says: ${d.s}`).join('\n')}
+Part 2 topics, in the order for this call:
+__FREE__`;
 const L=[
   {t:'LEVEL 1 · 1회차 문장 연습',d:'듣고 따라 말하기 → 일본어로 바꾸기 → 짧게 대답하기',go:'문장 연습 시작하기'},
-  {t:'LEVEL 2 · 1회차 회화',d:'はじめる · つづける · おわる 문장으로 유이와 이야기하기',go:'유이와 이야기하기'}
+  {t:'LEVEL 2 · 1회차 회화',d:'한국어 듣고 일본어로 대답하기 → 그 문장으로 자유롭게 이야기하기',go:'회화 시작하기'}
 ];
-// 레벨 2는 부를 때마다 다른 장면으로 시작한다
 let last=-1;
 function start(k){
   if(k===1){const day='日月火水木金土'[new Date(Date.now()+9*36e5).getUTCDay()]+'曜日';
     return{level:'LEVEL 1',lesson:DRILL.replaceAll('__DAY__',day),greeting:`안녕하세요! 저는 AI 일본어 친구 유이예요. 오늘은 1회차 문장을 같이 연습해요. 먼저 듣고 따라 해 보세요. ${BOOK[0].s} 저는 학생입니다.`}}
-  let i;do{i=Math.floor(Math.random()*SCENE.length)}while(i===last);last=i;
-  return{level:'LEVEL 2',lesson:TALK.replace('__SCENE__',SCENE[i][0]),greeting:SCENE[i][1]};
+  let i;do{i=Math.floor(Math.random()*FREE.length)}while(i===last);last=i;
+  const free=[...FREE.slice(i),...FREE.slice(0,i)].map(x=>'- '+x).join('\n');
+  return{level:'LEVEL 2',lesson:TALK.replace('__FREE__',free),greeting:`こんにちは！ユイです。 제가 물어보면, 한국어를 듣고 일본어로 대답해 주세요. ${DIALOG[0].q} ${DIALOG[0].k}`};
 }
 // 자막의 한자 위에 붙이는 읽는 법 (한자와 가나가 섞인 말은 /로 나눈다)
 const RUBY=`日本語|にほんご 上手|じょうず 去年|きょねん 春|はる 習い|なら/い 毎日|まいにち 楽し|たの/し 急に|きゅう/に 雨|あめ 雪|ゆき 降り|ふ/り 傘|かさ 持って|も/って 買い|か/い 午後|ごご 最近|さいきん 新し|あたら/し 先週|せんしゅう 一年前|いちねんまえ 英語|えいご 眠れ|ねむ/れ 小説|しょうせつ 面白|おもしろ 夜中|よなか 読み|よ/み 読んで|よ/んで 長い|なが/い 時間|じかん 見つ|み/つ 見ま|み/ま 見は|み/は 日記|にっき 書き|か/き 帰り|かえ/り 帰る|かえ/る 全部|ぜんぶ 手紙|てがみ ご飯|ご/はん 食べ|た/べ 皿洗い|さらあら/い お皿|お/さら 洗い|あら/い 時、|とき/、 笑い|わら/い 泣き|な/き 赤ちゃん|あか/ちゃん 仕事|しごと お疲れ|お/つか/れ 会い|あ/い 学生|がくせい 会社員|かいしゃいん 会社|かいしゃ 何曜日|なんようび 月曜日|げつようび 火曜日|かようび 水曜日|すいようび 木曜日|もくようび 金曜日|きんようび 土曜日|どようび 日曜日|にちようび 休み|やす/み 今日|きょう 明日|あした 昨日|きのう 私|わたし 朝|あさ 夜|よる 本を|ほん/を 飲み|の/み 話し|はな/し 勉強|べんきょう 映画|えいが 料理|りょうり 運動|うんどう 走り|はし/り 練習|れんしゅう 友達|ともだち 子供|こども 音楽|おんがく 聞き|き/き 作り|つく/り 週末|しゅうまつ 天気|てんき 大変|たいへん 大丈夫|だいじょうぶ 言葉|ことば 宿題|しゅくだい 家で|いえ/で 韓国|かんこく 旅行|りょこう 好き|す/き 少し|すこ/し 一緒|いっしょ 素敵|すてき`.split(' ').map(x=>x.split('|')).sort((a,b)=>b[0].length-a[0].length);
 const $=i=>document.getElementById(i),mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-let n=1,conv=null,tick=0,startAt=0,lesson=0,fixes=[],seen=[],lastMe='',warned=false,ending=false,run=0,wake=null,muted=false,sub=true,talking=false;
+let n=1,conv=null,tick=0,startAt=0,lesson=0,fixes=[],seen=[],part=1,half=false,lastMe='',warned=false,ending=false,run=0,wake=null,muted=false,sub=true,talking=false;
 
 // 회원 확인: 구글 시트에 붙은 스크립트가 이름과 전화번호를 확인한다
 let who=null,member=null;
@@ -288,11 +296,14 @@ const saw=t=>{const b=book(t);if(b&&!seen.includes(b))seen.push(b)};
 function collect(t){
   const a=split(t);
   if(lesson===1){for(const x of a)if(x.ja)(x.t.match(/[^。！？!?]+/g)||[]).forEach(saw);return}
+  for(const d of DIALOG)if(part===1&&t.includes(d.k.replace(/[.]$/,''))&&!seen.includes(d))seen.push(d);
+  if(t.replace(/\s/g,'').includes('편하게이야기해볼까요'))second();
   const i=a.findIndex((x,j)=>x.ja&&a[j-1]&&!a[j-1].ja&&a[j+1]&&/따라/.test(a[j+1].t));
   if(i<1||!lastMe)return;
   const jp=a[i].t.trim();
   if(key(jp)!==key(lastMe)&&!fixes.some(f=>key(f.jp)===key(jp)))fixes.push({me:lastMe,jp,why:a[i-1].t.trim()});
 }
+function second(){if(part===2)return;part=2;$('what').textContent=PART[1]}
 function heard({message,source,role}){
   if(!message)return;
   if((role||source)==='user'){if(message==='힌트 주세요.')return;lastMe=message;$('me').textContent='나: '+message;$('me').hidden=!sub;if(lesson===1)saw(message)}
@@ -307,10 +318,10 @@ async function begin(k){
   try{(await navigator.mediaDevices.getUserMedia({audio:true})).getTracks().forEach(t=>t.stop())}
   catch(e){busy(false);if(e.name==='NotFoundError')fail('마이크를 찾지 못했어요. 이 기기에 마이크가 있는지 확인해 주세요.');else micCard();return}
   busy(false);
-  lesson=k;fixes=[];seen=[];lastMe='';warned=ending=muted=false;sub=true;
+  lesson=k;fixes=[];seen=[];part=1;half=false;lastMe='';warned=ending=muted=false;sub=true;
   $('mute').setAttribute('aria-pressed',false);$('mute').querySelector('b').textContent='마이크 끄기';$('sub').querySelector('b').textContent='자막 끄기';
   $('cap').hidden=false;$('cap').replaceChildren();$('me').hidden=true;$('time').className='';$('time').textContent='남은 시간 '+mmss(MAX);
-  $('what').textContent=L[k-1].t;$('nth').textContent='';
+  $('what').textContent=k===2?PART[0]:L[k-1].t;$('nth').textContent='';
   $('mute').disabled=$('hint').disabled=true;
   state('유이를 부르고 있어요.',true);show('call');film();
   const back=t=>{if(my!==run)return;run++;stopFilm();home();show('start');fail(t)};
@@ -334,6 +345,7 @@ async function begin(k){
 function beat(){
   const s=Math.max(0,MAX-Math.floor((Date.now()-startAt)/1000));
   $('time').textContent='남은 시간 '+mmss(s);
+  if(lesson===2&&part===1&&MAX-s>=HALF&&!half){half=true;try{conv.sendContextualUpdate('Part 1 time is over. After the sentence the learner is on now, move to Part 2.')}catch{}}
   if(s<=50&&!warned){warned=true;$('time').className='last';try{conv.sendContextualUpdate('Only about forty seconds are left in this call. Finish the current point and begin the ending now.')}catch{}}
   if(!s)finish();
 }
@@ -345,9 +357,10 @@ function finish(broken){
   if(!sec&&!c){show('start');return}
   $('face2').src='yui.jpg';$('endTitle').textContent=broken?'연결이 끊겼어요':'수고했어요!';
   $('endInfo').textContent=`${L[lesson-1].t} · ${sec>=60?Math.floor(sec/60)+'분 ':''}${sec%60}초`;
-  const one=lesson===1,list=one?seen:fixes;
-  $('fixes').replaceChildren(el('h2',one?(list.length?'오늘 연습한 문장':'연습한 문장이 아직 없어요'):(list.length?'오늘 고친 문장':'오늘은 고친 문장이 없어요')),
-    ...list.map(f=>{const a=el('article');if(!one)a.append(el('s',f.me));const b=jaLine(one?f.s:f.jp,'b');b.querySelectorAll('small').forEach(s=>s.remove());a.append(b,el('p',one?f.p+' · '+f.k:f.why));return a}));
+  const one=lesson===1,put=(t,list,f)=>list.length?[el('h2',t),...list.map(f)]:[];
+  const art=(jp,ko,me)=>{const a=el('article');if(me)a.append(el('s',me));const b=jaLine(jp,'b');b.querySelectorAll('small').forEach(s=>s.remove());a.append(b,el('p',ko));return a};
+  const all=[...put('오늘 고친 문장',one?[]:fixes,f=>art(f.jp,f.why,f.me)),...put('오늘 연습한 문장',seen,f=>art(f.s,one?f.p+' · '+f.k:f.k))];
+  $('fixes').replaceChildren(...(all.length?all:[el('h2','연습한 문장이 아직 없어요')]));
   show('end');$('endTitle').focus({preventScroll:true});
 }
 
