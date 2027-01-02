@@ -503,8 +503,8 @@ function render() {
   if (!open) {
     $('hPage').hidden = $('hCard').hidden = true; document.querySelector('.hero').classList.remove('withp');
     const [, m, d] = u.open.split('-').map(Number);
-    $('lockT').textContent = `${u.n}회는 ${m}월 ${d}일 월요일 오전 8시에 열려요`;
-    $('lockD').textContent = '매주 월요일 오전 8시에 2회씩 열려요. 열리기 전에는 지난 회차를 복습해 보세요.';
+    $('lockT').textContent = `${u.n}회는 ${m}월 ${d}일 토요일 오전 8시에 열려요`;
+    $('lockD').textContent = '매주 토요일 오전 8시에 2회씩 열려요. 열리기 전에는 지난 회차를 복습해 보세요.';
     document.title = `${L.short} ${u.n}회 (${m}/${d} 오픈) · ${C.program} 학습실`;
   }
   // 녹화

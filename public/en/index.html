@@ -7,7 +7,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WYCLNMKR4Q');</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이지어학원 SB영어회화 학습실</title>
-<meta property="og:title" content="이지어학원 SB영어회화 학습실"><meta property="og:description" content="매주 월요일 2회차씩 열리는 대화 영상, 수업 영상, 쇼츠, 교재"><meta property="og:url" content="https://easy-edu.kr/en/"><meta property="og:image" content="https://easy-edu.kr/event/og-logo.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:title" content="이지어학원 SB영어회화 학습실"><meta property="og:description" content="매주 토요일 2회차씩 열리는 대화 영상, 수업 영상, 쇼츠, 교재"><meta property="og:url" content="https://easy-edu.kr/en/"><meta property="og:image" content="https://easy-edu.kr/event/og-logo.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="SB영어회화"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -303,7 +303,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
   "file": "d/easy-english-units-01-08.pdf",
   "title": "전체 교재",
   "desc": "UNIT 01–08 · 100쪽",
-  "open": "2027-01-25"
+  "open": "2027-01-23"
  },
  "chapters": [
   {
@@ -647,7 +647,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "28–39"
    },
    "recordings": [],
-   "open": "2027-01-11",
+   "open": "2027-01-09",
    "talk": {
     "url": "talk/3/",
     "desc": "사무실에서 만난 동료와 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
@@ -769,7 +769,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "40–51"
    },
    "recordings": [],
-   "open": "2027-01-11",
+   "open": "2027-01-09",
    "talk": {
     "url": "talk/4/",
     "desc": "식당에서 마주 앉은 동료와 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
@@ -891,7 +891,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "52–63"
    },
    "recordings": [],
-   "open": "2027-01-18",
+   "open": "2027-01-16",
    "talk": {
     "url": "talk/5/",
     "desc": "빵집에서 함께 일하는 동료와 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
@@ -1008,7 +1008,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "64–75"
    },
    "recordings": [],
-   "open": "2027-01-18",
+   "open": "2027-01-16",
    "talk": {
     "url": "talk/6/",
     "desc": "약국에서 약사나 손님과 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
@@ -1120,7 +1120,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "76–87"
    },
    "recordings": [],
-   "open": "2027-01-25",
+   "open": "2027-01-23",
    "talk": {
     "url": "talk/7/",
     "desc": "도서관 옆자리에 앉은 친구와 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
@@ -1228,7 +1228,7 @@ ol.how{margin:8px 0 0;padding-left:20px}ol.how li{margin:4px 0}
     "pages": "88–99"
    },
    "recordings": [],
-   "open": "2027-01-25",
+   "open": "2027-01-23",
    "talk": {
     "url": "talk/8/",
     "desc": "공항 줄에서 만난 여행객과 마주 보고 영어로 말해 보세요. 막히면 한국어 답을 골라 도움을 받을 수 있어요.",
@@ -1275,12 +1275,12 @@ function shell() {
   for (const id of ['sAcad', 'mAcad']) $(id).textContent = C.academy;
   $('mMonth').textContent = C.monthEn;
   $('bkT').textContent = C.book.title; const bo = isOpen(C.book);
-  $('bkD').textContent = bo ? C.book.desc : `${md(C.book)}(월) 오전 8시에 열려요`; $('bkA').hidden = !bo; if (bo) $('bkA').href = C.book.file;
+  $('bkD').textContent = bo ? C.book.desc : `${md(C.book)}(토) 오전 8시에 열려요`; $('bkA').hidden = !bo; if (bo) $('bkA').href = C.book.file;
   $('ulist').innerHTML = U.map(u => `<li data-n="${u.n}" class="${isOpen(u) ? '' : 'lock'}"><button data-n="${u.n}"><span class="no">${u.n}</span><span><span class="t">${esc(u.title)}</span><span class="k">${esc(u.topic)}</span></span>${isOpen(u) ? '<span class="ok" aria-hidden="true">✓</span>' : `<span class="od">${md(u).replace('월 ', '/').replace('일', '')} 오픈</span>`}</button></li>`).join('');
   $('usel').innerHTML = U.map(u => `<option value="${u.n}">${u.n}회차 · ${esc(u.title)} · ${isOpen(u) ? esc(u.topic) : md(u) + ' 오픈'}</option>`).join('');
   $('steps').innerHTML = C.steps.map(s => `<li><span>${esc(s)}</span></li>`).join('');
   $('chap').innerHTML = C.chapters.map((c, i) => `<button data-i="${i}" aria-current="false"><b>${esc(c.label)}</b><span>${esc(c.name)}</span><small>${fmt(c.t)}${C.chapters[i + 1] ? ' – ' + fmt(C.chapters[i + 1].t) : ' – ' + esc(C.lessonLength)}</small></button>`).join('');
-  $('bAllT').textContent = `${C.book.title} (${C.book.desc.split(' · ')[0]})`; $('bAllD').textContent = bo ? C.book.desc + ' · 모든 회차의 말하기 훈련과 롤플레이' : `${md(C.book)}(월) 오전 8시에 열려요`; $('bAllO').hidden = !bo; $('bAllS').hidden = !bo; if (bo) { $('bAllO').href = $('bAllS').href = C.book.file; $('bAllS').download = `Easy English ${C.level} UNIT 01-08.pdf`; }
+  $('bAllT').textContent = `${C.book.title} (${C.book.desc.split(' · ')[0]})`; $('bAllD').textContent = bo ? C.book.desc + ' · 모든 회차의 말하기 훈련과 롤플레이' : `${md(C.book)}(토) 오전 8시에 열려요`; $('bAllO').hidden = !bo; $('bAllS').hidden = !bo; if (bo) { $('bAllO').href = $('bAllS').href = C.book.file; $('bAllS').download = `Easy English ${C.level} UNIT 01-08.pdf`; }
   $('foot').textContent = `${C.academy} · Easy English ${C.level} · ${C.month} 학생용 학습실`;
   $('ttsNote').textContent = tts ? '▶ 버튼은 이 기기의 음성으로 읽어 줘요. 원어민 영상의 목소리와는 달라요.' : '';
 }
@@ -1350,8 +1350,8 @@ function render() {
   progress();
   if (!open) {
     for (const v of document.querySelectorAll('video')) drop(v);
-    $('lockT').textContent = `${u.n}회차는 ${md(u)} 월요일 오전 8시에 열려요`;
-    $('lockD').textContent = '매주 월요일 오전 8시에 2회차씩 새로 열립니다. 대화 영상, 수업 영상, 쇼츠, 교재를 함께 볼 수 있어요.';
+    $('lockT').textContent = `${u.n}회차는 ${md(u)} 토요일 오전 8시에 열려요`;
+    $('lockD').textContent = '매주 토요일 오전 8시에 2회차씩 새로 열립니다. 대화 영상, 수업 영상, 쇼츠, 교재를 함께 볼 수 있어요.';
     return;
   }
   $('goPdf').href = u.pdf.file;

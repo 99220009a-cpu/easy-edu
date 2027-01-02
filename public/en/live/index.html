@@ -75,7 +75,7 @@ h1,h2,p{margin:0}
   <div class="me"><span id="hello"></span><button type="button" id="out">로그아웃</button></div>
   <div class="hero"><img id="face" src="../talk/w/card.jpg" alt="마트에서 웃고 있는 Emma"><div><b>Emma</b><span class="ai">AI 강사</span><br>틀려도 괜찮아요. 모르면 한국어로 말해도 돼요.</div></div>
   <div id="can">
-    <div class="ask"><h2>무엇을 말해 볼까요?</h2><span>월요일마다 2회차씩 열려요</span></div>
+    <div class="ask"><h2>무엇을 말해 볼까요?</h2><span>토요일마다 2회차씩 열려요</span></div>
     <div id="cards"></div>
   </div>
   <div id="cannot" hidden style="padding:22px 20px 0"><h2 style="font-size:24px;line-height:1.3">이번 주 대화 2번을<br>모두 마쳤어요</h2><p id="again" style="margin-top:8px"></p></div>
@@ -162,14 +162,14 @@ dialog h2{font-size:21px;margin-bottom:8px}dialog div{display:grid;gap:8px;margi
 const GATE='https://script.google.com/macros/s/AKfycbwr9K1qvb_wz5cczB8uC5QaUZPQkD4s684O4u8lsWK4_68cruKWiP_8y9wIcP3r84Dn/exec',AGENT='agent_9901mb35qmx4ednrs0kqfffyz85j',MAX=600,FREE_UNDER=120,WEEKLY=2,RESET=8,HI="Hi! I'm Emma, your AI English friend. ";
 const say=k=>`'${k}' 영어로 말해 보세요.`;
 const L=[
-  {k:'마트',o:'2027-01-04',s:`오늘은 마트 대화를 복습해요. 회원님이 마트에서 저를 우연히 만났어요. ${say('어, 안녕하세요! 여기서 뭐 해요?')}`},
-  {k:'카페',o:'2027-01-04',s:`오늘은 카페 대화를 복습해요. 점심시간에 카페에서 저를 만났어요. ${say('어! 뭐 마시고 있어요?')}`},
-  {k:'사무실',o:'2027-01-11',s:`오늘은 사무실 대화를 복습해요. 일하고 있는 저에게 말을 걸어 보세요. ${say('저기, 뭐 하고 있어요?')}`},
-  {k:'식당',o:'2027-01-11',s:`오늘은 식당 대화를 복습해요. 저와 점심 메뉴를 고르고 있어요. ${say('뭐 보고 있어요?')}`},
-  {k:'빵집',o:'2027-01-18',s:`오늘은 빵집 대화를 복습해요. 저는 선배, 회원님은 오늘 첫날인 지수예요. Hi, Jisu! Are you looking for your apron? ${say('네. 어디 있어요?')}`},
-  {k:'약국',o:'2027-01-18',s:`오늘은 약국 대화를 복습해요. 저는 약사, 회원님은 감기에 걸린 손님이에요. Hi. What are you looking for? ${say('감기약 찾고 있어요. 목이 아파요.')}`},
-  {k:'도서관',o:'2027-01-25',s:`오늘은 도서관 대화를 복습해요. 시험 기간에 친구인 저를 만났어요. ${say('어! 뭐 공부해?')}`},
-  {k:'공항',o:'2027-01-25',s:`오늘은 공항 대화를 복습해요. 체크인 줄에서 저에게 말을 걸어 보세요. ${say('실례합니다. 오사카 비행기 기다리시는 거예요?')}`}
+  {k:'마트',o:'2027-01-02',s:`오늘은 마트 대화를 복습해요. 회원님이 마트에서 저를 우연히 만났어요. ${say('어, 안녕하세요! 여기서 뭐 해요?')}`},
+  {k:'카페',o:'2027-01-02',s:`오늘은 카페 대화를 복습해요. 점심시간에 카페에서 저를 만났어요. ${say('어! 뭐 마시고 있어요?')}`},
+  {k:'사무실',o:'2027-01-09',s:`오늘은 사무실 대화를 복습해요. 일하고 있는 저에게 말을 걸어 보세요. ${say('저기, 뭐 하고 있어요?')}`},
+  {k:'식당',o:'2027-01-09',s:`오늘은 식당 대화를 복습해요. 저와 점심 메뉴를 고르고 있어요. ${say('뭐 보고 있어요?')}`},
+  {k:'빵집',o:'2027-01-16',s:`오늘은 빵집 대화를 복습해요. 저는 선배, 회원님은 오늘 첫날인 지수예요. Hi, Jisu! Are you looking for your apron? ${say('네. 어디 있어요?')}`},
+  {k:'약국',o:'2027-01-16',s:`오늘은 약국 대화를 복습해요. 저는 약사, 회원님은 감기에 걸린 손님이에요. Hi. What are you looking for? ${say('감기약 찾고 있어요. 목이 아파요.')}`},
+  {k:'도서관',o:'2027-01-23',s:`오늘은 도서관 대화를 복습해요. 시험 기간에 친구인 저를 만났어요. ${say('어! 뭐 공부해?')}`},
+  {k:'공항',o:'2027-01-23',s:`오늘은 공항 대화를 복습해요. 체크인 줄에서 저에게 말을 걸어 보세요. ${say('실례합니다. 오사카 비행기 기다리시는 거예요?')}`}
 ];
 // 고른 회차의 대화문만 Emma에게 보낸다(대답을 빠르게 하려고 전체를 보내지 않는다)
 const TALK=[
